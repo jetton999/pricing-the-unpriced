@@ -401,7 +401,15 @@
    "auc_base": 0.631,
    "auc_history": 0.632,
    "beta_train": 0.474,
-   "better": true
+   "better": true,
+   "gain": 0.002,
+   "gain_ci95": [
+    -0.0042,
+    0.0087
+   ],
+   "n_boot": 10000,
+   "gain_share_of_resamples_above_zero": 0.722,
+   "auc_gain": 0.001
   },
   {
    "cut": 1940,
@@ -410,7 +418,15 @@
    "auc_base": 0.631,
    "auc_history": 0.636,
    "beta_train": 0.638,
-   "better": true
+   "better": true,
+   "gain": 0.0035,
+   "gain_ci95": [
+    -0.0045,
+    0.0123
+   ],
+   "n_boot": 10000,
+   "gain_share_of_resamples_above_zero": 0.79,
+   "auc_gain": 0.005
   }
  ],
  "transfer_frontage_all_to_other": [
@@ -421,7 +437,15 @@
    "auc_base": 0.631,
    "auc_history": 0.631,
    "beta_train": 0.875,
-   "better": true
+   "better": true,
+   "gain": 0.003,
+   "gain_ci95": [
+    -0.0111,
+    0.0177
+   ],
+   "n_boot": 10000,
+   "gain_share_of_resamples_above_zero": 0.648,
+   "auc_gain": -0.0
   },
   {
    "cut": 1940,
@@ -430,7 +454,15 @@
    "auc_base": 0.631,
    "auc_history": 0.649,
    "beta_train": 0.777,
-   "better": true
+   "better": true,
+   "gain": 0.0077,
+   "gain_ci95": [
+    -0.0042,
+    0.0203
+   ],
+   "n_boot": 10000,
+   "gain_share_of_resamples_above_zero": 0.891,
+   "auc_gain": 0.018
   }
  ],
  "frontage_leave_one_side_out": [
@@ -470,5 +502,3243 @@
   "p_perm": 0.0546,
   "transfer_better": true,
   "passes": false
- }
+ },
+ "added_after_review": {
+  "review": "sponsor's review of 17 November 2026",
+  "status": "Added after the results were seen. These describe the result. They are not part of the decision rule and were not agreed in advance.",
+  "per_category": "A3. score_contribution: the sum over one use category's rows of log(1 + decades on record before the cut-off) x (use today, 1 or 0, minus the category's share of parcels with that use today). The eight contributions add up to the test statistic (score). with_history: parcels with that use on record up to the cut-off. hit_rate: the share of those with the use today. base_rate: the share of all parcels in the sample with the use today. expected_from_base_rate: with_history x base_rate, the hits to expect if history told nothing. p_perm_category: one-sided permutation p for one category's contribution (null where no shuffle changes it). p_perm_without: the main test with that category's rows left out. Eight looks at one sample, not corrected. general_storefront takes food & drink, retail goods and personal services together; its counts are pairs of a parcel and a use.",
+  "leave_one_parcel_out": "A4. The main test run again with one parcel dropped, for every parcel; n_perm shuffles each, same seed. p_all_parcels is the main test from the same code. Near 0.05 a p from n_perm shuffles has a Monte Carlo standard error of mc_standard_error_at_0_05, so the count below 0.05 can move by a few parcels with another seed (n_within_2_se_of_0_05 counts the parcels that close to the line). dropped_together: the parcels the review named, by street number. other_blocks_more_shuffles: the main test with 100,000 shuffles, to show the p does not depend on the seed. The decision still uses the 10,000-shuffle p, as planned.",
+  "transfer_gain": "A5. gain: log loss of the base model minus log loss of the history model on the other blocks, per row (nats; positive means history helps). gain_ci95: percentile interval from n_boot resamples of whole parcels with replacement, same seed as the main test. The coefficients are fitted once on the frontage and held fixed, so the interval does not include the uncertainty of that fit. gain_share_of_resamples_above_zero: the share of resamples in which history helps.",
+  "other_blocks_without_rows_named_in_a8": "A8. The main test on the other blocks with two history rows left out (rows_left_out, property_incidents.id). The review named them: each is dated before a garage came and is coded automotive from a sentence about the later use. A rough sensitivity run. It is not the fix: the fix is to code every row from the use stated at its date, and then to run the test again.",
+  "selection_empty_vs_occupied": "A9. Frontage parcels, all sources. empty: no tenant row says occupied and one says vacant or for lease (houses left out). occupied: the back-test sample. A proven use is a record that states a use in one of the eight categories (not a generic store label). p_perm_two_sided: labels shuffled across the parcels. A description, not a test agreed in advance; with groups this small only large differences can be found (detectable_difference_80pct_power, a normal approximation)."
+ },
+ "per_category": {
+  "other_blocks": [
+   {
+    "cut": 1960,
+    "parcels": 52,
+    "score": 2.741,
+    "p_perm": 0.0546,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": -0.503,
+      "with_history": 16,
+      "with_history_use_today": 4,
+      "hit_rate": 0.25,
+      "expected_from_base_rate": 4.92,
+      "use_today": 16,
+      "base_rate": 0.308,
+      "without_history": 36,
+      "without_history_use_today": 12,
+      "rate_without_history": 0.333,
+      "p_perm_category": 0.568,
+      "score_without": 3.244,
+      "p_perm_without": 0.0117
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": -0.32,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.46,
+      "use_today": 8,
+      "base_rate": 0.154,
+      "without_history": 49,
+      "without_history_use_today": 8,
+      "rate_without_history": 0.163,
+      "p_perm_category": 1.0,
+      "score_without": 3.061,
+      "p_perm_without": 0.0446
+     },
+     {
+      "category": "personal services",
+      "score_contribution": 0.472,
+      "with_history": 10,
+      "with_history_use_today": 1,
+      "hit_rate": 0.1,
+      "expected_from_base_rate": 0.77,
+      "use_today": 4,
+      "base_rate": 0.077,
+      "without_history": 42,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.071,
+      "p_perm_category": 0.4893,
+      "score_without": 2.27,
+      "p_perm_without": 0.0848
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 2.866,
+      "with_history": 4,
+      "with_history_use_today": 4,
+      "hit_rate": 1.0,
+      "expected_from_base_rate": 0.69,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 48,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.104,
+      "p_perm_category": 0.0044,
+      "score_without": -0.124,
+      "p_perm_without": 0.4843
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 9,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 43,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 2.741,
+      "p_perm_without": 0.0546
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.24,
+      "with_history": 2,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.35,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 50,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.18,
+      "p_perm_category": 1.0,
+      "score_without": 2.981,
+      "p_perm_without": 0.033
+     },
+     {
+      "category": "office",
+      "score_contribution": -0.12,
+      "with_history": 1,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.17,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 51,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.176,
+      "p_perm_category": 1.0,
+      "score_without": 2.861,
+      "p_perm_without": 0.0424
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.587,
+      "with_history": 4,
+      "with_history_use_today": 1,
+      "hit_rate": 0.25,
+      "expected_from_base_rate": 0.15,
+      "use_today": 2,
+      "base_rate": 0.038,
+      "without_history": 48,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.021,
+      "p_perm_category": 0.2533,
+      "score_without": 2.155,
+      "p_perm_without": 0.0957
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": -0.351,
+     "with_history": 29,
+     "with_history_use_today": 5,
+     "hit_rate": 0.172,
+     "expected_from_base_rate": 6.15,
+     "use_today": 28,
+     "base_rate": 0.179,
+     "without_history": 127,
+     "without_history_use_today": 23,
+     "rate_without_history": 0.181,
+     "p_perm_category": 0.4554,
+     "score_without": 3.093,
+     "p_perm_without": 0.0292
+    }
+   },
+   {
+    "cut": 1940,
+    "parcels": 52,
+    "score": 3.377,
+    "p_perm": 0.0243,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": -0.04,
+      "with_history": 15,
+      "with_history_use_today": 4,
+      "hit_rate": 0.267,
+      "expected_from_base_rate": 4.62,
+      "use_today": 16,
+      "base_rate": 0.308,
+      "without_history": 37,
+      "without_history_use_today": 12,
+      "rate_without_history": 0.324,
+      "p_perm_category": 0.3619,
+      "score_without": 3.418,
+      "p_perm_without": 0.0102
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": -0.32,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.46,
+      "use_today": 8,
+      "base_rate": 0.154,
+      "without_history": 49,
+      "without_history_use_today": 8,
+      "rate_without_history": 0.163,
+      "p_perm_category": 1.0,
+      "score_without": 3.697,
+      "p_perm_without": 0.0198
+     },
+     {
+      "category": "personal services",
+      "score_contribution": 0.525,
+      "with_history": 9,
+      "with_history_use_today": 1,
+      "hit_rate": 0.111,
+      "expected_from_base_rate": 0.69,
+      "use_today": 4,
+      "base_rate": 0.077,
+      "without_history": 43,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.07,
+      "p_perm_category": 0.4893,
+      "score_without": 2.852,
+      "p_perm_without": 0.019
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 2.866,
+      "with_history": 4,
+      "with_history_use_today": 4,
+      "hit_rate": 1.0,
+      "expected_from_base_rate": 0.69,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 48,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.104,
+      "p_perm_category": 0.0044,
+      "score_without": 0.512,
+      "p_perm_without": 0.28
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 8,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 44,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 3.377,
+      "p_perm_without": 0.0243
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.12,
+      "with_history": 1,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.17,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 51,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.176,
+      "p_perm_category": 1.0,
+      "score_without": 3.497,
+      "p_perm_without": 0.0171
+     },
+     {
+      "category": "office",
+      "score_contribution": -0.12,
+      "with_history": 1,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.17,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 51,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.176,
+      "p_perm_category": 1.0,
+      "score_without": 3.497,
+      "p_perm_without": 0.0186
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.587,
+      "with_history": 4,
+      "with_history_use_today": 1,
+      "hit_rate": 0.25,
+      "expected_from_base_rate": 0.15,
+      "use_today": 2,
+      "base_rate": 0.038,
+      "without_history": 48,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.021,
+      "p_perm_category": 0.2533,
+      "score_without": 2.791,
+      "p_perm_without": 0.0447
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 0.165,
+     "with_history": 27,
+     "with_history_use_today": 5,
+     "hit_rate": 0.185,
+     "expected_from_base_rate": 5.77,
+     "use_today": 28,
+     "base_rate": 0.179,
+     "without_history": 129,
+     "without_history_use_today": 23,
+     "rate_without_history": 0.178,
+     "p_perm_category": 0.3221,
+     "score_without": 3.212,
+     "p_perm_without": 0.0078
+    }
+   }
+  ],
+  "other_blocks_before_leak_fix": [
+   {
+    "cut": 1960,
+    "parcels": 52,
+    "score": 4.663,
+    "p_perm": 0.0228,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 0.524,
+      "with_history": 19,
+      "with_history_use_today": 6,
+      "hit_rate": 0.316,
+      "expected_from_base_rate": 5.85,
+      "use_today": 16,
+      "base_rate": 0.308,
+      "without_history": 33,
+      "without_history_use_today": 10,
+      "rate_without_history": 0.303,
+      "p_perm_category": 0.367,
+      "score_without": 4.139,
+      "p_perm_without": 0.006
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": -0.32,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.46,
+      "use_today": 8,
+      "base_rate": 0.154,
+      "without_history": 49,
+      "without_history_use_today": 8,
+      "rate_without_history": 0.163,
+      "p_perm_category": 1.0,
+      "score_without": 4.983,
+      "p_perm_without": 0.0189
+     },
+     {
+      "category": "personal services",
+      "score_contribution": 1.486,
+      "with_history": 11,
+      "with_history_use_today": 2,
+      "hit_rate": 0.182,
+      "expected_from_base_rate": 0.85,
+      "use_today": 4,
+      "base_rate": 0.077,
+      "without_history": 41,
+      "without_history_use_today": 2,
+      "rate_without_history": 0.049,
+      "p_perm_category": 0.2471,
+      "score_without": 3.177,
+      "p_perm_without": 0.0491
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 2.866,
+      "with_history": 4,
+      "with_history_use_today": 4,
+      "hit_rate": 1.0,
+      "expected_from_base_rate": 0.69,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 48,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.104,
+      "p_perm_category": 0.0044,
+      "score_without": 1.797,
+      "p_perm_without": 0.2406
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 9,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 43,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 4.663,
+      "p_perm_without": 0.0228
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.36,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.52,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 49,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.184,
+      "p_perm_category": 1.0,
+      "score_without": 5.023,
+      "p_perm_without": 0.0151
+     },
+     {
+      "category": "office",
+      "score_contribution": -0.12,
+      "with_history": 1,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.17,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 51,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.176,
+      "p_perm_category": 1.0,
+      "score_without": 4.783,
+      "p_perm_without": 0.0169
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.587,
+      "with_history": 4,
+      "with_history_use_today": 1,
+      "hit_rate": 0.25,
+      "expected_from_base_rate": 0.15,
+      "use_today": 2,
+      "base_rate": 0.038,
+      "without_history": 48,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.021,
+      "p_perm_category": 0.2533,
+      "score_without": 4.076,
+      "p_perm_without": 0.0432
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 1.69,
+     "with_history": 33,
+     "with_history_use_today": 8,
+     "hit_rate": 0.242,
+     "expected_from_base_rate": 7.15,
+     "use_today": 28,
+     "base_rate": 0.179,
+     "without_history": 123,
+     "without_history_use_today": 20,
+     "rate_without_history": 0.163,
+     "p_perm_category": 0.2255,
+     "score_without": 2.973,
+     "p_perm_without": 0.0292
+    }
+   },
+   {
+    "cut": 1940,
+    "parcels": 52,
+    "score": 5.299,
+    "p_perm": 0.007,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 0.987,
+      "with_history": 18,
+      "with_history_use_today": 6,
+      "hit_rate": 0.333,
+      "expected_from_base_rate": 5.54,
+      "use_today": 16,
+      "base_rate": 0.308,
+      "without_history": 34,
+      "without_history_use_today": 10,
+      "rate_without_history": 0.294,
+      "p_perm_category": 0.1615,
+      "score_without": 4.312,
+      "p_perm_without": 0.0049
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": -0.32,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.46,
+      "use_today": 8,
+      "base_rate": 0.154,
+      "without_history": 49,
+      "without_history_use_today": 8,
+      "rate_without_history": 0.163,
+      "p_perm_category": 1.0,
+      "score_without": 5.619,
+      "p_perm_without": 0.0055
+     },
+     {
+      "category": "personal services",
+      "score_contribution": 1.539,
+      "with_history": 10,
+      "with_history_use_today": 2,
+      "hit_rate": 0.2,
+      "expected_from_base_rate": 0.77,
+      "use_today": 4,
+      "base_rate": 0.077,
+      "without_history": 42,
+      "without_history_use_today": 2,
+      "rate_without_history": 0.048,
+      "p_perm_category": 0.2471,
+      "score_without": 3.76,
+      "p_perm_without": 0.008
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 2.866,
+      "with_history": 4,
+      "with_history_use_today": 4,
+      "hit_rate": 1.0,
+      "expected_from_base_rate": 0.69,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 48,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.104,
+      "p_perm_category": 0.0044,
+      "score_without": 2.433,
+      "p_perm_without": 0.1081
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 8,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 44,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 5.299,
+      "p_perm_without": 0.007
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.24,
+      "with_history": 2,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.35,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 50,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.18,
+      "p_perm_category": 1.0,
+      "score_without": 5.539,
+      "p_perm_without": 0.0043
+     },
+     {
+      "category": "office",
+      "score_contribution": -0.12,
+      "with_history": 1,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.17,
+      "use_today": 9,
+      "base_rate": 0.173,
+      "without_history": 51,
+      "without_history_use_today": 9,
+      "rate_without_history": 0.176,
+      "p_perm_category": 1.0,
+      "score_without": 5.419,
+      "p_perm_without": 0.0047
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.587,
+      "with_history": 4,
+      "with_history_use_today": 1,
+      "hit_rate": 0.25,
+      "expected_from_base_rate": 0.15,
+      "use_today": 2,
+      "base_rate": 0.038,
+      "without_history": 48,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.021,
+      "p_perm_category": 0.2533,
+      "score_without": 4.712,
+      "p_perm_without": 0.0149
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 2.206,
+     "with_history": 31,
+     "with_history_use_today": 8,
+     "hit_rate": 0.258,
+     "expected_from_base_rate": 6.77,
+     "use_today": 28,
+     "base_rate": 0.179,
+     "without_history": 125,
+     "without_history_use_today": 20,
+     "rate_without_history": 0.16,
+     "p_perm_category": 0.1226,
+     "score_without": 3.093,
+     "p_perm_without": 0.0078
+    }
+   }
+  ],
+  "frontage": [
+   {
+    "cut": 1960,
+    "parcels": 38,
+    "score": 6.788,
+    "p_perm": 0.0132,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 4.479,
+      "with_history": 29,
+      "with_history_use_today": 8,
+      "hit_rate": 0.276,
+      "expected_from_base_rate": 6.11,
+      "use_today": 8,
+      "base_rate": 0.211,
+      "without_history": 9,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": 0.0019,
+      "score_without": 2.309,
+      "p_perm_without": 0.2054
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": 1.076,
+      "with_history": 25,
+      "with_history_use_today": 15,
+      "hit_rate": 0.6,
+      "expected_from_base_rate": 13.16,
+      "use_today": 20,
+      "base_rate": 0.526,
+      "without_history": 13,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.385,
+      "p_perm_category": 0.2382,
+      "score_without": 5.712,
+      "p_perm_without": 0.0092
+     },
+     {
+      "category": "personal services",
+      "score_contribution": -1.137,
+      "with_history": 19,
+      "with_history_use_today": 2,
+      "hit_rate": 0.105,
+      "expected_from_base_rate": 2.5,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 19,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.158,
+      "p_perm_category": 0.8107,
+      "score_without": 7.924,
+      "p_perm_without": 0.002
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 0.0,
+      "with_history": 8,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 30,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 6.788,
+      "p_perm_without": 0.0132
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 12,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 26,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 6.788,
+      "p_perm_without": 0.0132
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": 1.163,
+      "with_history": 9,
+      "with_history_use_today": 2,
+      "hit_rate": 0.222,
+      "expected_from_base_rate": 0.71,
+      "use_today": 3,
+      "base_rate": 0.079,
+      "without_history": 29,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.034,
+      "p_perm_category": 0.1634,
+      "score_without": 5.625,
+      "p_perm_without": 0.0248
+     },
+     {
+      "category": "office",
+      "score_contribution": 1.207,
+      "with_history": 14,
+      "with_history_use_today": 3,
+      "hit_rate": 0.214,
+      "expected_from_base_rate": 1.84,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 24,
+      "without_history_use_today": 2,
+      "rate_without_history": 0.083,
+      "p_perm_category": 0.3369,
+      "score_without": 5.581,
+      "p_perm_without": 0.0156
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.0,
+      "with_history": 17,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 21,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 6.788,
+      "p_perm_without": 0.0132
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 4.418,
+     "with_history": 73,
+     "with_history_use_today": 25,
+     "hit_rate": 0.342,
+     "expected_from_base_rate": 21.76,
+     "use_today": 33,
+     "base_rate": 0.289,
+     "without_history": 41,
+     "without_history_use_today": 8,
+     "rate_without_history": 0.195,
+     "p_perm_category": 0.0344,
+     "score_without": 2.37,
+     "p_perm_without": 0.0981
+    }
+   },
+   {
+    "cut": 1940,
+    "parcels": 38,
+    "score": 5.489,
+    "p_perm": 0.0282,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 3.264,
+      "with_history": 28,
+      "with_history_use_today": 8,
+      "hit_rate": 0.286,
+      "expected_from_base_rate": 5.89,
+      "use_today": 8,
+      "base_rate": 0.211,
+      "without_history": 10,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": 0.0068,
+      "score_without": 2.225,
+      "p_perm_without": 0.2374
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": 1.518,
+      "with_history": 24,
+      "with_history_use_today": 15,
+      "hit_rate": 0.625,
+      "expected_from_base_rate": 12.63,
+      "use_today": 20,
+      "base_rate": 0.526,
+      "without_history": 14,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.357,
+      "p_perm_category": 0.1959,
+      "score_without": 3.971,
+      "p_perm_without": 0.0364
+     },
+     {
+      "category": "personal services",
+      "score_contribution": -1.709,
+      "with_history": 18,
+      "with_history_use_today": 1,
+      "hit_rate": 0.056,
+      "expected_from_base_rate": 2.37,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 20,
+      "without_history_use_today": 4,
+      "rate_without_history": 0.2,
+      "p_perm_category": 0.9477,
+      "score_without": 7.198,
+      "p_perm_without": 0.0024
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 0.0,
+      "with_history": 6,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 32,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 5.489,
+      "p_perm_without": 0.0282
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 10,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 28,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 5.489,
+      "p_perm_without": 0.0282
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": 0.83,
+      "with_history": 9,
+      "with_history_use_today": 2,
+      "hit_rate": 0.222,
+      "expected_from_base_rate": 0.71,
+      "use_today": 3,
+      "base_rate": 0.079,
+      "without_history": 29,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.034,
+      "p_perm_category": 0.1634,
+      "score_without": 4.659,
+      "p_perm_without": 0.0494
+     },
+     {
+      "category": "office",
+      "score_contribution": 1.587,
+      "with_history": 11,
+      "with_history_use_today": 3,
+      "hit_rate": 0.273,
+      "expected_from_base_rate": 1.45,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 27,
+      "without_history_use_today": 2,
+      "rate_without_history": 0.074,
+      "p_perm_category": 0.2604,
+      "score_without": 3.902,
+      "p_perm_without": 0.0451
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.0,
+      "with_history": 17,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 21,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 5.489,
+      "p_perm_without": 0.0282
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 3.072,
+     "with_history": 70,
+     "with_history_use_today": 24,
+     "hit_rate": 0.343,
+     "expected_from_base_rate": 20.89,
+     "use_today": 33,
+     "base_rate": 0.289,
+     "without_history": 44,
+     "without_history_use_today": 9,
+     "rate_without_history": 0.205,
+     "p_perm_category": 0.0779,
+     "score_without": 2.417,
+     "p_perm_without": 0.0935
+    }
+   }
+  ],
+  "frontage_sponsor_only": [
+   {
+    "cut": 1960,
+    "parcels": 38,
+    "score": 1.854,
+    "p_perm": 0.218,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 1.968,
+      "with_history": 24,
+      "with_history_use_today": 7,
+      "hit_rate": 0.292,
+      "expected_from_base_rate": 5.05,
+      "use_today": 8,
+      "base_rate": 0.211,
+      "without_history": 14,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.071,
+      "p_perm_category": 0.0657,
+      "score_without": -0.114,
+      "p_perm_without": 0.7065
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": -0.182,
+      "with_history": 10,
+      "with_history_use_today": 5,
+      "hit_rate": 0.5,
+      "expected_from_base_rate": 5.26,
+      "use_today": 20,
+      "base_rate": 0.526,
+      "without_history": 28,
+      "without_history_use_today": 15,
+      "rate_without_history": 0.536,
+      "p_perm_category": 0.7587,
+      "score_without": 2.037,
+      "p_perm_without": 0.1248
+     },
+     {
+      "category": "personal services",
+      "score_contribution": -0.721,
+      "with_history": 6,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.79,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 32,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.156,
+      "p_perm_category": 1.0,
+      "score_without": 2.575,
+      "p_perm_without": 0.1001
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 1.854,
+      "p_perm_without": 0.218
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 1.854,
+      "p_perm_without": 0.218
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.323,
+      "with_history": 4,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.32,
+      "use_today": 3,
+      "base_rate": 0.079,
+      "without_history": 34,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.088,
+      "p_perm_category": null,
+      "score_without": 2.178,
+      "p_perm_without": 0.218
+     },
+     {
+      "category": "office",
+      "score_contribution": 1.113,
+      "with_history": 3,
+      "with_history_use_today": 2,
+      "hit_rate": 0.667,
+      "expected_from_base_rate": 0.39,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 35,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.086,
+      "p_perm_category": 0.2484,
+      "score_without": 0.742,
+      "p_perm_without": 0.3288
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 1.854,
+      "p_perm_without": 0.218
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 1.065,
+     "with_history": 40,
+     "with_history_use_today": 12,
+     "hit_rate": 0.3,
+     "expected_from_base_rate": 11.11,
+     "use_today": 33,
+     "base_rate": 0.289,
+     "without_history": 74,
+     "without_history_use_today": 21,
+     "rate_without_history": 0.284,
+     "p_perm_category": 0.3288,
+     "score_without": 0.789,
+     "p_perm_without": 0.2484
+    }
+   },
+   {
+    "cut": 1940,
+    "parcels": 38,
+    "score": 2.141,
+    "p_perm": 0.1465,
+    "n_perm": 10000,
+    "categories": [
+     {
+      "category": "food & drink",
+      "score_contribution": 1.73,
+      "with_history": 22,
+      "with_history_use_today": 7,
+      "hit_rate": 0.318,
+      "expected_from_base_rate": 4.63,
+      "use_today": 8,
+      "base_rate": 0.211,
+      "without_history": 16,
+      "without_history_use_today": 1,
+      "rate_without_history": 0.062,
+      "p_perm_category": 0.0647,
+      "score_without": 0.412,
+      "p_perm_without": 0.513
+     },
+     {
+      "category": "retail goods",
+      "score_contribution": 0.182,
+      "with_history": 9,
+      "with_history_use_today": 5,
+      "hit_rate": 0.556,
+      "expected_from_base_rate": 4.74,
+      "use_today": 20,
+      "base_rate": 0.526,
+      "without_history": 29,
+      "without_history_use_today": 15,
+      "rate_without_history": 0.517,
+      "p_perm_category": 0.6348,
+      "score_without": 1.959,
+      "p_perm_without": 0.0924
+     },
+     {
+      "category": "personal services",
+      "score_contribution": -0.692,
+      "with_history": 6,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.79,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 32,
+      "without_history_use_today": 5,
+      "rate_without_history": 0.156,
+      "p_perm_category": 1.0,
+      "score_without": 2.833,
+      "p_perm_without": 0.0553
+     },
+     {
+      "category": "automotive",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 2.141,
+      "p_perm_without": 0.1465
+     },
+     {
+      "category": "entertainment & assembly",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 2.141,
+      "p_perm_without": 0.1465
+     },
+     {
+      "category": "institutional & religious",
+      "score_contribution": -0.283,
+      "with_history": 4,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.32,
+      "use_today": 3,
+      "base_rate": 0.079,
+      "without_history": 34,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.088,
+      "p_perm_category": null,
+      "score_without": 2.424,
+      "p_perm_without": 0.1465
+     },
+     {
+      "category": "office",
+      "score_contribution": 1.204,
+      "with_history": 2,
+      "with_history_use_today": 2,
+      "hit_rate": 1.0,
+      "expected_from_base_rate": 0.26,
+      "use_today": 5,
+      "base_rate": 0.132,
+      "without_history": 36,
+      "without_history_use_today": 3,
+      "rate_without_history": 0.083,
+      "p_perm_category": 0.1107,
+      "score_without": 0.937,
+      "p_perm_without": 0.2869
+     },
+     {
+      "category": "production & light industry",
+      "score_contribution": 0.0,
+      "with_history": 3,
+      "with_history_use_today": 0,
+      "hit_rate": 0.0,
+      "expected_from_base_rate": 0.0,
+      "use_today": 0,
+      "base_rate": 0.0,
+      "without_history": 35,
+      "without_history_use_today": 0,
+      "rate_without_history": 0.0,
+      "p_perm_category": null,
+      "score_without": 2.141,
+      "p_perm_without": 0.1465
+     }
+    ],
+    "general_storefront": {
+     "categories": [
+      "food & drink",
+      "retail goods",
+      "personal services"
+     ],
+     "score_contribution": 1.22,
+     "with_history": 37,
+     "with_history_use_today": 12,
+     "hit_rate": 0.324,
+     "expected_from_base_rate": 10.16,
+     "use_today": 33,
+     "base_rate": 0.289,
+     "without_history": 77,
+     "without_history_use_today": 21,
+     "rate_without_history": 0.273,
+     "p_perm_category": 0.2869,
+     "score_without": 0.921,
+     "p_perm_without": 0.1107
+    }
+   }
+  ]
+ },
+ "leave_one_parcel_out": [
+  {
+   "cut": 1960,
+   "parcels": 52,
+   "n_perm": 10000,
+   "seed": 20261026,
+   "p_all_parcels": 0.0546,
+   "p_min": 0.0278,
+   "p_max": 0.1481,
+   "n_below_0_05": 12,
+   "n_at_or_above_0_05": 40,
+   "mc_standard_error_at_0_05": 0.0022,
+   "n_within_2_se_of_0_05": 14,
+   "dropped_together": {
+    "review_three_parcels": {
+     "dropped": [
+      "2739 Greenmount Ave",
+      "3419 Greenmount Ave",
+      "3427 Greenmount Ave"
+     ],
+     "property_ids": [
+      "686",
+      "796",
+      "797"
+     ],
+     "parcels_left": 49,
+     "p_perm": 0.4898,
+     "below_0_05": false,
+     "score": 0.299
+    },
+    "multi_tenant_centre": {
+     "dropped": [
+      "2801 Greenmount Ave"
+     ],
+     "property_ids": [
+      "688"
+     ],
+     "parcels_left": 51,
+     "p_perm": 0.0866,
+     "below_0_05": false,
+     "score": 1.503
+    },
+    "all_with_automotive_history": {
+     "dropped": [
+      "2435 Greenmount Ave",
+      "2739 Greenmount Ave",
+      "3419 Greenmount Ave",
+      "3427 Greenmount Ave"
+     ],
+     "property_ids": [
+      "2364",
+      "686",
+      "796",
+      "797"
+     ],
+     "parcels_left": 48,
+     "p_perm": 0.551,
+     "below_0_05": false,
+     "score": -0.433
+    }
+   },
+   "dropped_one_at_a_time": [
+    {
+     "property_id": "797",
+     "address": "3427 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "retail goods": 1,
+      "automotive": 3
+     },
+     "p_perm": 0.1481,
+     "below_0_05": false,
+     "score": 1.624
+    },
+    {
+     "property_id": "686",
+     "address": "2739 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "personal services": 1,
+      "automotive": 1
+     },
+     "p_perm": 0.1235,
+     "below_0_05": false,
+     "score": 2.154
+    },
+    {
+     "property_id": "796",
+     "address": "3419 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "automotive": 1
+     },
+     "p_perm": 0.0961,
+     "below_0_05": false,
+     "score": 2.1
+    },
+    {
+     "property_id": "683",
+     "address": "2721 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "production & light industry"
+     ],
+     "decades_on_record": {
+      "institutional & religious": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0884,
+     "below_0_05": false,
+     "score": 2.113
+    },
+    {
+     "property_id": "688",
+     "address": "2801 Greenmount Ave",
+     "block_side": "2800 east (odd)",
+     "use_today": [
+      "automotive",
+      "food & drink",
+      "personal services",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 2,
+      "personal services": 2,
+      "entertainment & assembly": 1,
+      "institutional & religious": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0866,
+     "below_0_05": false,
+     "score": 1.503
+    },
+    {
+     "property_id": "692",
+     "address": "2863 Greenmount Ave",
+     "block_side": "2800 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0866,
+     "below_0_05": false,
+     "score": 2.861
+    },
+    {
+     "property_id": "789",
+     "address": "3405 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0823,
+     "below_0_05": false,
+     "score": 2.433
+    },
+    {
+     "property_id": "786",
+     "address": "3400 Greenmount Ave",
+     "block_side": "3400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0806,
+     "below_0_05": false,
+     "score": 2.406
+    },
+    {
+     "property_id": "792",
+     "address": "3410 Greenmount Ave",
+     "block_side": "3400 west (even)",
+     "use_today": [
+      "personal services"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0806,
+     "below_0_05": false,
+     "score": 2.776
+    },
+    {
+     "property_id": "775",
+     "address": "3322 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 3,
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0739,
+     "below_0_05": false,
+     "score": 1.916
+    },
+    {
+     "property_id": "2364",
+     "address": "2435 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "automotive": 1
+     },
+     "p_perm": 0.0726,
+     "below_0_05": false,
+     "score": 2.1
+    },
+    {
+     "property_id": "664",
+     "address": "2637 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "retail goods": 1,
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0684,
+     "below_0_05": false,
+     "score": 2.738
+    },
+    {
+     "property_id": "793",
+     "address": "3411 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0682,
+     "below_0_05": false,
+     "score": 2.63
+    },
+    {
+     "property_id": "2351",
+     "address": "2401 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0633,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "2352",
+     "address": "2405 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 2,
+      "personal services": 1
+     },
+     "p_perm": 0.0633,
+     "below_0_05": false,
+     "score": 3.056
+    },
+    {
+     "property_id": "788",
+     "address": "3403 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "personal services": 2
+     },
+     "p_perm": 0.0623,
+     "below_0_05": false,
+     "score": 2.743
+    },
+    {
+     "property_id": "2428",
+     "address": "2522 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0601,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "2433",
+     "address": "2542 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "production & light industry"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0601,
+     "below_0_05": false,
+     "score": 2.671
+    },
+    {
+     "property_id": "2439",
+     "address": "2554 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0601,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "772",
+     "address": "3308 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0586,
+     "below_0_05": false,
+     "score": 2.963
+    },
+    {
+     "property_id": "2335",
+     "address": "2400 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0569,
+     "below_0_05": false,
+     "score": 2.895
+    },
+    {
+     "property_id": "2337",
+     "address": "2420 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "personal services"
+     ],
+     "decades_on_record": {
+      "retail goods": 1
+     },
+     "p_perm": 0.0569,
+     "below_0_05": false,
+     "score": 2.885
+    },
+    {
+     "property_id": "2338",
+     "address": "2424 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0569,
+     "below_0_05": false,
+     "score": 2.895
+    },
+    {
+     "property_id": "2339",
+     "address": "2426 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0569,
+     "below_0_05": false,
+     "score": 2.63
+    },
+    {
+     "property_id": "2486",
+     "address": "3713 Greenmount Ave",
+     "block_side": "3700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0548,
+     "below_0_05": false,
+     "score": 2.895
+    },
+    {
+     "property_id": "2485",
+     "address": "3717 Greenmount Ave",
+     "block_side": "3700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0548,
+     "below_0_05": false,
+     "score": 2.895
+    },
+    {
+     "property_id": "3716",
+     "address": "2304 Greenmount Ave",
+     "block_side": "2300 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0546,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "671",
+     "address": "2700 Greenmount Ave",
+     "block_side": "2700 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 2
+     },
+     "p_perm": 0.0546,
+     "below_0_05": false,
+     "score": 2.974
+    },
+    {
+     "property_id": "695",
+     "address": "2903 Greenmount Ave",
+     "block_side": "2900 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0546,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "2493",
+     "address": "3627 Greenmount Ave",
+     "block_side": "3600 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0546,
+     "below_0_05": false,
+     "score": 2.643
+    },
+    {
+     "property_id": "2358",
+     "address": "2417 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0542,
+     "below_0_05": false,
+     "score": 2.684
+    },
+    {
+     "property_id": "2362",
+     "address": "2427 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0542,
+     "below_0_05": false,
+     "score": 2.684
+    },
+    {
+     "property_id": "2363",
+     "address": "2429 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0542,
+     "below_0_05": false,
+     "score": 2.956
+    },
+    {
+     "property_id": "2297",
+     "address": "2511 Greenmount Ave",
+     "block_side": "2500 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 2
+     },
+     "p_perm": 0.0531,
+     "below_0_05": false,
+     "score": 3.002
+    },
+    {
+     "property_id": "2299",
+     "address": "2527 Greenmount Ave",
+     "block_side": "2500 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0531,
+     "below_0_05": false,
+     "score": 2.63
+    },
+    {
+     "property_id": "771",
+     "address": "3302 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "personal services",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0519,
+     "below_0_05": false,
+     "score": 2.817
+    },
+    {
+     "property_id": "777",
+     "address": "3331 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0506,
+     "below_0_05": false,
+     "score": 2.847
+    },
+    {
+     "property_id": "779",
+     "address": "3339 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0506,
+     "below_0_05": false,
+     "score": 2.915
+    },
+    {
+     "property_id": "782",
+     "address": "3351 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0506,
+     "below_0_05": false,
+     "score": 2.657
+    },
+    {
+     "property_id": "684",
+     "address": "2731 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 2
+     },
+     "p_perm": 0.0503,
+     "below_0_05": false,
+     "score": 2.981
+    },
+    {
+     "property_id": "666",
+     "address": "2643 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0489,
+     "below_0_05": true,
+     "score": 2.895
+    },
+    {
+     "property_id": "799",
+     "address": "3433 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0478,
+     "below_0_05": true,
+     "score": 2.895
+    },
+    {
+     "property_id": "790",
+     "address": "3407 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0464,
+     "below_0_05": true,
+     "score": 2.895
+    },
+    {
+     "property_id": "787",
+     "address": "3401 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 1
+     },
+     "p_perm": 0.0458,
+     "below_0_05": true,
+     "score": 2.949
+    },
+    {
+     "property_id": "641",
+     "address": "2603 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0455,
+     "below_0_05": true,
+     "score": 2.895
+    },
+    {
+     "property_id": "2395",
+     "address": "2514 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0449,
+     "below_0_05": true,
+     "score": 2.63
+    },
+    {
+     "property_id": "800",
+     "address": "3435 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0429,
+     "below_0_05": true,
+     "score": 2.847
+    },
+    {
+     "property_id": "2304",
+     "address": "2500 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "food & drink": 2,
+      "entertainment & assembly": 1,
+      "office": 1
+     },
+     "p_perm": 0.0423,
+     "below_0_05": true,
+     "score": 3.151
+    },
+    {
+     "property_id": "791",
+     "address": "3409 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0365,
+     "below_0_05": true,
+     "score": 2.874
+    },
+    {
+     "property_id": "770",
+     "address": "3300 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 1
+     },
+     "p_perm": 0.0364,
+     "below_0_05": true,
+     "score": 2.949
+    },
+    {
+     "property_id": "685",
+     "address": "2733 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0345,
+     "below_0_05": true,
+     "score": 2.915
+    },
+    {
+     "property_id": "1118",
+     "address": "2601 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 2
+     },
+     "p_perm": 0.0278,
+     "below_0_05": true,
+     "score": 2.974
+    }
+   ]
+  },
+  {
+   "cut": 1940,
+   "parcels": 52,
+   "n_perm": 10000,
+   "seed": 20261026,
+   "p_all_parcels": 0.0243,
+   "p_min": 0.0123,
+   "p_max": 0.0706,
+   "n_below_0_05": 48,
+   "n_at_or_above_0_05": 4,
+   "mc_standard_error_at_0_05": 0.0022,
+   "n_within_2_se_of_0_05": 2,
+   "dropped_together": {
+    "review_three_parcels": {
+     "dropped": [
+      "2739 Greenmount Ave",
+      "3419 Greenmount Ave",
+      "3427 Greenmount Ave"
+     ],
+     "property_ids": [
+      "686",
+      "796",
+      "797"
+     ],
+     "parcels_left": 49,
+     "p_perm": 0.2931,
+     "below_0_05": false,
+     "score": 0.974
+    },
+    "multi_tenant_centre": {
+     "dropped": [
+      "2801 Greenmount Ave"
+     ],
+     "property_ids": [
+      "688"
+     ],
+     "parcels_left": 51,
+     "p_perm": 0.0505,
+     "below_0_05": false,
+     "score": 1.987
+    },
+    "all_with_automotive_history": {
+     "dropped": [
+      "2435 Greenmount Ave",
+      "2739 Greenmount Ave",
+      "3419 Greenmount Ave",
+      "3427 Greenmount Ave"
+     ],
+     "property_ids": [
+      "2364",
+      "686",
+      "796",
+      "797"
+     ],
+     "parcels_left": 48,
+     "p_perm": 0.3398,
+     "below_0_05": false,
+     "score": 0.256
+    }
+   },
+   "dropped_one_at_a_time": [
+    {
+     "property_id": "797",
+     "address": "3427 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "retail goods": 1,
+      "automotive": 3
+     },
+     "p_perm": 0.0706,
+     "below_0_05": false,
+     "score": 2.273
+    },
+    {
+     "property_id": "686",
+     "address": "2739 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "personal services": 1,
+      "automotive": 1
+     },
+     "p_perm": 0.056,
+     "below_0_05": false,
+     "score": 2.803
+    },
+    {
+     "property_id": "688",
+     "address": "2801 Greenmount Ave",
+     "block_side": "2800 east (odd)",
+     "use_today": [
+      "automotive",
+      "food & drink",
+      "personal services",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 2,
+      "personal services": 2,
+      "entertainment & assembly": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0505,
+     "below_0_05": false,
+     "score": 1.987
+    },
+    {
+     "property_id": "692",
+     "address": "2863 Greenmount Ave",
+     "block_side": "2800 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0505,
+     "below_0_05": false,
+     "score": 3.496
+    },
+    {
+     "property_id": "796",
+     "address": "3419 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "automotive": 1
+     },
+     "p_perm": 0.0444,
+     "below_0_05": true,
+     "score": 2.748
+    },
+    {
+     "property_id": "683",
+     "address": "2721 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "production & light industry"
+     ],
+     "decades_on_record": {
+      "institutional & religious": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0396,
+     "below_0_05": true,
+     "score": 2.762
+    },
+    {
+     "property_id": "789",
+     "address": "3405 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "production & light industry": 1
+     },
+     "p_perm": 0.0387,
+     "below_0_05": true,
+     "score": 3.052
+    },
+    {
+     "property_id": "786",
+     "address": "3400 Greenmount Ave",
+     "block_side": "3400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0371,
+     "below_0_05": true,
+     "score": 3.025
+    },
+    {
+     "property_id": "792",
+     "address": "3410 Greenmount Ave",
+     "block_side": "3400 west (even)",
+     "use_today": [
+      "personal services"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0371,
+     "below_0_05": true,
+     "score": 3.411
+    },
+    {
+     "property_id": "775",
+     "address": "3322 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "food & drink": 3,
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0343,
+     "below_0_05": true,
+     "score": 2.535
+    },
+    {
+     "property_id": "2364",
+     "address": "2435 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "automotive": 1
+     },
+     "p_perm": 0.0324,
+     "below_0_05": true,
+     "score": 2.748
+    },
+    {
+     "property_id": "793",
+     "address": "3411 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0306,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "772",
+     "address": "3308 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "production & light industry": 1
+     },
+     "p_perm": 0.0288,
+     "below_0_05": true,
+     "score": 3.582
+    },
+    {
+     "property_id": "2351",
+     "address": "2401 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0282,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2352",
+     "address": "2405 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0282,
+     "below_0_05": true,
+     "score": 3.523
+    },
+    {
+     "property_id": "788",
+     "address": "3403 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "personal services": 2
+     },
+     "p_perm": 0.0277,
+     "below_0_05": true,
+     "score": 3.392
+    },
+    {
+     "property_id": "1118",
+     "address": "2601 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0259,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2297",
+     "address": "2511 Greenmount Ave",
+     "block_side": "2500 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 2
+     },
+     "p_perm": 0.025,
+     "below_0_05": true,
+     "score": 3.65
+    },
+    {
+     "property_id": "2428",
+     "address": "2522 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.025,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2299",
+     "address": "2527 Greenmount Ave",
+     "block_side": "2500 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.025,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2433",
+     "address": "2542 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "production & light industry"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.025,
+     "below_0_05": true,
+     "score": 3.319
+    },
+    {
+     "property_id": "2439",
+     "address": "2554 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.025,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "641",
+     "address": "2603 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0246,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "664",
+     "address": "2637 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "retail goods": 1,
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0246,
+     "below_0_05": true,
+     "score": 3.387
+    },
+    {
+     "property_id": "666",
+     "address": "2643 Greenmount Ave",
+     "block_side": "2600 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0246,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "3716",
+     "address": "2304 Greenmount Ave",
+     "block_side": "2300 west (even)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0243,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "671",
+     "address": "2700 Greenmount Ave",
+     "block_side": "2700 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 2
+     },
+     "p_perm": 0.0243,
+     "below_0_05": true,
+     "score": 3.623
+    },
+    {
+     "property_id": "695",
+     "address": "2903 Greenmount Ave",
+     "block_side": "2900 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0243,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2493",
+     "address": "3627 Greenmount Ave",
+     "block_side": "3600 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0243,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2358",
+     "address": "2417 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0235,
+     "below_0_05": true,
+     "score": 3.333
+    },
+    {
+     "property_id": "2362",
+     "address": "2427 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0235,
+     "below_0_05": true,
+     "score": 3.333
+    },
+    {
+     "property_id": "2363",
+     "address": "2429 Greenmount Ave",
+     "block_side": "2400 east (odd)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0235,
+     "below_0_05": true,
+     "score": 3.604
+    },
+    {
+     "property_id": "799",
+     "address": "3433 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0227,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "771",
+     "address": "3302 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "personal services",
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0225,
+     "below_0_05": true,
+     "score": 3.452
+    },
+    {
+     "property_id": "2335",
+     "address": "2400 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0223,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "2337",
+     "address": "2420 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "personal services"
+     ],
+     "decades_on_record": {
+      "retail goods": 1
+     },
+     "p_perm": 0.0223,
+     "below_0_05": true,
+     "score": 3.52
+    },
+    {
+     "property_id": "2338",
+     "address": "2424 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "entertainment & assembly": 1
+     },
+     "p_perm": 0.0223,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "2339",
+     "address": "2426 Greenmount Ave",
+     "block_side": "2400 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0223,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "2486",
+     "address": "3713 Greenmount Ave",
+     "block_side": "3700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0218,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "2485",
+     "address": "3717 Greenmount Ave",
+     "block_side": "3700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0218,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "777",
+     "address": "3331 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0215,
+     "below_0_05": true,
+     "score": 3.496
+    },
+    {
+     "property_id": "779",
+     "address": "3339 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0215,
+     "below_0_05": true,
+     "score": 3.55
+    },
+    {
+     "property_id": "782",
+     "address": "3351 Greenmount Ave",
+     "block_side": "3300 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0215,
+     "below_0_05": true,
+     "score": 3.305
+    },
+    {
+     "property_id": "790",
+     "address": "3407 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0209,
+     "below_0_05": true,
+     "score": 3.514
+    },
+    {
+     "property_id": "787",
+     "address": "3401 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 1
+     },
+     "p_perm": 0.0203,
+     "below_0_05": true,
+     "score": 3.568
+    },
+    {
+     "property_id": "684",
+     "address": "2731 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 2
+     },
+     "p_perm": 0.0201,
+     "below_0_05": true,
+     "score": 3.6
+    },
+    {
+     "property_id": "2395",
+     "address": "2514 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {},
+     "p_perm": 0.0182,
+     "below_0_05": true,
+     "score": 3.278
+    },
+    {
+     "property_id": "800",
+     "address": "3435 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "office"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0177,
+     "below_0_05": true,
+     "score": 3.496
+    },
+    {
+     "property_id": "2304",
+     "address": "2500 Greenmount Ave",
+     "block_side": "2500 west (even)",
+     "use_today": [
+      "automotive"
+     ],
+     "decades_on_record": {
+      "food & drink": 2,
+      "entertainment & assembly": 1,
+      "office": 1
+     },
+     "p_perm": 0.0173,
+     "below_0_05": true,
+     "score": 3.8
+    },
+    {
+     "property_id": "791",
+     "address": "3409 Greenmount Ave",
+     "block_side": "3400 east (odd)",
+     "use_today": [
+      "retail goods"
+     ],
+     "decades_on_record": {
+      "food & drink": 1
+     },
+     "p_perm": 0.0162,
+     "below_0_05": true,
+     "score": 3.523
+    },
+    {
+     "property_id": "770",
+     "address": "3300 Greenmount Ave",
+     "block_side": "3300 west (even)",
+     "use_today": [
+      "food & drink"
+     ],
+     "decades_on_record": {
+      "personal services": 1
+     },
+     "p_perm": 0.0149,
+     "below_0_05": true,
+     "score": 3.568
+    },
+    {
+     "property_id": "685",
+     "address": "2733 Greenmount Ave",
+     "block_side": "2700 east (odd)",
+     "use_today": [
+      "institutional & religious"
+     ],
+     "decades_on_record": {
+      "food & drink": 1,
+      "personal services": 1
+     },
+     "p_perm": 0.0123,
+     "below_0_05": true,
+     "score": 3.55
+    }
+   ]
+  }
+ ],
+ "other_blocks_more_shuffles": [
+  {
+   "cut": 1960,
+   "n_perm": 100000,
+   "seed": 20261026,
+   "p_perm": 0.0549,
+   "mc_standard_error": 0.0007
+  },
+  {
+   "cut": 1940,
+   "n_perm": 100000,
+   "seed": 20261026,
+   "p_perm": 0.0235,
+   "mc_standard_error": 0.0005
+  }
+ ],
+ "other_blocks_without_rows_named_in_a8": {
+  "rows_left_out": [
+   "41452",
+   "41462"
+  ],
+  "results": [
+   {
+    "cut": 1960,
+    "parcels": 52,
+    "parcels_with_history": 32,
+    "rows": 416,
+    "present": 57,
+    "beta": 0.707,
+    "odds_3_decades": 2.66,
+    "lr": 1.82,
+    "p_lr": 0.0889,
+    "p_perm": 0.0768,
+    "score": 2.504,
+    "auc_base": 0.707,
+    "auc_history": 0.724,
+    "beta_with_depth_control": 0.619,
+    "p_lr_with_depth_control": 0.138,
+    "by_history": [
+     {
+      "group": "none on record",
+      "pairs": 367,
+      "present": 47,
+      "expected": 49.5
+     },
+     {
+      "group": "1 decade",
+      "pairs": 38,
+      "present": 6,
+      "expected": 5.0
+     },
+     {
+      "group": "2 or more decades",
+      "pairs": 11,
+      "present": 4,
+      "expected": 2.6
+     }
+    ]
+   },
+   {
+    "cut": 1940,
+    "parcels": 52,
+    "parcels_with_history": 31,
+    "rows": 416,
+    "present": 57,
+    "beta": 0.957,
+    "odds_3_decades": 3.77,
+    "lr": 3.1,
+    "p_lr": 0.039,
+    "p_perm": 0.0246,
+    "score": 3.14,
+    "auc_base": 0.707,
+    "auc_history": 0.732,
+    "beta_with_depth_control": 0.975,
+    "p_lr_with_depth_control": 0.0489,
+    "by_history": [
+     {
+      "group": "none on record",
+      "pairs": 371,
+      "present": 47,
+      "expected": 50.0
+     },
+     {
+      "group": "1 decade",
+      "pairs": 36,
+      "present": 6,
+      "expected": 5.0
+     },
+     {
+      "group": "2 or more decades",
+      "pairs": 9,
+      "present": 4,
+      "expected": 1.9
+     }
+    ]
+   }
+  ]
+ },
+ "selection_empty_vs_occupied": [
+  {
+   "cut": 1960,
+   "n_empty": 24,
+   "n_occupied": 38,
+   "n_left_out": 7,
+   "n_perm": 10000,
+   "seed": 20261026,
+   "measures": [
+    {
+     "measure": "share with any proven use on record",
+     "empty_count": 21,
+     "occupied_count": 37,
+     "empty": 0.875,
+     "occupied": 0.974,
+     "difference": -0.099,
+     "p_perm_two_sided": 0.2959,
+     "detectable_difference_80pct_power": 0.179
+    },
+    {
+     "measure": "mean decades with a proven use",
+     "empty": 3.875,
+     "occupied": 3.684,
+     "difference": 0.191,
+     "p_perm_two_sided": 0.7404,
+     "detectable_difference_80pct_power": 1.463
+    },
+    {
+     "measure": "mean number of use categories on record",
+     "empty": 3.208,
+     "occupied": 3.5,
+     "difference": -0.292,
+     "p_perm_two_sided": 0.5963,
+     "detectable_difference_80pct_power": 1.39
+    }
+   ],
+   "category_mix": {
+    "statistic": "sum over the use categories of the squared difference in shares",
+    "value": 0.1105,
+    "p_perm": 0.4896,
+    "categories": [
+     {
+      "category": "food & drink",
+      "empty_count": 15,
+      "occupied_count": 29,
+      "empty": 0.625,
+      "occupied": 0.763,
+      "difference": -0.138,
+      "p_perm_two_sided": 0.27,
+      "detectable_difference_80pct_power": 0.333
+     },
+     {
+      "category": "retail goods",
+      "empty_count": 10,
+      "occupied_count": 25,
+      "empty": 0.417,
+      "occupied": 0.658,
+      "difference": -0.241,
+      "p_perm_two_sided": 0.0753,
+      "detectable_difference_80pct_power": 0.357
+     },
+     {
+      "category": "personal services",
+      "empty_count": 15,
+      "occupied_count": 19,
+      "empty": 0.625,
+      "occupied": 0.5,
+      "difference": 0.125,
+      "p_perm_two_sided": 0.4385,
+      "detectable_difference_80pct_power": 0.367
+     },
+     {
+      "category": "automotive",
+      "empty_count": 6,
+      "occupied_count": 8,
+      "empty": 0.25,
+      "occupied": 0.211,
+      "difference": 0.039,
+      "p_perm_two_sided": 0.7593,
+      "detectable_difference_80pct_power": 0.31
+     },
+     {
+      "category": "entertainment & assembly",
+      "empty_count": 7,
+      "occupied_count": 12,
+      "empty": 0.292,
+      "occupied": 0.316,
+      "difference": -0.024,
+      "p_perm_two_sided": 1.0,
+      "detectable_difference_80pct_power": 0.342
+     },
+     {
+      "category": "institutional & religious",
+      "empty_count": 6,
+      "occupied_count": 9,
+      "empty": 0.25,
+      "occupied": 0.237,
+      "difference": 0.013,
+      "p_perm_two_sided": 1.0,
+      "detectable_difference_80pct_power": 0.318
+     },
+     {
+      "category": "office",
+      "empty_count": 10,
+      "occupied_count": 14,
+      "empty": 0.417,
+      "occupied": 0.368,
+      "difference": 0.048,
+      "p_perm_two_sided": 0.7881,
+      "detectable_difference_80pct_power": 0.361
+     },
+     {
+      "category": "production & light industry",
+      "empty_count": 8,
+      "occupied_count": 17,
+      "empty": 0.333,
+      "occupied": 0.447,
+      "difference": -0.114,
+      "p_perm_two_sided": 0.4312,
+      "detectable_difference_80pct_power": 0.362
+     }
+    ]
+   },
+   "by_block_side": [
+    {
+     "block_side_id": "65",
+     "empty": 7,
+     "occupied": 2
+    },
+    {
+     "block_side_id": "67",
+     "empty": 4,
+     "occupied": 6
+    },
+    {
+     "block_side_id": "68",
+     "empty": 5,
+     "occupied": 3
+    },
+    {
+     "block_side_id": "69",
+     "empty": 2,
+     "occupied": 8
+    },
+    {
+     "block_side_id": "70",
+     "empty": 3,
+     "occupied": 4
+    },
+    {
+     "block_side_id": "71",
+     "empty": 2,
+     "occupied": 9
+    },
+    {
+     "block_side_id": "72",
+     "empty": 1,
+     "occupied": 6
+    }
+   ]
+  },
+  {
+   "cut": 1940,
+   "n_empty": 24,
+   "n_occupied": 38,
+   "n_left_out": 7,
+   "n_perm": 10000,
+   "seed": 20261026,
+   "measures": [
+    {
+     "measure": "share with any proven use on record",
+     "empty_count": 20,
+     "occupied_count": 37,
+     "empty": 0.833,
+     "occupied": 0.974,
+     "difference": -0.14,
+     "p_perm_two_sided": 0.0695,
+     "detectable_difference_80pct_power": 0.196
+    },
+    {
+     "measure": "mean decades with a proven use",
+     "empty": 3.042,
+     "occupied": 3.0,
+     "difference": 0.042,
+     "p_perm_two_sided": 0.9316,
+     "detectable_difference_80pct_power": 1.135
+    },
+    {
+     "measure": "mean number of use categories on record",
+     "empty": 2.875,
+     "occupied": 3.237,
+     "difference": -0.362,
+     "p_perm_two_sided": 0.4825,
+     "detectable_difference_80pct_power": 1.325
+    }
+   ],
+   "category_mix": {
+    "statistic": "sum over the use categories of the squared difference in shares",
+    "value": 0.1155,
+    "p_perm": 0.4294,
+    "categories": [
+     {
+      "category": "food & drink",
+      "empty_count": 14,
+      "occupied_count": 28,
+      "empty": 0.583,
+      "occupied": 0.737,
+      "difference": -0.154,
+      "p_perm_two_sided": 0.2722,
+      "detectable_difference_80pct_power": 0.342
+     },
+     {
+      "category": "retail goods",
+      "empty_count": 10,
+      "occupied_count": 24,
+      "empty": 0.417,
+      "occupied": 0.632,
+      "difference": -0.215,
+      "p_perm_two_sided": 0.1208,
+      "detectable_difference_80pct_power": 0.361
+     },
+     {
+      "category": "personal services",
+      "empty_count": 14,
+      "occupied_count": 18,
+      "empty": 0.583,
+      "occupied": 0.474,
+      "difference": 0.11,
+      "p_perm_two_sided": 0.4469,
+      "detectable_difference_80pct_power": 0.369
+     },
+     {
+      "category": "automotive",
+      "empty_count": 6,
+      "occupied_count": 6,
+      "empty": 0.25,
+      "occupied": 0.158,
+      "difference": 0.092,
+      "p_perm_two_sided": 0.5111,
+      "detectable_difference_80pct_power": 0.291
+     },
+     {
+      "category": "entertainment & assembly",
+      "empty_count": 6,
+      "occupied_count": 10,
+      "empty": 0.25,
+      "occupied": 0.263,
+      "difference": -0.013,
+      "p_perm_two_sided": 1.0,
+      "detectable_difference_80pct_power": 0.325
+     },
+     {
+      "category": "institutional & religious",
+      "empty_count": 5,
+      "occupied_count": 9,
+      "empty": 0.208,
+      "occupied": 0.237,
+      "difference": -0.029,
+      "p_perm_two_sided": 1.0,
+      "detectable_difference_80pct_power": 0.31
+     },
+     {
+      "category": "office",
+      "empty_count": 7,
+      "occupied_count": 11,
+      "empty": 0.292,
+      "occupied": 0.289,
+      "difference": 0.002,
+      "p_perm_two_sided": 1.0,
+      "detectable_difference_80pct_power": 0.337
+     },
+     {
+      "category": "production & light industry",
+      "empty_count": 7,
+      "occupied_count": 17,
+      "empty": 0.292,
+      "occupied": 0.447,
+      "difference": -0.156,
+      "p_perm_two_sided": 0.2921,
+      "detectable_difference_80pct_power": 0.357
+     }
+    ]
+   },
+   "by_block_side": [
+    {
+     "block_side_id": "65",
+     "empty": 7,
+     "occupied": 2
+    },
+    {
+     "block_side_id": "67",
+     "empty": 4,
+     "occupied": 6
+    },
+    {
+     "block_side_id": "68",
+     "empty": 5,
+     "occupied": 3
+    },
+    {
+     "block_side_id": "69",
+     "empty": 2,
+     "occupied": 8
+    },
+    {
+     "block_side_id": "70",
+     "empty": 3,
+     "occupied": 4
+    },
+    {
+     "block_side_id": "71",
+     "empty": 2,
+     "occupied": 9
+    },
+    {
+     "block_side_id": "72",
+     "empty": 1,
+     "occupied": 6
+    }
+   ]
+  }
+ ]
 }

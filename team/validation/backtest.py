@@ -15,6 +15,10 @@ beta x log(1 + decades on record before the cut-off). Three data sets:
   frontage_sponsor   the same parcels, sponsor records only (the kind of evidence the other blocks have)
   other_blocks       Greenmount parcels outside the frontage: history from the sponsor's curated
                      records, use today coded blind from the sponsor's 2026 storefront summaries
+
+Added after the sponsor's review of 17 November 2026 (the decision rule and the first results are unchanged):
+per_category(), leave_one_parcel_out(), the bootstrap interval in transfer() and selection_empty_vs_occupied().
+They were written after the results were seen, so they describe the result and are not tests agreed in advance.
 """
 import collections
 import csv
@@ -37,7 +41,16 @@ FRONTAGE_SIDES = {'65', '67', '68', '69', '70', '71', '72'}
 GENERIC = 'store building (generic)'
 CUTS = (1960, 1940)
 N_PERM = 10000
+N_BOOT = 10000
 SEED = 20261026
+# parcels the sponsor's review of 17 Nov 2026 asked to see dropped (street numbers on Greenmount Ave)
+REVIEW_DROPS = (('review_three_parcels', ('3419', '2739', '3427')), ('multi_tenant_centre', ('2801',)))
+# the two history rows the review's finding A8 named (property_incidents.id, at 3419 and 3427): each is dated before
+# the garage came and is coded automotive from a sentence about what came later. Left out in one sensitivity run.
+# This is not the fix for A8. The fix is to code every row from the use stated at its date (extractor work).
+A8_ROWS = ('41452', '41462')
+# the uses that fit an ordinary shop front, taken together in per_category(); the grouping is the team's
+STOREFRONT = ('food & drink', 'retail goods', 'personal services')
 # the week-1 class A rule: records that state a use (team/week1/focus_area.py)
 A_SOURCES = {'polk', 'census_directory'}
 A_CATEGORIES = {'directory', 'advertisement', 'commerce', 'commercial', 'construction', 'institution'}
@@ -60,8 +73,11 @@ def frontage(sponsor_only=False):
     merged = {g['property_id']: g['current_property_id'] for g in gaps if g['current_property_id']}
     props = {k: v for k, v in fa.items() if v['block_side_id'] in FRONTAGE_SIDES and k not in merged}
     now = collections.defaultdict(set)
+    status = collections.defaultdict(list)
     for t in rd('team', 'tenants', 'current_tenants_2026-10.csv'):
         pid = merged.get(t['property_id'], t['property_id'])
+        if pid in props:
+            status[pid].append((t['status'], t['business_type'] or ''))
         if pid in props and t['status'] == 'occupied':
             now[pid] |= {c for c in (t['business_type'] or '').split(' ; ') if c in CATS}
     ev = rd('team', 'extractor', 'out', 'evidence.csv')
@@ -78,8 +94,13 @@ def frontage(sponsor_only=False):
             rows.append((pid, e['use_category'], int(e['year'])))
     parcels = sorted(p for p in props if now.get(p))
     group = {p: props[p]['block_side_id'] for p in parcels}
+    # an empty storefront: no tenant row says occupied, and a row says vacant or for lease (a vacant house is not one)
+    empty = sorted(p for p in props if not now.get(p) and not any(s == 'occupied' for s, _ in status[p])
+                   and any(s in ('vacant', 'for lease') and b != 'residential' for s, b in status[p]))
+    left_out = sorted(p for p in props if not now.get(p) and p not in set(empty))
     return dict(parcels=parcels, now={p: now[p] for p in parcels}, records=rows, group=group,
-                n_unoccupied=len(props) - len(parcels))
+                n_unoccupied=len(props) - len(parcels), empty=empty, left_out=left_out,
+                side={p: props[p]['block_side_id'] for p in props}, address={p: props[p]['address'] for p in props})
 
 
 def nr_summary_row(text):
@@ -88,8 +109,10 @@ def nr_summary_row(text):
     return ('B-5229' in text and text.startswith('Built ca')) or 'Use as of 2013' in text
 
 
-def other_blocks(include_low=True, keep_nr_summary=False):
-    """Greenmount parcels outside the frontage, coded blind (outcomes_other_greenmount_2026-10.csv)."""
+def other_blocks(include_low=True, keep_nr_summary=False, skip_ids=()):
+    """Greenmount parcels outside the frontage, coded blind (outcomes_other_greenmount_2026-10.csv).
+
+    skip_ids leaves out history rows by property_incidents.id; it is used for one sensitivity run only (A8_ROWS)."""
     oc = [r for r in rd('team', 'validation', 'outcomes_other_greenmount_2026-10.csv') if r['included'] == 'yes']
     if not include_low:
         oc = [r for r in oc if r['coding_confidence'] != 'low']
@@ -107,6 +130,8 @@ def other_blocks(include_low=True, keep_nr_summary=False):
     for r in rd('property_incidents.csv'):
         if r['property_id'] not in keep or is_admin(r['source']):
             continue
+        if r['id'] in skip_ids:
+            continue
         if not keep_nr_summary and nr_summary_row(r['summary']):
             continue   # the leak found in the sponsor's review of 17 Nov 2026: frontage() left these out, this did not
         b = biz.get(r['id'], [])
@@ -120,7 +145,7 @@ def other_blocks(include_low=True, keep_nr_summary=False):
             s = 'named store'
         if c in CATS and s != GENERIC:
             rows.append((r['property_id'], c, int(y)))
-    return dict(parcels=parcels, now=now, records=rows, group=group)
+    return dict(parcels=parcels, now=now, records=rows, group=group, address={r['property_id']: r['address'] for r in oc})
 
 
 def decades(records, cut):
@@ -296,7 +321,27 @@ def analyse(data, cut, perms=N_PERM):
                 by_history=by_history(rows))
 
 
-def transfer(train, test, cut):
+def row_loss(p, y):
+    return -(y * math.log(max(p, 1e-12)) + (1 - y) * math.log(max(1 - p, 1e-12)))
+
+
+def gain_interval(p0, p1, y, per=len(CATS), n_boot=N_BOOT, seed=SEED):
+    """Mean log-loss gain per row (base minus history) and a 95% interval from a parcel-level bootstrap (review A5).
+
+    Rows come in blocks of `per` for each parcel, as design() writes them. Whole parcels are resampled with
+    replacement, not rows, because a parcel's eight rows are not independent. The fitted coefficients stay fixed,
+    so the interval covers the choice of test parcels only, not the uncertainty in the frontage fit."""
+    d = [sum(row_loss(a, t) - row_loss(b, t) for a, b, t in zip(p0[i:i + per], p1[i:i + per], y[i:i + per]))
+         for i in range(0, len(y), per)]
+    m = len(d)
+    rng = random.Random(seed)
+    sims = sorted(sum(rng.choices(d, k=m)) / (m * per) for _ in range(n_boot))
+    lo, hi = sims[int(0.025 * n_boot)], sims[max(int(0.975 * n_boot) - 1, 0)]
+    return dict(gain=round(sum(d) / len(y), 4), gain_ci95=[round(lo, 4), round(hi, 4)], n_boot=n_boot,
+                gain_share_of_resamples_above_zero=round(sum(1 for v in sims if v > 0) / n_boot, 3))
+
+
+def transfer(train, test, cut, n_boot=N_BOOT, seed=SEED):
     """Fit on one set of parcels, score another without refitting."""
     r_tr, r_te = design(train, cut), design(test, cut)
     X1, y1 = matrix(r_tr)
@@ -306,9 +351,12 @@ def transfer(train, test, cut):
     T1, yt = matrix(r_te)
     T0, _ = matrix(r_te, history=False)
     p1, p0 = predict(b1, T1), predict(b0, T0)
-    return dict(cut=cut, logloss_base=round(logloss(p0, yt), 4), logloss_history=round(logloss(p1, yt), 4),
-                auc_base=round(auc(p0, yt), 3), auc_history=round(auc(p1, yt), 3),
-                beta_train=round(b1[-1], 3), better=logloss(p1, yt) < logloss(p0, yt))
+    out = dict(cut=cut, logloss_base=round(logloss(p0, yt), 4), logloss_history=round(logloss(p1, yt), 4),
+               auc_base=round(auc(p0, yt), 3), auc_history=round(auc(p1, yt), 3),
+               beta_train=round(b1[-1], 3), better=logloss(p1, yt) < logloss(p0, yt))
+    out.update(gain_interval(p0, p1, yt, n_boot=n_boot, seed=seed))
+    out['auc_gain'] = round(auc(p1, yt) - auc(p0, yt), 3)
+    return out
 
 
 def leave_one_side_out(data, cut):
@@ -351,6 +399,246 @@ def similarity(data_ids):
     return {k: stats(v) for k, v in data_ids.items()}
 
 
+# ------------------------------------------------------------------ added after the sponsor's review (17 Nov 2026)
+def perm_scores(rows, data, n=N_PERM, seed=SEED):
+    """The score by use category, as observed and under n shuffles.
+
+    The shuffles are the ones permutation_p() makes: whole parcel histories move among parcels on the same block
+    side, from the same seed and in the same order of random draws, so the totals give the same p. A parcel's
+    residual (y minus the category's share of y) does not change when histories move, so only the cells that hold
+    a history are added up. That is what makes one run for every dropped parcel affordable."""
+    rng = random.Random(seed)
+    parcels = data['parcels']
+    k = len(CATS)
+    share = [[0.0, 0] for _ in range(k)]
+    for _, j, _x, _d, yv in rows:
+        share[j][0] += yv
+        share[j][1] += 1
+    resid = {p: [rows[i * k + j][4] - share[j][0] / share[j][1] for j in range(k)] for i, p in enumerate(parcels)}
+    cells = [(p, j, rows[i * k + j][2]) for i, p in enumerate(parcels) for j in range(k) if rows[i * k + j][2]]
+    obs = [0.0] * k
+    for p, j, x in cells:
+        obs[j] += x * resid[p][j]
+    groups = collections.defaultdict(list)
+    for p in parcels:
+        groups[data['group'][p]].append(p)
+    sims = []
+    for _ in range(n):
+        to = {}
+        for ps in groups.values():
+            sh = ps[:]
+            rng.shuffle(sh)
+            to.update(zip(sh, ps))   # the history of parcel sh[i] goes to parcel ps[i]
+        s = [0.0] * k
+        for q, j, x in cells:
+            s[j] += x * resid[to[q]][j]
+        sims.append(s)
+    return obs, sims
+
+
+def p_upper(obs, sims):
+    """One-sided permutation p: the share of shuffles that score at least as high as the real histories."""
+    return (sum(1 for v in sims if v >= obs - 1e-12) + 1) / (len(sims) + 1)
+
+
+def per_category(data, cut, n=N_PERM, seed=SEED):
+    """Where the score comes from (review A3): each use category's part of S, and a plain hit-rate table.
+
+    S is a sum over rows, one row per parcel and use category. A category's contribution is the sum over that
+    category's rows of log(1 + decades on record) x (y minus the category's share of y). The contributions add up
+    to S. p_perm_category tests one category's contribution alone; p_perm_without leaves that category's rows out
+    of S. Both use the shuffles of the main test. They are eight looks at one sample, with no correction."""
+    rows = design(data, cut)
+    obs, sims = perm_scores(rows, data, n, seed)
+    total, tot_sims = sum(obs), [sum(s) for s in sims]
+    npar = len(data['parcels'])
+
+    def table(js):
+        """Hit rates and the score for a set of categories (one category, or a few taken together)."""
+        mine = [r for r in rows if r[1] in js]
+        hist = [r for r in mine if r[2] > 0]
+        today, hit = int(sum(r[4] for r in mine)), int(sum(r[4] for r in hist))
+        rest = len(mine) - len(hist)
+        share = {j: sum(r[4] for r in mine if r[1] == j) / npar for j in js}
+        part, part_sims = sum(obs[j] for j in js), [sum(s[j] for j in js) for s in sims]
+        moves = any(abs(v - part) > 1e-12 for v in part_sims)   # if no shuffle changes it there is nothing to test
+        return dict(
+            score_contribution=round(part, 3),
+            with_history=len(hist), with_history_use_today=hit, hit_rate=round(hit / len(hist), 3) if hist else None,
+            expected_from_base_rate=round(sum(share[r[1]] for r in hist), 2),
+            use_today=today, base_rate=round(today / len(mine), 3),
+            without_history=rest, without_history_use_today=today - hit,
+            rate_without_history=round((today - hit) / rest, 3) if rest else None,
+            p_perm_category=round(p_upper(part, part_sims), 4) if moves else None,
+            score_without=round(total - part, 3),
+            p_perm_without=round(p_upper(total - part, [t - v for t, v in zip(tot_sims, part_sims)]), 4))
+
+    return dict(cut=cut, parcels=npar, score=round(total, 3), p_perm=round(p_upper(total, tot_sims), 4), n_perm=n,
+                categories=[dict(category=c, **table([j])) for j, c in enumerate(CATS)],
+                general_storefront=dict(categories=list(STOREFRONT), **table([CATS.index(c) for c in STOREFRONT])))
+
+
+def without(data, drop):
+    drop = set(drop)
+    return dict(data, parcels=[p for p in data['parcels'] if p not in drop])
+
+
+def leave_one_parcel_out(data, cut, n=N_PERM, seed=SEED, drops=REVIEW_DROPS):
+    """How much the result leans on single parcels (review A4): drop each parcel in turn and run the main test again.
+
+    Every run is the whole test on the parcels that are left: the category shares are worked out again and the
+    histories are shuffled within block sides n times, from the same seed. `drops` names sets of parcels to drop
+    together, by street number on Greenmount Ave; the parcels with automotive use on record are added as one more set."""
+    dec = decades(data['records'], cut)
+
+    def run(drop):
+        sub = without(data, drop)
+        obs, sims = perm_scores(design(sub, cut), sub, n, seed)
+        return p_upper(sum(obs), [sum(s) for s in sims]), sum(obs), len(sub['parcels'])
+
+    p_all, _, _ = run([])
+    each = []
+    for p in data['parcels']:
+        pp, s, _ = run([p])
+        each.append(dict(property_id=p, address=data['address'][p], block_side=data['group'][p],
+                         use_today=sorted(data['now'][p]),
+                         decades_on_record={c: len(dec[p][c]) for c in CATS if dec.get(p, {}).get(c)},
+                         p_perm=round(pp, 4), below_0_05=pp < 0.05, score=round(s, 3)))
+    each.sort(key=lambda d: (-d['p_perm'], d['address']))
+    together = {}
+    sets = [(key, [p for p in data['parcels'] if any(data['address'][p].startswith(x + ' Greenmount') for x in nums)])
+            for key, nums in drops]
+    sets.append(('all_with_automotive_history', [p for p in data['parcels'] if dec.get(p, {}).get('automotive')]))
+    for key, ids in sets:
+        if ids:
+            pp, s, left = run(ids)
+            together[key] = dict(dropped=[data['address'][p] for p in ids], property_ids=ids, parcels_left=left,
+                                 p_perm=round(pp, 4), below_0_05=pp < 0.05, score=round(s, 3))
+    ps = [d['p_perm'] for d in each]
+    below = sum(1 for d in each if d['below_0_05'])
+    se = math.sqrt(0.05 * 0.95 / n)
+    return dict(cut=cut, parcels=len(each), n_perm=n, seed=seed, p_all_parcels=round(p_all, 4),
+                p_min=min(ps), p_max=max(ps), n_below_0_05=below, n_at_or_above_0_05=len(each) - below,
+                mc_standard_error_at_0_05=round(se, 4),
+                n_within_2_se_of_0_05=sum(1 for v in ps if abs(v - 0.05) <= 2 * se),
+                dropped_together=together, dropped_one_at_a_time=each)
+
+
+def more_shuffles(data, cut, n=100000, seed=SEED):
+    """The main test again with ten times the shuffles, to show how far the p can move with the seed (review A4)."""
+    obs, sims = perm_scores(design(data, cut), data, n, seed)
+    p = p_upper(sum(obs), [sum(s) for s in sims])
+    return dict(cut=cut, n_perm=n, seed=seed, p_perm=round(p, 4), mc_standard_error=round(math.sqrt(p * (1 - p) / n), 4))
+
+
+def selection_empty_vs_occupied(fr, cut, n=N_PERM, seed=SEED):
+    """Do the empty frontage storefronts have the same kind of past as the occupied ones (review A9)?
+
+    The back-test can only use parcels that have a use today; the explorer's suggestions are for parcels that are
+    empty. This sets side by side what is on record up to the cut-off for the two groups. Two-sided permutation
+    test: the labels "empty" and "occupied" are shuffled across the parcels n times. With about 24 against 38
+    parcels it can only find large differences; detectable_difference_80pct_power says roughly how large."""
+    dec = decades(fr['records'], cut)
+
+    def feats(p):
+        d = {c: v for c, v in dec.get(p, {}).items() if v}
+        return [1.0 if d else 0.0, float(len(set().union(*d.values()))) if d else 0.0, float(len(d))] + \
+               [1.0 if c in d else 0.0 for c in CATS]
+
+    X = [feats(p) for p in fr['empty'] + fr['parcels']]
+    ne, no, m = len(fr['empty']), len(fr['parcels']), 3 + len(CATS)
+    tot = [sum(x[f] for x in X) for f in range(m)]
+
+    def sums(idx):
+        a = [0.0] * m
+        for i in idx:
+            for f, v in enumerate(X[i]):
+                a[f] += v
+        return a
+
+    def diff(a):
+        return [a[f] / ne - (tot[f] - a[f]) / no for f in range(m)]
+
+    def mix(d):
+        return sum(v * v for v in d[3:])
+
+    a_obs = sums(range(ne))
+    obs = diff(a_obs)
+    rng = random.Random(seed)
+    idx = list(range(ne + no))
+    ge, ge_mix = [0] * m, 0
+    for _ in range(n):
+        rng.shuffle(idx)
+        d = diff(sums(idx[:ne]))
+        for f in range(m):
+            if abs(d[f]) >= abs(obs[f]) - 1e-12:
+                ge[f] += 1
+        if mix(d) >= mix(obs) - 1e-12:
+            ge_mix += 1
+    m_e, m_o = [a_obs[f] / ne for f in range(m)], [(tot[f] - a_obs[f]) / no for f in range(m)]
+    sd = [math.sqrt((sum((x[f] - m_e[f]) ** 2 for x in X[:ne]) + sum((x[f] - m_o[f]) ** 2 for x in X[ne:]))
+                    / (ne + no - 2)) for f in range(m)]
+    reach = 2.8 * math.sqrt(1 / ne + 1 / no)   # two-sided 5% test, 80% power, normal approximation
+
+    def row(f, **first):
+        return dict(first, empty=round(m_e[f], 3), occupied=round(m_o[f], 3), difference=round(obs[f], 3),
+                    p_perm_two_sided=round((ge[f] + 1) / (n + 1), 4),
+                    detectable_difference_80pct_power=round(reach * sd[f], 3))
+
+    sides = sorted(set(fr['side'][p] for p in fr['empty'] + fr['parcels']))
+    return dict(
+        cut=cut, n_empty=ne, n_occupied=no, n_left_out=len(fr['left_out']), n_perm=n, seed=seed,
+        measures=[row(0, measure='share with any proven use on record', empty_count=int(a_obs[0]),
+                      occupied_count=int(tot[0] - a_obs[0])),
+                  row(1, measure='mean decades with a proven use'),
+                  row(2, measure='mean number of use categories on record')],
+        category_mix=dict(
+            statistic='sum over the use categories of the squared difference in shares', value=round(mix(obs), 4),
+            p_perm=round((ge_mix + 1) / (n + 1), 4),
+            categories=[row(3 + j, category=c, empty_count=int(a_obs[3 + j]), occupied_count=int(tot[3 + j] - a_obs[3 + j]))
+                        for j, c in enumerate(CATS)]),
+        by_block_side=[dict(block_side_id=s, empty=sum(1 for p in fr['empty'] if fr['side'][p] == s),
+                            occupied=sum(1 for p in fr['parcels'] if fr['side'][p] == s)) for s in sides])
+
+
+REVIEW_NOTES = dict(
+    review='sponsor\'s review of 17 November 2026',
+    status='Added after the results were seen. These describe the result. They are not part of the decision rule '
+           'and were not agreed in advance.',
+    per_category='A3. score_contribution: the sum over one use category\'s rows of log(1 + decades on record before '
+                 'the cut-off) x (use today, 1 or 0, minus the category\'s share of parcels with that use today). The '
+                 'eight contributions add up to the test statistic (score). with_history: parcels with that use on '
+                 'record up to the cut-off. hit_rate: the share of those with the use today. base_rate: the share of '
+                 'all parcels in the sample with the use today. expected_from_base_rate: with_history x base_rate, '
+                 'the hits to expect if history told nothing. p_perm_category: one-sided permutation p for one '
+                 'category\'s contribution (null where no shuffle changes it). p_perm_without: the main test with '
+                 'that category\'s rows left out. Eight looks at one sample, not corrected. general_storefront takes '
+                 'food & drink, retail goods and personal services together; its counts are pairs of a parcel and a use.',
+    leave_one_parcel_out='A4. The main test run again with one parcel dropped, for every parcel; n_perm shuffles each, '
+                         'same seed. p_all_parcels is the main test from the same code. Near 0.05 a p from n_perm '
+                         'shuffles has a Monte Carlo standard error of mc_standard_error_at_0_05, so the count below '
+                         '0.05 can move by a few parcels with another seed (n_within_2_se_of_0_05 counts the parcels '
+                         'that close to the line). dropped_together: the parcels the review named, by street number. '
+                         'other_blocks_more_shuffles: the main test with 100,000 shuffles, to show the p does not '
+                         'depend on the seed. The decision still uses the 10,000-shuffle p, as planned.',
+    transfer_gain='A5. gain: log loss of the base model minus log loss of the history model on the other blocks, per row '
+                  '(nats; positive means history helps). gain_ci95: percentile interval from n_boot resamples of whole '
+                  'parcels with replacement, same seed as the main test. The coefficients are fitted once on the '
+                  'frontage and held fixed, so the interval does not include the uncertainty of that fit. '
+                  'gain_share_of_resamples_above_zero: the share of resamples in which history helps.',
+    other_blocks_without_rows_named_in_a8='A8. The main test on the other blocks with two history rows left out '
+                                          '(rows_left_out, property_incidents.id). The review named them: each is dated '
+                                          'before a garage came and is coded automotive from a sentence about the later '
+                                          'use. A rough sensitivity run. It is not the fix: the fix is to code every row '
+                                          'from the use stated at its date, and then to run the test again.',
+    selection_empty_vs_occupied='A9. Frontage parcels, all sources. empty: no tenant row says occupied and one says '
+                                'vacant or for lease (houses left out). occupied: the back-test sample. A proven use is a '
+                                'record that states a use in one of the eight categories (not a generic store label). '
+                                'p_perm_two_sided: labels shuffled across the parcels. A description, not a test agreed in '
+                                'advance; with groups this small only large differences can be found '
+                                '(detectable_difference_80pct_power, a normal approximation).')
+
+
 def main():
     fr, frs, ob = frontage(), frontage(sponsor_only=True), other_blocks()
     ob_hi = other_blocks(include_low=False)
@@ -373,6 +661,19 @@ def main():
         rule='other blocks, 1960: permutation p < 0.05 and lower held-out log loss with history (transfer test)',
         p_perm=o['p_perm'], transfer_better=t['better'],
         passes=bool(o['p_perm'] < 0.05 and t['better']))
+    # added after the sponsor's review of 17 Nov 2026; nothing above this line is changed by it
+    res['added_after_review'] = REVIEW_NOTES
+    res['per_category'] = dict(
+        other_blocks=[per_category(ob, c) for c in CUTS],
+        other_blocks_before_leak_fix=[per_category(ob_leak, c) for c in CUTS],
+        frontage=[per_category(fr, c) for c in CUTS],
+        frontage_sponsor_only=[per_category(frs, c) for c in CUTS])
+    res['leave_one_parcel_out'] = [leave_one_parcel_out(ob, c) for c in CUTS]
+    res['other_blocks_more_shuffles'] = [more_shuffles(ob, c) for c in CUTS]
+    ob_a8 = other_blocks(skip_ids=A8_ROWS)
+    res['other_blocks_without_rows_named_in_a8'] = dict(
+        rows_left_out=list(A8_ROWS), results=[analyse(ob_a8, c) for c in CUTS])
+    res['selection_empty_vs_occupied'] = [selection_empty_vs_occupied(fr, c) for c in CUTS]
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     with open(os.path.join(HERE, 'out', 'backtest_v2.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(res, fh, indent=1)
@@ -386,6 +687,27 @@ def main():
             print(f"{k:38s} cut {a['cut']}: log loss {a['logloss_base']} -> {a['logloss_history']}, "
                   f"AUC {a['auc_base']} -> {a['auc_history']}, better {a['better']}")
     print('decision:', res['decision'])
+    print('-- added after the review of 17 Nov 2026 (descriptions, not part of the rule)')
+    for a in res['transfer_frontage_sponsor_to_other']:
+        print(f"transfer gain (sponsor records)        cut {a['cut']}: {a['gain']} nats per row, 95% interval "
+              f"{a['gain_ci95'][0]} to {a['gain_ci95'][1]} ({a['n_boot']} parcel resamples)")
+    for a in res['per_category']['other_blocks']:
+        parts = ', '.join(f"{c['category']} {c['score_contribution']} ({c['with_history_use_today']}/{c['with_history']}"
+                          f" vs base {c['base_rate']})" for c in a['categories'])
+        print(f"per category, other blocks             cut {a['cut']}: score {a['score']} = {parts}")
+    for a in res['leave_one_parcel_out']:
+        print(f"leave one parcel out, other blocks     cut {a['cut']}: p from {a['p_min']} to {a['p_max']}, "
+              f"{a['n_below_0_05']} of {a['parcels']} below 0.05; dropped together: "
+              + ', '.join(f"{k} p {v['p_perm']}" for k, v in a['dropped_together'].items()))
+    for a in res['other_blocks_more_shuffles']:
+        print(f"main test with {a['n_perm']} shuffles         cut {a['cut']}: p {a['p_perm']} "
+              f"(Monte Carlo standard error {a['mc_standard_error']})")
+    for a in res['other_blocks_without_rows_named_in_a8']['results']:
+        print(f"other blocks, two A8 rows left out     cut {a['cut']}: p_perm {a['p_perm']}, score {a['score']}")
+    for a in res['selection_empty_vs_occupied']:
+        print(f"empty against occupied, frontage       cut {a['cut']}: {a['n_empty']} empty, {a['n_occupied']} occupied; "
+              + '; '.join(f"{r['measure']} {r['empty']} vs {r['occupied']} (p {r['p_perm_two_sided']})" for r in a['measures'])
+              + f"; category mix p {a['category_mix']['p_perm']}")
 
 
 if __name__ == '__main__':

@@ -75,7 +75,7 @@ card: `team/comps/MODEL_CARD.md`. Nothing on this card has been checked by a sec
 | Check | Result | Where |
 |---|---|---|
 | Use timelines against four hand-built references | 96% of reference uses found where a source covers those years; 88% of 135 coded records agree on the category | `team/extractor` |
-| Does history predict use today? Back-test v2, corrected 17 November 2026 | On 52 Greenmount parcels outside the frontage, records up to 1960: one-sided p = 0.055 after a leak was fixed (0.023 before); in-sample AUC 0.707 to 0.724; held-out log loss 0.6188 to 0.6175 and held-out AUC 0.604 to 0.583. Does not pass the rule the sponsor agreed on 9 November 2026 | `team/validation` |
+| Does history predict use today? Back-test v2, corrected 17 November 2026 | On 52 Greenmount parcels outside the frontage, records up to 1960: one-sided p = 0.055 after a leak was fixed (0.023 before); in-sample AUC 0.707 to 0.724; held-out log loss 0.6070 to 0.6050 (gain 0.0020 per row, 95% interval -0.0042 to +0.0087) and held-out AUC 0.631 to 0.632. Does not pass the rule the sponsor agreed on 9 November 2026. Car trades carry the result (4 of 4 parcels); without them p = 0.484. Leaving out one parcel at a time, p runs from 0.028 to 0.148 | `team/validation` (the README there is the record; these figures are from `out/backtest_v2.json`) |
 | Rent ranges on listings the model had not seen | 46 of 57 inside the widened 80% range | `team/comps` |
 | Plan search against exhaustive search | 100% of the best plan over each parcel's top five uses | Block plan page |
 | Case library, desk research of 26 Oct 2026 | Every added value carries the URL of a page read that day; four claims re-checked by hand, all matched | `research/` |

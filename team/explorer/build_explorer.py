@@ -362,6 +362,18 @@ if os.path.exists(_bt2p):
     data['backtest2']['holdout'] = _b2['frontage_leave_one_side_out']
     data['backtest2']['decision'] = _b2['decision']
     data['backtest2']['similarity'] = _b2['similarity']
+    # added after the sponsor's review of 17 Nov 2026 (A3, A4, A9): which uses carry the result, how much it rests on
+    # single parcels, and whether empty storefronts differ from the buildings the test covers. 1960 cut-off only.
+    _at60 = lambda rows: next((x for x in rows if x['cut'] == 1960), None)
+    if 'per_category' in _b2:
+        data['backtest2']['per_category'] = {k: _at60(_b2['per_category'][k]) for k in ('other_blocks', 'frontage')}
+    if 'leave_one_parcel_out' in _b2:
+        _l = _at60(_b2['leave_one_parcel_out'])
+        data['backtest2']['loo'] = dict({k: _l[k] for k in ('parcels', 'n_perm', 'p_all_parcels', 'p_min', 'p_max', 'n_below_0_05')},
+                                        together={k: dict(p_perm=v['p_perm'], n=len(v['dropped'])) for k, v in _l['dropped_together'].items()})
+    if 'selection_empty_vs_occupied' in _b2:
+        _s = _at60(_b2['selection_empty_vs_occupied'])
+        data['backtest2']['selection'] = dict(n_empty=_s['n_empty'], n_occupied=_s['n_occupied'], measures=_s['measures'])
 data['n_summary'] = n_summary
 
 # ---- candidate formats: heritage links, C-1 zoning status (Table 10-301), urban renewal plan, size range (team assumption; the page uses the sourced typical range where there is one, score v0.4)
