@@ -334,5 +334,51 @@ class TestReviewAdditions(unittest.TestCase):
         self.assertIn(f"{loo['n_below_0_05']} of {loo['parcels']}", readme)
 
 
+class TestDiagnostics(unittest.TestCase):
+    """diagnostics.py explains the result; it must agree with backtest.py and must not be able to change the decision."""
+
+    @classmethod
+    def setUpClass(cls):
+        import diagnostics as D
+        cls.D = D
+        cls.ob = B.other_blocks()
+
+    def test_same_score_as_the_test(self):
+        import random
+        X, Y, groups = self.D.arrays(self.ob, 1960)
+        t = self.D.test(X, Y, self.D.draw_perms(groups, len(X), 3000, random.Random(1)))
+        ref = B.analyse(self.ob, 1960, perms=200)
+        self.assertAlmostEqual(t['score'], ref['score'], places=2)
+        self.assertLess(abs(t['p'] - 0.0546), 0.015)            # same test, different shuffles
+        self.assertGreater(t['p'], 0.03)
+
+    def test_leak_fix_removed_pairs_that_held_the_outcome(self):
+        lk = self.D.leak(self.ob, B.other_blocks(keep_nr_summary=True))
+        self.assertGreater(lk['pairs_changed'], 0)
+        self.assertGreater(lk['of_which_use_today'], lk['pairs_changed'] / 2)   # most of them stated the use there today
+        self.assertTrue(all(r['decades_after_fix'] < r['decades_before_fix'] for r in lk['pairs']))
+
+    def test_power_is_near_the_level_when_there_is_no_effect_and_rises_with_it(self):
+        pw = self.D.power(self.ob, [0.0, 2.0], n_sim=150, n_perm=300)['by_effect']
+        self.assertLess(pw[0]['power'], 0.13)
+        self.assertGreater(pw[1]['power'], 0.8)
+
+    def test_one_row_moves_p_both_ways(self):
+        one = self.D.one_row(self.ob, n_perm=800)
+        self.assertEqual(one['one_hit_removed']['n'] + one['one_hit_added']['n'],
+                         sum(1 for row in self.D.arrays(self.ob, 1960)[0] for x in row if x))
+        self.assertGreater(one['one_hit_removed']['p_min'], one['p_as_coded'] - 0.01)
+        self.assertLess(one['one_hit_added']['p_min'], one['p_as_coded'])
+
+    def test_output_is_written_and_says_what_it_is(self):
+        with open(os.path.join(HERE, 'out', 'diagnostics.json'), encoding='utf-8') as fh:
+            d = json.load(fh)
+        self.assertIn('do not change the decision', d['about'])
+        self.assertEqual({e['sample'] for e in d['evidence']},
+                         {'other blocks (the test)', 'other blocks, before the leak fix', 'frontage, all sources', 'frontage, sponsor records only'})
+        with open(os.path.join(HERE, 'out', 'backtest_v2.json'), encoding='utf-8') as fh:
+            self.assertFalse(json.load(fh)['decision']['passes'])
+
+
 if __name__ == '__main__':
     unittest.main()

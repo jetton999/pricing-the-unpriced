@@ -1,0 +1,434 @@
+{
+ "about": "Diagnostics made after the result was known, to explain it. They do not change the decision in backtest_v2.json.",
+ "seed": 20261118,
+ "evidence": [
+  {
+   "sample": "other blocks (the test)",
+   "cut": 1960,
+   "parcels": 52,
+   "parcels_with_history": 32,
+   "pairs_with_a_record": 49,
+   "hits": 10,
+   "expected_hits": 7.5,
+   "uses_today": 57,
+   "score": 2.74,
+   "null_sd": 1.57,
+   "z": 1.75,
+   "score_needed_for_p_0_05": 2.74,
+   "p_perm": 0.0537,
+   "n_perm": 10000
+  },
+  {
+   "sample": "other blocks (the test)",
+   "cut": 1940,
+   "parcels": 52,
+   "parcels_with_history": 31,
+   "pairs_with_a_record": 45,
+   "hits": 10,
+   "expected_hits": 7.0,
+   "uses_today": 57,
+   "score": 3.38,
+   "null_sd": 1.6,
+   "z": 2.11,
+   "score_needed_for_p_0_05": 2.68,
+   "p_perm": 0.0221,
+   "n_perm": 10000
+  },
+  {
+   "sample": "other blocks, before the leak fix",
+   "cut": 1960,
+   "parcels": 52,
+   "parcels_with_history": 34,
+   "pairs_with_a_record": 54,
+   "hits": 13,
+   "expected_hits": 8.7,
+   "uses_today": 57,
+   "score": 4.66,
+   "null_sd": 1.8,
+   "z": 2.6,
+   "score_needed_for_p_0_05": 3.97,
+   "p_perm": 0.0218,
+   "n_perm": 10000
+  },
+  {
+   "sample": "other blocks, before the leak fix",
+   "cut": 1940,
+   "parcels": 52,
+   "parcels_with_history": 33,
+   "pairs_with_a_record": 50,
+   "hits": 13,
+   "expected_hits": 8.1,
+   "uses_today": 57,
+   "score": 5.3,
+   "null_sd": 1.82,
+   "z": 2.92,
+   "score_needed_for_p_0_05": 3.79,
+   "p_perm": 0.0064,
+   "n_perm": 10000
+  },
+  {
+   "sample": "frontage, all sources",
+   "cut": 1960,
+   "parcels": 38,
+   "parcels_with_history": 37,
+   "pairs_with_a_record": 133,
+   "hits": 30,
+   "expected_hits": 24.3,
+   "uses_today": 41,
+   "score": 6.79,
+   "null_sd": 2.92,
+   "z": 2.32,
+   "score_needed_for_p_0_05": 5.17,
+   "p_perm": 0.0139,
+   "n_perm": 10000
+  },
+  {
+   "sample": "frontage, all sources",
+   "cut": 1940,
+   "parcels": 38,
+   "parcels_with_history": 37,
+   "pairs_with_a_record": 123,
+   "hits": 29,
+   "expected_hits": 23.1,
+   "uses_today": 41,
+   "score": 5.49,
+   "null_sd": 2.76,
+   "z": 1.99,
+   "score_needed_for_p_0_05": 4.8,
+   "p_perm": 0.0299,
+   "n_perm": 10000
+  },
+  {
+   "sample": "frontage, sponsor records only",
+   "cut": 1960,
+   "parcels": 38,
+   "parcels_with_history": 33,
+   "pairs_with_a_record": 56,
+   "hits": 14,
+   "expected_hits": 11.8,
+   "uses_today": 41,
+   "score": 1.85,
+   "null_sd": 1.97,
+   "z": 0.94,
+   "score_needed_for_p_0_05": 3.46,
+   "p_perm": 0.2239,
+   "n_perm": 10000
+  },
+  {
+   "sample": "frontage, sponsor records only",
+   "cut": 1940,
+   "parcels": 38,
+   "parcels_with_history": 33,
+   "pairs_with_a_record": 52,
+   "hits": 14,
+   "expected_hits": 10.7,
+   "uses_today": 41,
+   "score": 2.14,
+   "null_sd": 1.83,
+   "z": 1.17,
+   "score_needed_for_p_0_05": 2.95,
+   "p_perm": 0.1419,
+   "n_perm": 10000
+  }
+ ],
+ "leak": {
+  "cut": 1960,
+  "pairs_changed": 6,
+  "of_which_use_today": 4,
+  "score_lost": 1.92,
+  "pairs": [
+   {
+    "address": "3300 Greenmount Ave",
+    "use": "food & drink",
+    "decades_before_fix": 1,
+    "decades_after_fix": 0,
+    "use_today": true,
+    "score_lost": 0.48
+   },
+   {
+    "address": "3322 Greenmount Ave",
+    "use": "institutional & religious",
+    "decades_before_fix": 1,
+    "decades_after_fix": 0,
+    "use_today": false,
+    "score_lost": -0.12
+   },
+   {
+    "address": "3403 Greenmount Ave",
+    "use": "food & drink",
+    "decades_before_fix": 1,
+    "decades_after_fix": 0,
+    "use_today": false,
+    "score_lost": -0.21
+   },
+   {
+    "address": "3405 Greenmount Ave",
+    "use": "food & drink",
+    "decades_before_fix": 2,
+    "decades_after_fix": 1,
+    "use_today": true,
+    "score_lost": 0.28
+   },
+   {
+    "address": "3407 Greenmount Ave",
+    "use": "food & drink",
+    "decades_before_fix": 1,
+    "decades_after_fix": 0,
+    "use_today": true,
+    "score_lost": 0.48
+   },
+   {
+    "address": "3410 Greenmount Ave",
+    "use": "personal services",
+    "decades_before_fix": 2,
+    "decades_after_fix": 0,
+    "use_today": true,
+    "score_lost": 1.01
+   }
+  ]
+ },
+ "cut_offs": {
+  "records_1941_to_1960": 6,
+  "new_pairs": 4,
+  "new_pairs_with_use_today": 0,
+  "pairs_made_deeper": 1,
+  "deeper_pairs_with_use_today": 0,
+  "score_added": -0.64,
+  "new_pairs_by_use": {
+   "food & drink": 1,
+   "personal services": 1,
+   "institutional & religious": 1,
+   "entertainment & assembly": 1
+  }
+ },
+ "fitted_effects": {
+  "other_blocks": 0.743,
+  "frontage_all_sources": 0.875,
+  "frontage_sponsor_only": 0.474,
+  "note": "log-odds per unit of log(1 + decades on record), 1960 cut-off; the frontage figure comes from the sample the model was chosen on"
+ },
+ "power": {
+  "cut": 1960,
+  "parcels": 52,
+  "n_sim": 500,
+  "n_perm": 500,
+  "miscoded_share": 0.0,
+  "by_effect": [
+   {
+    "beta": 0.0,
+    "odds_for_3_decades": 1.0,
+    "power": 0.06,
+    "mc_standard_error": 0.011,
+    "mean_z": -0.03
+   },
+   {
+    "beta": 0.25,
+    "odds_for_3_decades": 1.4,
+    "power": 0.07,
+    "mc_standard_error": 0.011,
+    "mean_z": 0.54
+   },
+   {
+    "beta": 0.5,
+    "odds_for_3_decades": 2.0,
+    "power": 0.18,
+    "mc_standard_error": 0.017,
+    "mean_z": 1.12
+   },
+   {
+    "beta": 0.743,
+    "odds_for_3_decades": 2.8,
+    "power": 0.29,
+    "mc_standard_error": 0.02,
+    "mean_z": 1.6
+   },
+   {
+    "beta": 0.875,
+    "odds_for_3_decades": 3.4,
+    "power": 0.41,
+    "mc_standard_error": 0.022,
+    "mean_z": 2.03
+   },
+   {
+    "beta": 1.0,
+    "odds_for_3_decades": 4.0,
+    "power": 0.5,
+    "mc_standard_error": 0.022,
+    "mean_z": 2.34
+   },
+   {
+    "beta": 1.25,
+    "odds_for_3_decades": 5.7,
+    "power": 0.7,
+    "mc_standard_error": 0.02,
+    "mean_z": 3.0
+   },
+   {
+    "beta": 1.5,
+    "odds_for_3_decades": 8.0,
+    "power": 0.84,
+    "mc_standard_error": 0.016,
+    "mean_z": 3.55
+   },
+   {
+    "beta": 2.0,
+    "odds_for_3_decades": 16.0,
+    "power": 0.96,
+    "mc_standard_error": 0.008,
+    "mean_z": 4.55
+   }
+  ]
+ },
+ "power_with_more_parcels": {
+  "cut": 1960,
+  "n_sim": 300,
+  "n_perm": 400,
+  "rows": [
+   {
+    "parcels": 104,
+    "times": 2,
+    "beta": 0.743,
+    "power": 0.56,
+    "mc_standard_error": 0.029
+   },
+   {
+    "parcels": 104,
+    "times": 2,
+    "beta": 0.875,
+    "power": 0.67,
+    "mc_standard_error": 0.027
+   },
+   {
+    "parcels": 156,
+    "times": 3,
+    "beta": 0.743,
+    "power": 0.65,
+    "mc_standard_error": 0.027
+   },
+   {
+    "parcels": 156,
+    "times": 3,
+    "beta": 0.875,
+    "power": 0.83,
+    "mc_standard_error": 0.022
+   },
+   {
+    "parcels": 208,
+    "times": 4,
+    "beta": 0.743,
+    "power": 0.82,
+    "mc_standard_error": 0.022
+   },
+   {
+    "parcels": 208,
+    "times": 4,
+    "beta": 0.875,
+    "power": 0.92,
+    "mc_standard_error": 0.016
+   }
+  ]
+ },
+ "power_with_miscoded_history": [
+  {
+   "cut": 1960,
+   "parcels": 52,
+   "n_sim": 500,
+   "n_perm": 500,
+   "miscoded_share": 0.23,
+   "by_effect": [
+    {
+     "beta": 0.875,
+     "odds_for_3_decades": 3.4,
+     "power": 0.28,
+     "mc_standard_error": 0.02,
+     "mean_z": 1.63
+    }
+   ]
+  },
+  {
+   "cut": 1960,
+   "parcels": 52,
+   "n_sim": 500,
+   "n_perm": 500,
+   "miscoded_share": 0.32,
+   "by_effect": [
+    {
+     "beta": 0.875,
+     "odds_for_3_decades": 3.4,
+     "power": 0.28,
+     "mc_standard_error": 0.02,
+     "mean_z": 1.49
+    }
+   ]
+  }
+ ],
+ "one_row": {
+  "cut": 1960,
+  "n_perm": 4000,
+  "p_as_coded": 0.055,
+  "one_hit_removed": {
+   "n": 10,
+   "p_min": 0.07,
+   "p_max": 0.189,
+   "n_below_0_05": 0,
+   "each": [
+    {
+     "address": "3427 Greenmount Ave",
+     "use": "automotive",
+     "p_perm": 0.189
+    },
+    {
+     "address": "3322 Greenmount Ave",
+     "use": "food & drink",
+     "p_perm": 0.182
+    },
+    {
+     "address": "2801 Greenmount Ave",
+     "use": "personal services",
+     "p_perm": 0.115
+    },
+    {
+     "address": "2435 Greenmount Ave",
+     "use": "automotive",
+     "p_perm": 0.109
+    },
+    {
+     "address": "2721 Greenmount Ave",
+     "use": "production & light industry",
+     "p_perm": 0.097
+    },
+    {
+     "address": "3405 Greenmount Ave",
+     "use": "food & drink",
+     "p_perm": 0.095
+    },
+    {
+     "address": "2739 Greenmount Ave",
+     "use": "automotive",
+     "p_perm": 0.09
+    },
+    {
+     "address": "3419 Greenmount Ave",
+     "use": "automotive",
+     "p_perm": 0.09
+    },
+    {
+     "address": "3400 Greenmount Ave",
+     "use": "food & drink",
+     "p_perm": 0.076
+    },
+    {
+     "address": "2801 Greenmount Ave",
+     "use": "food & drink",
+     "p_perm": 0.07
+    }
+   ]
+  },
+  "one_hit_added": {
+   "n": 39,
+   "p_min": 0.019,
+   "p_max": 0.07,
+   "n_below_0_05": 33
+  }
+ }
+}

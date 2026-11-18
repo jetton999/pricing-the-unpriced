@@ -33,6 +33,73 @@ Uses with a record are there today a little more often than their frequency on t
 about 7.5. The numbers are small. Two of the four hits in the bottom row are at one shopping centre (2801), and
 one is a garage (3427).
 
+## Why the test did not pass
+
+These runs were made after the result was known, to explain it (`diagnostics.py`, `out/diagnostics.json`). They
+do not change the decision, and none of them is a new test.
+
+**1. The earlier pass came from the leak.** The fix changed 6 building-use pairs. In 4 of them the use is there
+today, because the rows that were removed stated the building's use as of 2013. Taking them out lowered the score
+by 1.92.
+
+**2. The sample holds little evidence.** Of the 52 parcels, 32 have any use on record before 1960. That
+makes 49 building-use pairs with a record. In 10 of them the use is there today, where 7.5 would be expected from
+how common the uses are. The whole result is an excess of about 2.5 uses. The score is 2.74 and the
+score needed for p < 0.05 is 2.74.
+
+| Sample, 1960 cut-off | Parcels (with history) | Pairs with a record | Use there today (expected) | Score | Score needed for p < 0.05 | p |
+|---|---|---|---|---|---|---|
+| **Other blocks (the test)** | 52 (32) | 49 | 10 (7.5) | 2.74 | 2.74 | 0.054 |
+| Other blocks, before the leak fix | 52 (34) | 54 | 13 (8.7) | 4.66 | 3.97 | 0.022 |
+| Frontage, all sources (the model was chosen here) | 38 (37) | 133 | 30 (24.3) | 6.79 | 5.17 | 0.014 |
+| Frontage, sponsor records only | 38 (33) | 56 | 14 (11.8) | 1.85 | 3.46 | 0.224 |
+
+(The p-values in this table use their own shuffles; the decision's run gives 0.0546 for the first row.)
+
+The other blocks have sponsor records only. On the frontage, sponsor records alone do not reach p < 0.05 either;
+the team's directory, permit-card and Sanborn rows more than double the pairs with a record.
+
+**3. The test had less than an even chance of finding an effect the size of the frontage's.** Simulated on this
+sample (500 draws per row, Monte Carlo error about 2 points): each use keeps its frequency, each parcel keeps
+its record, and a use on record is made more likely to be there today by a set amount.
+
+| True effect: odds of a use that is on record for three decades | Chance this test gives p < 0.05 |
+|---|---|
+| no effect | 6% |
+| x2.0 | 18% |
+| x2.8 (the effect fitted on these blocks) | 29% |
+| x3.4 (the effect fitted on the frontage) | 41% |
+| x5.7 | 70% |
+| x8.0 | 84% |
+
+Only an effect of about x8 would have been found four times in five. With three times as many parcels like
+these (156), the frontage-sized effect would be found in about 83% of samples; the effect fitted on these
+blocks needs about four times as many (208) for 82%.
+
+**4. Miscoded history costs power.** The sponsor's sample found 14 of 60 coded sponsor rows with the wrong use or
+decade, and 5 more doubtful. If 23% to 32% of the decades on record carried the wrong use, the chance of finding
+the frontage-sized effect would fall from 41% to about 28%.
+
+**5. What signal there is, is not general.** Car trades carry the result; food, retail and personal services
+together show none (next section).
+
+**6. One coding decision decides it.** Recode any one of the 10 uses that count as "there today" as absent, and
+p lies between 0.07 and 0.19. Recode one use on record as there today, and p is below 0.05 in 33 of 39
+cases. The outcomes are AI-assisted and not yet checked by two people (A6).
+
+**7. The test passes at 1940 and not at 1960 because of five pairs.** 6 records dated 1941 to 1960 add 4 pairs
+and deepen 1. None of those uses is there today, which takes 0.64 off the score. The rule set 1960 before the
+run. Reporting 1940 as the test now would be choosing the cut-off after seeing the result.
+
+**What this means.** Not passing is not evidence that history has no effect: this test could not tell a moderate
+effect from none. It is also not a result to be nudged over the line: the excess is about two and a half uses,
+most of it car trades, and one coding decision moves it either way. The reading the data supports is that on
+these blocks, history as coded adds little beyond how common a use is, and that the sample was too small to say
+whether a moderate effect exists.
+
+**What would settle it** is in `PLAN_spring_DRAFT.md`: about three to four times the evidence on parcels not yet
+analysed, history and outcomes coded by two people, and the plan lodged before anything is coded.
+
 ## All results
 
 | Data set | Cut-off | Parcels (with history) | One-sided p, permutation | AUC in sample, base to history | p with a record-depth control |
@@ -205,6 +272,9 @@ written after the results were seen. They describe the result. They are not part
 python3 team/validation/backtest.py              # about 40 seconds; writes out/backtest_v2.json
 python3 -m unittest team/validation/test_backtest.py
 ```
+
+`python3 team/validation/diagnostics.py` writes `out/diagnostics.json` (about half a minute): the runs behind
+"Why the test did not pass". It does not touch `out/backtest_v2.json`.
 
 ## Blind reference timelines
 

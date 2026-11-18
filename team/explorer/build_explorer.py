@@ -374,6 +374,20 @@ if os.path.exists(_bt2p):
     if 'selection_empty_vs_occupied' in _b2:
         _s = _at60(_b2['selection_empty_vs_occupied'])
         data['backtest2']['selection'] = dict(n_empty=_s['n_empty'], n_occupied=_s['n_occupied'], measures=_s['measures'])
+# why the test did not pass (team/validation/diagnostics.py): the size of the evidence and the test's power
+_dgp = os.path.join(REPO, 'team', 'validation', 'out', 'diagnostics.json')
+if os.path.exists(_dgp) and 'backtest2' in data:
+    _dg = json.load(open(_dgp, encoding='utf-8'))
+    _e = next(e for e in _dg['evidence'] if e['sample'] == 'other blocks (the test)' and e['cut'] == 1960)
+    _fe = _dg['fitted_effects']
+    _pw = {r['beta']: r['power'] for r in _dg['power']['by_effect']}
+    data['backtest2']['diag'] = dict(
+        pairs=_e['pairs_with_a_record'], hits=_e['hits'], expected=_e['expected_hits'], with_history=_e['parcels_with_history'],
+        power_frontage=_pw[_fe['frontage_all_sources']], power_other=_pw[_fe['other_blocks']],
+        more=[dict(parcels=r['parcels'], power=r['power']) for r in _dg['power_with_more_parcels']['rows'] if r['beta'] == _fe['frontage_all_sources']],
+        leak=dict(pairs=_dg['leak']['pairs_changed'], today=_dg['leak']['of_which_use_today']),
+        removed=[_dg['one_row']['one_hit_removed']['p_min'], _dg['one_row']['one_hit_removed']['p_max']],
+        added=[_dg['one_row']['one_hit_added']['n_below_0_05'], _dg['one_row']['one_hit_added']['n']])
 data['n_summary'] = n_summary
 
 # ---- candidate formats: heritage links, C-1 zoning status (Table 10-301), urban renewal plan, size range (team assumption; the page uses the sourced typical range where there is one, score v0.4)
