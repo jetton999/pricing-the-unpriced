@@ -16,75 +16,75 @@
  "frontage": [
   {
    "cut": 1960,
-   "parcels": 49,
-   "parcels_with_history": 47,
-   "rows": 392,
-   "present": 54,
-   "beta": 1.054,
-   "odds_3_decades": 4.31,
-   "lr": 12.11,
-   "p_lr": 0.0003,
-   "p_perm": 0.0003,
-   "score": 11.635,
-   "auc_base": 0.836,
-   "auc_history": 0.865,
-   "beta_with_depth_control": 1.242,
-   "p_lr_with_depth_control": 0.0002,
+   "parcels": 38,
+   "parcels_with_history": 37,
+   "rows": 304,
+   "present": 41,
+   "beta": 0.875,
+   "odds_3_decades": 3.36,
+   "lr": 5.89,
+   "p_lr": 0.0076,
+   "p_perm": 0.0132,
+   "score": 6.788,
+   "auc_base": 0.847,
+   "auc_history": 0.87,
+   "beta_with_depth_control": 1.012,
+   "p_lr_with_depth_control": 0.0055,
    "by_history": [
     {
      "group": "none on record",
-     "pairs": 219,
-     "present": 13,
-     "expected": 22.8
+     "pairs": 171,
+     "present": 11,
+     "expected": 16.7
     },
     {
      "group": "1 decade",
-     "pairs": 84,
-     "present": 15,
-     "expected": 11.7
+     "pairs": 63,
+     "present": 11,
+     "expected": 9.0
     },
     {
      "group": "2 or more decades",
-     "pairs": 89,
-     "present": 26,
-     "expected": 19.5
+     "pairs": 70,
+     "present": 19,
+     "expected": 15.3
     }
    ]
   },
   {
    "cut": 1940,
-   "parcels": 49,
-   "parcels_with_history": 47,
-   "rows": 392,
-   "present": 54,
-   "beta": 0.982,
-   "odds_3_decades": 3.9,
-   "lr": 9.41,
-   "p_lr": 0.0011,
-   "p_perm": 0.0004,
-   "score": 9.659,
-   "auc_base": 0.836,
-   "auc_history": 0.862,
-   "beta_with_depth_control": 1.157,
-   "p_lr_with_depth_control": 0.0006,
+   "parcels": 38,
+   "parcels_with_history": 37,
+   "rows": 304,
+   "present": 41,
+   "beta": 0.777,
+   "odds_3_decades": 2.94,
+   "lr": 4.24,
+   "p_lr": 0.0197,
+   "p_perm": 0.0282,
+   "score": 5.489,
+   "auc_base": 0.847,
+   "auc_history": 0.861,
+   "beta_with_depth_control": 0.959,
+   "p_lr_with_depth_control": 0.011,
    "by_history": [
     {
      "group": "none on record",
-     "pairs": 232,
-     "present": 14,
-     "expected": 24.3
+     "pairs": 181,
+     "present": 12,
+     "expected": 17.9
     },
     {
      "group": "1 decade",
-     "pairs": 80,
-     "present": 18,
-     "expected": 11.9
+     "pairs": 61,
+     "present": 13,
+     "expected": 9.0
     },
     {
      "group": "2 or more decades",
-     "pairs": 80,
-     "present": 22,
-     "expected": 17.8
+     "pairs": 62,
+     "present": 16,
+     "expected": 14.1
     }
    ]
   }
@@ -92,75 +92,75 @@
  "frontage_sponsor_only": [
   {
    "cut": 1960,
-   "parcels": 49,
-   "parcels_with_history": 41,
-   "rows": 392,
-   "present": 54,
-   "beta": 0.638,
-   "odds_3_decades": 2.42,
-   "lr": 2.98,
-   "p_lr": 0.0422,
-   "p_perm": 0.0462,
-   "score": 4.588,
-   "auc_base": 0.836,
-   "auc_history": 0.848,
-   "beta_with_depth_control": 0.633,
-   "p_lr_with_depth_control": 0.0712,
+   "parcels": 38,
+   "parcels_with_history": 33,
+   "rows": 304,
+   "present": 41,
+   "beta": 0.474,
+   "odds_3_decades": 1.93,
+   "lr": 0.89,
+   "p_lr": 0.1723,
+   "p_perm": 0.218,
+   "score": 1.854,
+   "auc_base": 0.847,
+   "auc_history": 0.85,
+   "beta_with_depth_control": 0.466,
+   "p_lr_with_depth_control": 0.1976,
    "by_history": [
     {
      "group": "none on record",
-     "pairs": 312,
-     "present": 34,
-     "expected": 38.8
+     "pairs": 248,
+     "present": 27,
+     "expected": 29.2
     },
     {
      "group": "1 decade",
-     "pairs": 52,
-     "present": 14,
-     "expected": 10.1
+     "pairs": 38,
+     "present": 11,
+     "expected": 9.1
     },
     {
      "group": "2 or more decades",
-     "pairs": 28,
-     "present": 6,
-     "expected": 5.1
+     "pairs": 18,
+     "present": 3,
+     "expected": 2.7
     }
    ]
   },
   {
    "cut": 1940,
-   "parcels": 49,
-   "parcels_with_history": 41,
-   "rows": 392,
-   "present": 54,
-   "beta": 0.778,
-   "odds_3_decades": 2.94,
-   "lr": 3.77,
-   "p_lr": 0.0261,
-   "p_perm": 0.0195,
-   "score": 4.745,
-   "auc_base": 0.836,
-   "auc_history": 0.851,
-   "beta_with_depth_control": 0.781,
-   "p_lr_with_depth_control": 0.045,
+   "parcels": 38,
+   "parcels_with_history": 33,
+   "rows": 304,
+   "present": 41,
+   "beta": 0.638,
+   "odds_3_decades": 2.42,
+   "lr": 1.38,
+   "p_lr": 0.1197,
+   "p_perm": 0.1465,
+   "score": 2.141,
+   "auc_base": 0.847,
+   "auc_history": 0.85,
+   "beta_with_depth_control": 0.65,
+   "p_lr_with_depth_control": 0.1333,
    "by_history": [
     {
      "group": "none on record",
-     "pairs": 319,
-     "present": 34,
-     "expected": 40.1
+     "pairs": 252,
+     "present": 27,
+     "expected": 30.3
     },
     {
      "group": "1 decade",
-     "pairs": 50,
-     "present": 15,
-     "expected": 9.6
+     "pairs": 37,
+     "present": 12,
+     "expected": 8.4
     },
     {
      "group": "2 or more decades",
-     "pairs": 23,
-     "present": 5,
-     "expected": 4.3
+     "pairs": 15,
+     "present": 2,
+     "expected": 2.3
     }
    ]
   }
@@ -396,40 +396,40 @@
  "transfer_frontage_sponsor_to_other": [
   {
    "cut": 1960,
-   "logloss_base": 0.6188,
-   "logloss_history": 0.6175,
-   "auc_base": 0.604,
-   "auc_history": 0.583,
-   "beta_train": 0.638,
+   "logloss_base": 0.607,
+   "logloss_history": 0.605,
+   "auc_base": 0.631,
+   "auc_history": 0.632,
+   "beta_train": 0.474,
    "better": true
   },
   {
    "cut": 1940,
-   "logloss_base": 0.6188,
-   "logloss_history": 0.6159,
-   "auc_base": 0.604,
-   "auc_history": 0.584,
-   "beta_train": 0.778,
+   "logloss_base": 0.607,
+   "logloss_history": 0.6035,
+   "auc_base": 0.631,
+   "auc_history": 0.636,
+   "beta_train": 0.638,
    "better": true
   }
  ],
  "transfer_frontage_all_to_other": [
   {
    "cut": 1960,
-   "logloss_base": 0.6188,
-   "logloss_history": 0.6206,
-   "auc_base": 0.604,
-   "auc_history": 0.591,
-   "beta_train": 1.054,
-   "better": false
+   "logloss_base": 0.607,
+   "logloss_history": 0.604,
+   "auc_base": 0.631,
+   "auc_history": 0.631,
+   "beta_train": 0.875,
+   "better": true
   },
   {
    "cut": 1940,
-   "logloss_base": 0.6188,
-   "logloss_history": 0.6141,
-   "auc_base": 0.604,
-   "auc_history": 0.593,
-   "beta_train": 0.982,
+   "logloss_base": 0.607,
+   "logloss_history": 0.5993,
+   "auc_base": 0.631,
+   "auc_history": 0.649,
+   "beta_train": 0.777,
    "better": true
   }
  ],
@@ -437,26 +437,26 @@
   {
    "cut": 1960,
    "sides": 7,
-   "logloss_base": 0.3326,
-   "logloss_history": 0.3219,
-   "auc_base": 0.789,
-   "auc_history": 0.828,
+   "logloss_base": 0.306,
+   "logloss_history": 0.3037,
+   "auc_base": 0.78,
+   "auc_history": 0.826,
    "better": true
   },
   {
    "cut": 1940,
    "sides": 7,
-   "logloss_base": 0.3326,
-   "logloss_history": 0.3242,
-   "auc_base": 0.789,
-   "auc_history": 0.827,
+   "logloss_base": 0.306,
+   "logloss_history": 0.3029,
+   "auc_base": 0.78,
+   "auc_history": 0.814,
    "better": true
   }
  ],
  "similarity": {
   "frontage": {
-   "parcels": 49,
-   "c1_share": 0.98,
+   "parcels": 38,
+   "c1_share": 0.97,
    "median_year_built": 1920
   },
   "other_blocks": {

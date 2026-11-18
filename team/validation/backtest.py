@@ -374,7 +374,7 @@ def main():
         p_perm=o['p_perm'], transfer_better=t['better'],
         passes=bool(o['p_perm'] < 0.05 and t['better']))
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-    with open(os.path.join(HERE, 'out', 'backtest_v2.json'), 'w', encoding='utf-8') as fh:
+    with open(os.path.join(HERE, 'out', 'backtest_v2.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(res, fh, indent=1)
     for k in ('frontage', 'frontage_sponsor_only', 'other_blocks', 'other_blocks_without_low_confidence'):
         for a in res[k]:

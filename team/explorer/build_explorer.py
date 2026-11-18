@@ -366,7 +366,7 @@ if not os.environ.get('PTU_BARE'):
     html = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             + html + '\n</html>\n')
 OUT = os.environ.get('PTU_OUT') or os.path.join(HERE, 'index.html')
-open(OUT, 'w', encoding='utf-8').write(html)
+open(OUT, 'w', encoding='utf-8', newline='\n').write(html)
 print('wrote', os.path.basename(OUT) + ',', len(html) // 1024, 'KB;', 'props', len(data['props']), data['totals'], data['silence'])
 print([(m['cat'], m['then'], m['then_base'], m['now'], m['now_base']) for m in data['mix']])
 print(data['validation'])
