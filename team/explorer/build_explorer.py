@@ -58,29 +58,38 @@ for pid, t in ten.items():
     parcel_now[cur] |= set(cats_now(t))
     if t['status'] == 'occupied':
         occupied.add(cur)
+# One business that trades across two parcels is one business: the tenant list says "same store as 3127" on the
+# second parcel. That parcel keeps its record, but it is not counted again in the mix or toward "three is full".
+SAME_STORE = re.compile(r'same store as (\d{3,4})')
+num_pid = {p['address'].split()[0]: pid for pid, p in props.items()}
+same_as = {}
+for pid, t in ten.items():
+    cur = merged.get(pid, pid)
+    m = SAME_STORE.search(t['tenant_name'] or '')
+    if m and cur in occupied and num_pid.get(m.group(1)) in occupied and num_pid[m.group(1)] != cur:
+        same_as[cur] = num_pid[m.group(1)]
 for cur, cs in parcel_now.items():
+    if cur in same_as:
+        continue
     for c in cs:
         side_mix[props[cur]['block_side_id']][c] += 1
         corr_mix[c] += 1
 
-BENCH = {
-    'food & drink': dict(small=(25.0, 37.5), large=(15.0, 25.0),
-                         note='Rent: fitted 800 SF cafe suites in Hampden ask $30-37.50/SF NNN (CAFE-01, CAFE-02); the 3226 rent roll implies at least $25.23/SF gross (CAFE-04). Sales: an owner-run Baltimore tea cafe reported $250k-285k a year (CAFE-03).'),
-    'retail goods': dict(small=(20.0, 30.0), large=(10.9, 20.0),
-                         note="Rent: large-format space asks $17-20/SF NNN in Hampden (SHOW-03, SHOW-04); a fully leased 14,000 SF 1920s building earns about $10.91/SF incl. CAM (SHOW-05). Sales: $167-185 per SF of showroom (SHOW-08, a furniture chain's 10-K)."),
-}
 NOT_CAND = {'residential', 'institutional & religious', 'vacant'}
 
 by = collections.defaultdict(list)
 for e in ev:
     by[e['property_id']].append(e)
 
-# proven uses from stated trades only (a bare "store" is a shop front, not a use)
+# proven uses from stated trades only (a bare "store" is a shop front, not a use). Today's tenant check is left out:
+# counting the business that is there now as heritage made the score agree with the present by construction, and the
+# back-test, which used records up to 1960, never tested that (sponsor review, 17 Nov 2026).
+CURRENT = 'current_2026'
 proven = collections.defaultdict(list)
 for pid, es in by.items():
     g = collections.defaultdict(list)
     for e in es:
-        if e['use_category'] and e['year'] and e['use_subcategory'] != GENERIC:
+        if e['use_category'] and e['year'] and e['use_subcategory'] != GENERIC and e['source'].split(':')[0] != CURRENT:
             g[e['use_category']].append(e)
     for c, rows in g.items():
         decs = sorted({int(r['decade']) for r in rows})
@@ -115,11 +124,6 @@ for pid, p in props.items():
     cands.sort(key=lambda x: -x['score'])
     if not cands and any(r['cat'] == 'residential' for r in proven[pid]):
         cands = [dict(use='residential', format='no commercial use on record', score=0, why='only dwelling evidence so far')]
-    econ = ''
-    if cands and cands[0]['use'] in BENCH and sqft:
-        b = BENCH[cands[0]['use']]
-        lo, hi = b['large'] if sqft >= 5000 else b['small']
-        econ = f"indicative rent ${sqft * lo / 1000:,.0f}k-${sqft * hi / 1000:,.0f}k/yr at ${lo:g}-{hi:g}/SF. " + b['note']
     pv = sorted([r for r in proven[pid] if r['strong']], key=lambda r: -r['nd'])
     screen.append(dict(pid=pid, address=p['address'], side=side, sqft=sqft or '', zoning=p['zoning_code'],
                        sponsor=p['matterport_tour'] == 'yes', status=status, tenant=t['tenant_name'],
@@ -129,7 +133,7 @@ for pid, p in props.items():
                        cand1=(cands[0]['use'] + (' - ' + cands[0]['format'] if cands[0]['format'] else '')) if cands else '',
                        cand1_why=cands[0]['why'] if cands else '',
                        cand2=(cands[1]['use'] + (' - ' + cands[1]['format'] if cands[1]['format'] else '')) if len(cands) > 1 else '',
-                       econ=econ))
+                       tenant_basis=t['source_type']))
 screen.sort(key=lambda r: int(r['address'].split()[0]))
 
 
@@ -170,7 +174,7 @@ for s in screen:
         id=pid, address=s['address'].replace(' Greenmount Ave', ''), side=s['side'], sqft=s['sqft'], zoning=s['zoning'],
         sponsor=s['sponsor'], status=s['status'], tenant=s['tenant'], uses_now=s['uses_now'],
         availability=s['availability'], evidence=s['evidence'], decades=s['decades'], proven=s['proven'],
-        cand1=s['cand1'], cand1_why=s['cand1_why'], cand2=s['cand2'], econ=s['econ'],
+        cand1=s['cand1'], cand1_why=s['cand1_why'], cand2=s['cand2'], tb=s['tenant_basis'], dup=same_as.get(pid, ''),
         lat=float(g.get('latitude') or 0), lon=float(g.get('longitude') or 0), ring=ring(pid),
         h={r['cat']: [r['nd'], r['ne'], r['nsrc'], r['first'], r['last'], round(r['bar_share'], 2)] for r in proven[pid] if r['cat'] != 'vacant'},
         story=story.get(pid, [0, 0]), now=sorted(c for c in parcel_now[pid] if c != 'vacant'), occ=pid in occupied,
@@ -202,7 +206,7 @@ for e in ev:
             and e['use_subcategory'] != GENERIC:
         base_then.add(e['property_id'])
         then[e['use_category']].add(e['property_id'])
-occ = sorted(occupied)
+occ = sorted(occupied - set(same_as))   # businesses, not parcels
 data['mix'] = [dict(cat=c, then=len(then[c]), then_base=len(base_then), now=corr_mix[c], now_base=len(occ))
                for c in DOM if c != 'residential']
 data['mix'].sort(key=lambda m: -m['then'] / max(1, m['then_base']))

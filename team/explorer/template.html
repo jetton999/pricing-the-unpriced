@@ -442,7 +442,7 @@ details.vacbox > summary .small { font-weight: 400; }
     <div class="eyebrow">Waverly, Baltimore · Greenmount Ave, E 29th to E 33rd St · 16 Nov 2026<span class="xcol"> · extractor v1 · score v0.4 · comps engine v1 · back-test v2 · comps at three levels</span></div>
     <h1>Greenmount Frontage Explorer</h1>
     <p class="lede">For every building on the Greenmount frontage, E 29th to E 33rd St: what it was, what it could become, what that could earn, who it is for, and whether the mix works as a block. Every answer links to its sources.</p>
-    <ol class="start"><li>Pick a building on the map</li><li>Read its best fit, the money and the history on the right</li><li>See the plan for the empty storefronts in <b>Block plan</b>, and what each use could pay in <b>Money</b></li><li>See who each use is for in <b>Who it is for</b>, and how the building compares in <b>Comps</b></li></ol>
+    <ol class="start"><li>Pick a building on the map</li><li>Read its record on the right; an empty storefront also shows candidate uses with their evidence</li><li>See the plan for the empty storefronts in <b>Block plan</b>, and what each use could pay in <b>Money</b></li><li>See who each use is for in <b>Who it is for</b>, and how the building compares in <b>Comps</b></li></ol>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="Views">
@@ -458,8 +458,8 @@ details.vacbox > summary .small { font-weight: 400; }
         <span>Colour by</span>
         <div class="seg" role="group" aria-label="Colour the map by">
           <button type="button" id="m-now" aria-pressed="true">Use today</button>
-          <button type="button" id="m-best" aria-pressed="false">Best-proven use</button>
-          <button type="button" id="m-rec" aria-pressed="false">Top score</button>
+          <button type="button" id="m-best" aria-pressed="false">Longest-recorded use</button>
+          <button type="button" id="m-rec" aria-pressed="false">Leading candidate</button>
         </div>
         <div class="seg" role="group" aria-label="Show">
           <button type="button" id="f-all" aria-pressed="true">All</button>
@@ -471,7 +471,7 @@ details.vacbox > summary .small { font-weight: 400; }
     </div>
     <div class="legend" id="legend" aria-label="Use categories. Select one to isolate it."></div>
     <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Parcel map of the Greenmount Avenue frontage, north to the right"></svg><div class="tip" id="tip" hidden></div></div>
-    <p class="small">"Top score" colours each parcel by its highest-scoring permitted use, as if it were available. North is to the right. Parcel outlines come from the sponsor export; ten export records that the sponsor lists as merged into a neighbouring parcel are shown as part of that parcel. Hover for a summary, select for the full record. Blue dots mark the three buildings with a drafted concept.</p>
+    <p class="small">"Leading candidate" colours each empty storefront by its highest-scoring permitted use. Buildings in use stay grey: the page shows no other use for them. North is to the right. Parcel outlines come from the sponsor export; ten export records that the sponsor lists as merged into a neighbouring parcel are shown as part of that parcel. Hover for a summary, select for the full record. Blue dots mark the three buildings with a drafted concept.</p>
   </section>
 
   <div class="grid2" data-view="b">
@@ -494,7 +494,7 @@ details.vacbox > summary .small { font-weight: 400; }
   </section>
 
   <section data-view="e" class="card" id="method" aria-labelledby="mh">
-    <div class="bar"><h2 id="mh">How the recommendation works</h2><span class="small">score v0.4 · change the weights and every view updates</span></div>
+    <div class="bar"><h2 id="mh">How the candidates are scored</h2><span class="small">score v0.4 · change the weights and every view updates</span></div>
     <p class="lede" style="font-size:14px">After two rule filters, each use is scored on six inputs: heritage, saturation, size, community, neighbours and precedents. Change the weights and every view updates.<span class="xcol"><span class="fbonly"> Team and sponsor votes are recorded beside each score; they change it only if you switch that on below.</span> The block plan places uses one at a time under a saturation limit, and the comps engine adds what each use could pay and earn.</span> The concepts are written text drafted with AI assistance (Claude) from cited sources, for the team to review.</p>
     <ol class="flow" id="flow"></ol>
     <div class="grid2 even">
@@ -507,6 +507,7 @@ details.vacbox > summary .small { font-weight: 400; }
       </div>
       <div class="wbox" id="bt"></div>
     </div>
+    <details open><summary>What each input changes: the ranking with one input switched off</summary><div id="abl" style="margin-top:10px"></div></details>
     <details><summary>The rules: what C-1 zoning and the urban renewal plan allow, format by format</summary><div class="tbl" id="rules" style="margin-top:10px"></div></details>
     <details><summary>Community: what residents objected to and asked for</summary><div class="tbl" id="commtab" style="margin-top:10px"></div></details>
     <details><summary>Neighbours: which uses help or hurt each other next door</summary><div class="tbl" id="adjtab" style="margin-top:10px"></div></details>
@@ -550,10 +551,10 @@ details.vacbox > summary .small { font-weight: 400; }
   <section data-view="p" class="card" id="planS" aria-labelledby="ph">
     <div class="bar"><h2 id="ph">The plan for the empty storefronts</h2>
       <div class="ctl noprint"><button type="button" class="cx-tab" id="plprint">Print</button><button type="button" class="cx-tab" id="plcsv">Download as CSV</button></div></div>
-    <p class="lede" style="font-size:14px">One recommended use for each empty storefront, chosen so that no block fills up with one kind of shop. Each sheet gives the reasons, the rent the use could support, who the use is for and what to watch. Change any use, or the list of empty storefronts, to see the effect.</p>
+    <p class="lede" style="font-size:14px">One candidate use for each empty storefront, chosen so that no block fills up with one kind of shop. Buildings in use are not planned. Each sheet gives the evidence, the rent the use could support, who the use is for and what to watch. Change any use, or the list of empty storefronts, to see the effect.</p>
     <div class="ctl noprint">
       <span>Show</span>
-      <div class="seg" role="group" aria-label="Which plan to show" id="plmode"><button type="button" data-pm="fit" aria-pressed="true">Best fit</button><button type="button" data-pm="rent" aria-pressed="false">Highest rent</button><button type="button" data-pm="bal" aria-pressed="false" hidden>Balanced</button></div>
+      <div class="seg" role="group" aria-label="Which plan to show" id="plmode"><button type="button" data-pm="fit" aria-pressed="true">Highest score</button><button type="button" data-pm="rent" aria-pressed="false">Highest rent</button><button type="button" data-pm="bal" aria-pressed="false" hidden>Balanced</button></div>
       <button type="button" class="cx-tab" id="preset" hidden>Undo my changes</button>
     </div>
     <details class="vacbox noprint" id="vacbox">
@@ -728,10 +729,10 @@ details.vacbox > summary .small { font-weight: 400; }
   const wasLine = p => { const o = p._0; return o.status === 'occupied' ? (o.tenant || 'a business').split(' ; ')[0] : o.status === 'unknown' ? 'no confirmed occupant' : o.status; };
   function baseCounts() {
     const side = {}, corr = {};
-    P.filter(p => p.occ).forEach(p => (p.now || []).forEach(c => {
+    P.filter(p => p.occ && !p.dup).forEach(p => (p.now || []).forEach(c => {
       side[p.side] = side[p.side] || {}; side[p.side][c] = (side[p.side][c] || 0) + 1; corr[c] = (corr[c] || 0) + 1;
     }));
-    return { side, corr, base: (D.mix && D.mix[0] ? D.mix[0].now_base : 44) + P.filter(p => p.occ).length - P.filter(p => p._0.occ).length, cat: {} };
+    return { side, corr, base: (D.mix && D.mix[0] ? D.mix[0].now_base : 44) + P.filter(p => p.occ && !p.dup).length - P.filter(p => p._0.occ && !p.dup).length, cat: {} };
   }
   const BASE = baseCounts();
   const cloneC = C => ({ side: JSON.parse(JSON.stringify(C.side)), corr: Object.assign({}, C.corr), base: C.base, cat: Object.assign({}, C.cat) });
@@ -844,8 +845,16 @@ details.vacbox > summary .small { font-weight: 400; }
     }).sort((a, b) => b.score - a.score || b.h - a.h);
   }
   let SC = {};
-  function rescore() { SC = {}; P.forEach(p => { SC[p.id] = scoreAll(p, BASE); }); }
-  const topOf = id => (SC[id] || []).find(r => r.ok && !r.f.av);
+  // The no-data baseline (sponsor review of 17 Nov 2026, C1): the score each use gets at a building with no records,
+  // no known size and no known neighbours. Each candidate's score is shown against it, so the reader can see how much
+  // of the score comes from the building's own evidence and how much any building would get.
+  const NODATA = { id: '_nodata', address: '', side: '_', h: {}, sqft: '', nb: {}, btype: 'small storefront', built: null };
+  let BASE0 = {};
+  function rescore() { SC = {}; P.forEach(p => { SC[p.id] = scoreAll(p, BASE); }); BASE0 = Object.fromEntries(scoreAll(NODATA, BASE).map(r => [r.f.id, r.score])); }
+  // A building with a business in it gets no other use and no rent or cost figure on this page (same review, C5).
+  // Candidate uses are shown only for storefronts counted as empty, which includes the ones the reader marks empty.
+  const planned = p => !!p && isEmpty(p);
+  const topOf = id => planned(PI[id]) ? (SC[id] || []).find(r => r.ok && !r.f.av) : undefined;
   rescore();
   const ZTXT = { P: 'permitted in C-1', CB: 'conditional use in C-1 (zoning board)', CO: 'conditional use in C-1 (by ordinance)', NP: 'not permitted in C-1' };
   const sgn = v => v > 0 ? '+1' : v < 0 ? '−1' : '0';
@@ -1157,7 +1166,7 @@ details.vacbox > summary .small { font-weight: 400; }
   const tip = document.getElementById('tip'), box = document.getElementById('mapbox');
   function tipOn(e, id) {
     const p = P.find(x => x.id === id);
-    tip.innerHTML = `<b>${esc(p.address)} Greenmount</b>${p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}<br>Today: ${esc(p.status === 'occupied' ? (p.tenant || p.uses_now) : p.status)}<br>Best-proven use: ${esc(p.cand1 || 'not enough evidence')}${topOf(id) ? '<br>Top score: ' + esc(topOf(id).f.name) + ' (' + Math.round(topOf(id).score * 100) + ')' : ''}${CX[id] ? '<br>Concept: ' + esc(CX[id].concepts[0].name) : ''}${p._est ? '<br><i>position estimated</i>' : ''}`;
+    tip.innerHTML = `<b>${esc(p.address)} Greenmount</b>${p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}<br>Today: ${esc(p.status === 'occupied' ? (p.tenant || p.uses_now) : p.status)}<br>Longest-recorded use: ${esc(p.cand1 || 'not enough evidence')}${topOf(id) ? '<br>Leading candidate: ' + esc(topOf(id).f.name) + ' (' + Math.round(topOf(id).score * 100) + ')' : ''}${CX[id] ? '<br>Concept: ' + esc(CX[id].concepts[0].name) : ''}${p._est ? '<br><i>position estimated</i>' : ''}`;
     tip.hidden = false; tipMove(e);
   }
   function tipMove(e) {
@@ -1203,7 +1212,7 @@ details.vacbox > summary .small { font-weight: 400; }
     const k = fbKey(pid, fid), x = FB[k] || { up: 0, down: 0 }, mine = MY[k] ? MY[k].v : 0;
     if (fbState === 'none') return '';
     const dis = fbState !== 'on' ? ' disabled title="Sign in with edit or contributor access to vote"' : '';
-    return `<span class="fbb"><button type="button" class="vote${mine === 1 ? ' on' : ''}" data-k="${esc(k)}" data-v="1" aria-pressed="${mine === 1}" aria-label="Agree with this recommendation"${dis}>▲ ${x.up}</button><button type="button" class="vote${mine === -1 ? ' on' : ''}" data-k="${esc(k)}" data-v="-1" aria-pressed="${mine === -1}" aria-label="Disagree with this recommendation"${dis}>▼ ${x.down}</button>${mine ? `<input class="why-in" data-k="${esc(k)}" placeholder="why? (optional)" value="${esc(MY[k].r || '')}" maxlength="200" aria-label="Reason for your vote">` : ''}</span>`;
+    return `<span class="fbb"><button type="button" class="vote${mine === 1 ? ' on' : ''}" data-k="${esc(k)}" data-v="1" aria-pressed="${mine === 1}" aria-label="Agree with this candidate"${dis}>▲ ${x.up}</button><button type="button" class="vote${mine === -1 ? ' on' : ''}" data-k="${esc(k)}" data-v="-1" aria-pressed="${mine === -1}" aria-label="Disagree with this candidate"${dis}>▼ ${x.down}</button>${mine ? `<input class="why-in" data-k="${esc(k)}" placeholder="why? (optional)" value="${esc(MY[k].r || '')}" maxlength="200" aria-label="Reason for your vote">` : ''}</span>`;
   }
   function wireVotes(root) {
     root.querySelectorAll('button.vote').forEach(b => b.onclick = () => vote(b.dataset.k, +b.dataset.v));
@@ -1225,7 +1234,7 @@ details.vacbox > summary .small { font-weight: 400; }
   const whoLinks = fid => segsFor(fid).slice(0, 3).map(x => `<a class="cxsrc" href="#seg" data-seg="${esc(x.id)}">${esc(x.name)}</a>`).join(' · ');
   function wireSeg(root) { root.querySelectorAll('a[data-seg]').forEach(a => a.onclick = e => { e.preventDefault(); segSel = a.dataset.seg; drawSeg(); jumpTo('seg'); }); }
   // one plain line on why a use scores well: its three strongest factors
-  function whyLine(r, p) {
+  function whyLine(r, p, noHer) {
     const out = [], hrow = p.h && p.h[r.via];
     const items = [
       [r.parts[0], r.from === 'street' ? `the street has proven ${r.via}` : r.h > 0 && hrow ? `${hrow[0]} decade${hrow[0] === 1 ? '' : 's'} of ${r.via} here` : ''],
@@ -1234,7 +1243,7 @@ details.vacbox > summary .small { font-weight: 400; }
       [r.parts[3], r.cm.why === 'asked for' ? 'residents have asked for it' : ''],
       [r.parts[4], r.nb.raw > 0.2 ? 'good neighbours' : ''],
       [r.parts[5], r.pr.hits.length ? `${r.pr.hits.length} similar building${r.pr.hits.length > 1 ? 's' : ''} elsewhere did this` : '']];
-    items.filter(x => x[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(x => out.push(x[1]));
+    items.slice(noHer ? 1 : 0).filter(x => x[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(x => out.push(x[1]));
     return out.join(' · ');
   }
   const SA_CLS = { open_active: 'warn', institution: 'warn', office_industrial: 'warn', residential: 'warn', vacant_storefront: 'ok', vacant_lot: 'ok', listed_likely_dead: 'ok' };
@@ -1242,7 +1251,8 @@ details.vacbox > summary .small { font-weight: 400; }
     const ours = p._src === 'sponsor' ? `counted as empty, from the sponsor's check; the tenant list: ${wasLine(p)}` : p._src === 'you' ? `counted as ${isEmpty(p) ? 'empty' : 'in use'}, by your mark; the tenant list: ${wasLine(p)}` : p.status === 'occupied' ? (p.tenant || 'occupied') : p.status;
     const sa = p.sa ? `<div class="small">Sponsor's check (Oct 2026): <b>${esc(p.sa.label)}</b>, ${esc(p.sa.conf)} confidence${p.sa.sv ? `; latest Street View ${esc(p.sa.sv)}` : ''}. ${esc(p.sa.summary)}</div>` : '';
     const lg = p.since && p.since.legacy ? ` <span class="pill ok" title="${esc(p.since.basis)}">here since ${p.since.year}</span><div class="small">Long-standing business (${p.since.years} years; ${esc(p.since.basis)}). Plans leave occupied buildings out; the block plan flags rent pressure on businesses like this.</div>` : '';
-    return `<dt>Today</dt><dd>${esc(ours)}${lg}${p.status_note ? `<div class="small">${esc(p.status_note)}</div>` : ''}${sa}</dd>`;
+    const tb = !p._src && p.status === 'occupied' && p.tb === 'search snippet' ? '<div class="small">The business name comes from a search result only, which does not show that it is open. Not yet checked on the street.</div>' : '';
+    return `<dt>Today</dt><dd>${esc(ours)}${lg}${tb}${p.status_note ? `<div class="small">${esc(p.status_note)}</div>` : ''}${sa}</dd>`;
   }
   // retail broken down: which trades this building and the street have carried, the modern version, reference brands
   const RT = (D.retail && D.retail.types) || [];
@@ -1262,12 +1272,12 @@ details.vacbox > summary .small { font-weight: 400; }
     const proven = (p.proven || '').split(' ; ').filter(Boolean).map(s => {
       const c = s.replace(/ \(\d+d\)$/, ''); return `<span class="pill"><span class="sw" style="background:${cssFill(c)}"></span>${esc(s.replace('d)', ' decades)').replace('(1 decades)', '(1 decade)'))}</span>`;
     }).join(' ');
-    const ranked = SC[p.id] || [], top3 = ranked.filter(r => r.ok && !r.f.av).slice(0, 3), best = top3[0];
+    const show = planned(p), ranked = SC[p.id] || [], top3 = show ? ranked.filter(r => r.ok && !r.f.av).slice(0, 3) : [], best = top3[0];
     const cand = top3.map(r => `<div class="cand"><div class="u"><span class="sw" style="background:${cssFill(r.f.cat)}"></span>${esc(r.f.name)}${r.f.zs !== 'P' ? ` <span class="pol cb">conditional</span>` : ''}<span class="sc">${Math.round(r.score * 100)}</span></div>
       ${sbar(r.parts)}<div class="w">${explain(r, p)}</div>
       <div class="cfoot">${fbBtns(p.id, r.f.id)}<span class="small">Who runs it: ${segsFor(r.f.id).map(s => esc(s.name)).join(', ') || 'no segment matched'}</span></div></div>`).join('');
-    const nogo = ranked.filter(r => r.bl && r.from === 'building' && r.h >= 0.2).map(r => `${esc(r.f.name.toLowerCase())} (${esc(r.bl)})`);
-    const push = ranked.filter(r => r.f.av && !r.bl && r.fi >= 0.5).map(r => `${esc(r.f.name.toLowerCase())} (${esc(r.f.av.grade)} objection)`);
+    const nogo = (show ? ranked : []).filter(r => r.bl && r.from === 'building' && r.h >= 0.2).map(r => `${esc(r.f.name.toLowerCase())} (${esc(r.bl)})`);
+    const push = (show ? ranked : []).filter(r => r.f.av && !r.bl && r.fi >= 0.5).map(r => `${esc(r.f.name.toLowerCase())} (${esc(r.f.av.grade)} objection)`);
     const sims = simsOf(p).slice(0, 3), st = p.story || [0, 0];
     const sm = smaaOf(p), b1 = id => { const x = sm && sm.rows.find(y => y.r.f.id === id); return x ? x.b1 : null; };
     const money = r => { const e = CO && earn(p, r.f); if (!e) return ''; return `could support <b>${kusd(e.ann[1])}</b>/yr <span class="small">(${kusd(e.ann[0])}–${kusd(e.ann[2])})</span>`; };
@@ -1275,17 +1285,33 @@ details.vacbox > summary .small { font-weight: 400; }
     const rv = (p.rv || [])[0];
     const isRetail = top3.some(r => r.f.cat === 'retail goods');
     const evs = p.ev.slice().sort((a, b) => (+a.y || 9999) - (+b.y || 9999)).map(e => `<div class="ev"><div class="y">${esc(e.y || '—')}</div><div><div class="src"><span>${esc(e.src)}</span>${e.cat ? `<span class="pill" style="font-size:11px;padding:0 6px"><span class="sw" style="width:8px;height:8px;background:${cssFill(e.cat)}"></span>${esc(e.cat)}</span>` : ''}${e.m ? `<span title="the address was inferred, not read: through the York Road renumbering or a neighbouring house number">address inferred: ${esc(e.m)}</span>` : ''}</div><div>${esc(e.t)}</div><div class="small">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.ref || 'source')}</a>` : esc(e.ref)}</div></div></div>`).join('');
-    const verdict = best ? `<div class="verdict">
-        <div class="eyebrow">${p.availability === 'occupied' ? 'If this space ever came free' : 'Best fit'}</div>
-        <div class="vname"><span class="sw" style="background:${cssFill(best.f.cat)}"></span>${esc(best.f.name)}${best.f.zs !== 'P' ? ` <span class="pol cb">conditional</span>` : ''}<span class="sc">${Math.round(best.score * 100)}<span class="small">/100</span></span></div>
-        <div class="vwhy">${esc(whyLine(best, p))}</div>
-        ${p.availability === 'occupied' ? `<div class="small">A business trades here today${p.since && p.since.legacy ? ` and has for ${p.since.years} years` : ''}. This is for planning if the space comes free, not a suggestion to replace it.</div>` : ''}
-        ${CO && earn(p, best.f) ? `<div class="vmoney">${money(best)}${unitLine(best)}</div>` : ''}${robust(p, best) ? `<div class="vrob">${robust(p, best)}</div>` : ''}
-        ${whoLinks(best.f.id) ? `<div class="small"><b>Who it is for:</b> ${whoLinks(best.f.id)}</div>` : ''}
+    // the evidence behind a candidate: what the records at this building say about the use
+    const evLine = r => {
+      const x = p.h && p.h[r.via];
+      if (r.from === 'building' && r.h > 0 && x) return `<b>On record here:</b> ${x[1]} record${x[1] === 1 ? '' : 's'} of ${esc(r.via)} in ${x[0]} decade${x[0] === 1 ? '' : 's'}, from ${x[2]} kind${x[2] === 1 ? '' : 's'} of source (${x[3]}${x[4] !== x[3] ? '–' + x[4] : ''})${r.via !== r.f.cat ? '; a related trade, not this use itself' : ''}.`;
+      if (r.from === 'street') return `<b>No record of this use at this building.</b> ${STREET[r.via]} frontage parcels have ${esc(r.via)} on record, and the score borrows a little from the street.`;
+      return '<b>No record of this use at this building.</b>';
+    };
+    const liftOf = r => { const b = BASE0[r.f.id]; if (b == null) return ''; const d = Math.round(r.score * 100) - Math.round(b * 100); return `A building with no records would score ${Math.round(b * 100)} for this use; this one scores ${d >= 0 ? d + ' more' : Math.abs(d) + ' less'}.`; };
+    const verdict = !show ? `<div class="verdict">
+        <div class="eyebrow">${p.availability === 'occupied' ? 'In use today' : p.availability === 'house' ? 'A house' : 'Not confirmed empty'}</div>
+        <div class="vwhy">${p.availability === 'occupied' ? `A business trades here${p.since && p.since.legacy ? ` and has for ${p.since.years} years` : ''}. This page shows no other use, no rent figure and no cost figure for a building in use. Its history is below.`
+          : p.availability === 'house' ? 'A house with no shop front. It is left out of the plan, and no use or rent figure is shown for it.'
+          : 'Nobody has confirmed whether this storefront is in use. No candidate use or rent figure is shown until it is confirmed empty.'}</div>
+        ${isShop(p) ? '<div class="small">If you know this storefront is empty, switch it to "empty" above. The candidate uses then appear; the mark stays in this browser only.</div>' : ''}
+      </div>`
+      : best ? `<div class="verdict">
+        <div class="eyebrow">Candidate uses, with the evidence for each</div>
+        <div class="cands">${top3.map((r, i) => `<div class="cand"><div class="u"><span class="sw" style="background:${cssFill(r.f.cat)}"></span>${esc(r.f.name)}${r.f.zs !== 'P' ? ' <span class="pol cb">conditional</span>' : ''}<span class="sc">${Math.round(r.score * 100)}/100</span></div>
+          <div class="w">${evLine(r)}</div>
+          ${whyLine(r, p, true) ? `<div class="w">Also counted: ${esc(whyLine(r, p, true))}.</div>` : ''}
+          <div class="w">${liftOf(r)}</div>
+          ${money(r) ? `<div class="w">${money(r)}</div>${i ? '' : unitLine(r)}` : ''}
+          ${i ? '' : (robust(p, r) ? `<div class="vrob">${robust(p, r)}</div>` : '') + (whoLinks(r.f.id) ? `<div class="small"><b>Who it is for:</b> ${whoLinks(r.f.id)}</div>` : '')}
+          <div class="cfoot">${fbBtns(p.id, r.f.id)}</div></div>`).join('')}</div>
         ${rv ? `<div class="small"><b>Heritage revival:</b> ${esc(rv.name)}, here ${rv.first}${rv.last !== rv.first ? '–' + rv.last : ''} (${rv.n} records). A revival reopens under a documented name and look; the trademark check comes first.</div>` : ''}
-        <div class="cfoot">${fbBtns(p.id, best.f.id)}<a class="cxsrc small" href="#cmp">compare uses</a></div>
-      </div>
-      ${top3.length > 1 ? `<div class="also"><div class="eyebrow">Also strong</div>${top3.slice(1).map(r => `<div class="arow"><span class="sw" style="background:${cssFill(r.f.cat)}"></span><span>${esc(r.f.name)}${r.f.zs !== 'P' ? ' <span class="pol cb">conditional</span>' : ''}</span><span class="mono">${Math.round(r.score * 100)}</span><span class="small">${money(r) || esc(whyLine(r, p))}</span></div>`).join('')}</div>` : ''}` : '<p class="small">No permitted use scores above zero.</p>';
+        <div class="small">Candidates to check, not recommendations. The score puts them in order; it does not show that a use would succeed here. The records behind them were collected with AI assistance and have not yet been checked by two people. <a class="cxsrc" href="#cmp">Compare uses</a></div>
+      </div>` : '<p class="small">No permitted use scores above zero.</p>';
     const el = document.getElementById('panel');
     el.innerHTML = `
       <div class="eyebrow">${esc(SIDE[p.side])}${p.sponsor ? ' · 3D tour available' : ''}</div>
@@ -1300,12 +1326,12 @@ details.vacbox > summary .small { font-weight: 400; }
       </dl>
       ${verdict}
       ${nogo.length || push.length ? `<div class="nogo">${nogo.length ? `<b>Proven here but not allowed:</b> ${nogo.join('; ')}. ` : ''}${push.length ? `<b>Fits, but residents have pushed back:</b> ${push.join('; ')}.` : ''}</div>` : ''}
-      <details class="more"><summary>Why these scores</summary>${SKEY()}<div class="cands" style="margin-top:6px">${cand}</div></details>
+      ${show && cand ? `<details class="more"><summary>How each score is built, input by input</summary>${SKEY()}<div class="cands" style="margin-top:6px">${cand}</div><p class="small" style="margin:6px 0 0">Zoning and plan rules here are the team's reading as students, not legal advice.</p></details>` : ''}
       ${retailBlock(p, isRetail)}
       <div><h3>Uses it has carried</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${proven || '<span class="small">No coded use evidence yet.</span>'}</div></div>
-      ${CX[p.id] ? `<div class="teaser"><div class="eyebrow" style="color:var(--accent)">Concept drafted</div><div><b>${esc(CX[p.id].concepts[0].name)}</b>, or ${esc(CX[p.id].concepts[1].name.charAt(0).toLowerCase() + CX[p.id].concepts[1].name.slice(1))}</div>${CX[p.id].prospect ? `<div style="color:var(--ink-2)">A business that could fit: ${esc(CX[p.id].prospect.name)}</div>` : ''}<button type="button" id="gocx">See what it could become</button></div>` : ''}
-      <details class="more"><summary>Similar buildings elsewhere, readiness, story material</summary>
-        <div class="mini">${sims.map(x => `<div><b>${esc(x.b.name)}</b>, ${esc(x.b.city)} <span class="small">${Math.round(x.s.v * 100)}% similar · ${esc(x.b.building_type)} → ${esc(x.b.new_use).slice(0, 90)} · ${esc(x.b.status)}</span></div>`).join('')}</div>
+      ${show && CX[p.id] ? `<div class="teaser"><div class="eyebrow" style="color:var(--accent)">Concept drafted</div><div><b>${esc(CX[p.id].concepts[0].name)}</b>, or ${esc(CX[p.id].concepts[1].name.charAt(0).toLowerCase() + CX[p.id].concepts[1].name.slice(1))}</div>${CX[p.id].prospect ? `<div style="color:var(--ink-2)">A business that could fit: ${esc(CX[p.id].prospect.name)}</div>` : ''}<button type="button" id="gocx">See what it could become</button></div>` : ''}
+      <details class="more"><summary>${show ? 'Similar buildings elsewhere, readiness, story material' : 'Readiness and story material'}</summary>
+        <div class="mini"${show ? '' : ' hidden'}>${sims.map(x => `<div><b>${esc(x.b.name)}</b>, ${esc(x.b.city)} <span class="small">${Math.round(x.s.v * 100)}% similar · ${esc(x.b.building_type)} → ${esc(x.b.new_use).slice(0, 90)} · ${esc(x.b.status)}</span></div>`).join('')}</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${readiness(p)}${p.ph ? `<span class="pill">${p.ph} survey photos (2026), in the sponsor's image viewer</span>` : ''}</div>
         <p class="small" style="margin:8px 0 0">Story material: ${st[0]} curated records, ${st[1]} white papers. Content uses (a tour stop, a podcast, a film) draw on these and do not saturate, so they are kept out of the score.</p></details>
       <details class="more"><summary>Evidence (${p.ev.length} records)</summary><div class="evlist">${evs || '<p class="small">No records.</p>'}</div></details>`;
@@ -1373,7 +1399,7 @@ details.vacbox > summary .small { font-weight: 400; }
       ['computed', 'Community', `What residents asked for (${(L.requested || []).length} wishes) or pushed back on (${(L.aversion || []).length} business types), from news, plans and testimony`],
       ['computed', 'Neighbours', 'What is next door and across the street: conflicts and complements from law and research'],
       ['computed', 'Precedents', `How the ${(L.buildings || []).length} most comparable reuse cases elsewhere turned out`],
-      ['computed', 'Feedback', 'Team and sponsor votes on each recommendation, shown beside it; applied as a bounded multiplier only when switched on'],
+      ['computed', 'Feedback', 'Team and sponsor votes on each candidate, shown beside it; applied as a bounded multiplier only when switched on'],
       ['computed', 'Block plan', 'Uses placed one at a time; each placement changes saturation and the neighbours of the next'],
       ['hand', 'Concepts and businesses', 'Drafted as text for three buildings with AI assistance, every fact sourced, and checked against the score'],
       [CO ? 'computed' : 'next', 'What it earns', 'Rent and revenue ranges for each use from listings in 17 corridors and industry benchmarks; plans ranked by the rent the uses could support']];
@@ -1451,6 +1477,23 @@ details.vacbox > summary .small { font-weight: 400; }
       'Feedback is a team signal, not a vote of residents, and is capped (at most +20% or −40% on a score).',
       `${D.n_summary || 26} building summaries that the extractor dates to the year of construction are not coded here (fix goes into extractor v1.1).`
     ].map(t => `<li${/^Feedback /.test(t) ? ' class="fbonly"' : ''}>${esc(t)}</li>`).join('');
+  }
+  // What each input changes (sponsor review C1): the leading use with one input switched off, for all 69 parcels and
+  // for the empty storefronts. It uses the weights as set, so it follows the sliders.
+  function drawAblation() {
+    const box = document.getElementById('abl'); if (!box) return;
+    const save = Object.assign({}, WT), empties = P.filter(isEmpty);
+    const tops = () => Object.fromEntries(P.map(p => { const r = scoreAll(p, BASE).find(x => x.ok && !x.f.av); return [p.id, r ? r.f.id : '']; }));
+    const most = (t, ps) => { const c = {}; ps.forEach(p => { c[t[p.id]] = (c[t[p.id]] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1])[0] || ['', 0]; };
+    const base = tops(), nm = id => FM[id] ? FM[id].name : '—';
+    const row = (lab, t) => { const a = most(t, P), e = most(t, empties); return `<tr><td>${esc(lab)}</td><td>${esc(nm(a[0]))} <span class="mono">${a[1]} of ${P.length}</span></td><td class="num">${P.filter(p => t[p.id] !== base[p.id]).length}</td><td>${esc(nm(e[0]))} <span class="mono">${e[1]} of ${empties.length}</span></td><td class="num">${empties.filter(p => t[p.id] !== base[p.id]).length}</td></tr>`; };
+    let rows = row('All six inputs, weights as set', base);
+    WL.forEach(([k, l]) => { Object.assign(WT, save); WT[k] = 0; rows += row(l + ' switched off', tops()); });
+    Object.assign(WT, save);
+    const lead = most(base, P), b0 = BASE0[lead[0]];
+    box.innerHTML = `<p style="margin:0 0 8px;font-size:13px;color:var(--ink-2)">With the weights as set, <b>${esc(nm(lead[0]).toLowerCase())}</b> is the highest-scoring use on ${lead[1]} of ${P.length} parcels. A building with no records, no known size and no known neighbours would score ${b0 == null ? 'n/a' : Math.round(b0 * 100)} out of 100 for it, so most of that score does not come from the building's own history. The table shows how the leading use changes when one input is switched off and the other weights are scaled up to fill the gap.</p>
+      <div class="tbl"><table class="btt"><thead><tr><th>Score</th><th>Most common leading use, all parcels</th><th>Parcels where the leading use changes</th><th>Most common leading use, empty storefronts</th><th>Empty storefronts where it changes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small" style="margin:6px 0 0">Why one use leads so often: residents asked for it, which sets its community input to the maximum; the precedent cases were picked by hand and many of them became that use; and the 1920s mix of the street, which saturation is measured against, was heavy in food. These three inputs do not vary by building. Counts are for all 69 parcels to show how the score behaves; the page shows candidates only for empty storefronts.</p>`;
   }
   function drawPie(hot) {
     const svg = document.getElementById('wpie'); if (!svg) return;
@@ -1657,7 +1700,7 @@ details.vacbox > summary .small { font-weight: 400; }
   }
   function planCSV() {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['address', 'block_side', 'status', 'empty_according_to', 'sq_ft', 'recommended_use', 'use_category', 'fit_score', 'why', 'rent_supported_low_per_year', 'rent_supported_typical_per_year', 'rent_supported_high_per_year', 'block_effect_on_rent', 'asking_rent_per_sq_ft', 'chance_can_pay', 'who_it_is_for', 'conversion_cost_low', 'conversion_cost_high', 'watch', 'next_best_use'];
+    const head = ['address', 'block_side', 'status', 'empty_according_to', 'sq_ft', 'candidate_use', 'use_category', 'fit_score', 'why', 'rent_supported_low_per_year', 'rent_supported_typical_per_year', 'rent_supported_high_per_year', 'block_effect_on_rent', 'asking_rent_per_sq_ft', 'chance_can_pay', 'who_it_is_for', 'conversion_cost_low', 'conversion_cost_high', 'watch', 'next_best_use'];
     const rows = SHEETS.map(s => [s.p.address + ' Greenmount Ave', SIDE[s.p.side], s.p.status, s.p._src === 'you' ? "the reader's mark" : s.p._src === 'sponsor' ? "the sponsor's check" : "the team's check", s.p.sqft || '', s.f.name, s.f.cat, Math.round(s.r.score * 100), s.why,
       ...(s.e ? s.e.ann.map(x => Math.round(x / 100) * 100) : ['', '', '']), s.e ? s.ctx.join(', ') : '', s.e ? s.e.typ[1].toFixed(2) : '', s.e && s.e.pay != null ? Math.round(s.e.pay * 100) + '%' : '', s.who.map(x => x.name).join('; '), s.cost ? Math.round(s.cost.tot[0] / 1000) * 1000 : '', s.cost ? Math.round(s.cost.tot[2] / 1000) * 1000 : '', s.watch.join('; '), s.next ? s.next.f.name : '']);
     return [head].concat(rows).map(r => r.map(q).join(',')).join('\r\n');
@@ -1748,7 +1791,7 @@ details.vacbox > summary .small { font-weight: 400; }
       ['Affordability route', 'Sales per sq ft (two-piece lognormal through the benchmark P10, P50, P90) × the usual rent share − parcel taxes', 'Independent of local listings, and the only route for uses with no listings (bike shops)', 'Census receipts per business as the median (chains included, no floor area); wages-based revenue (no floor-area data per worker)', 'Shares are national medians or vendor guidance; benchmarks from other years and places', 'Implied sales at the listing median checked against the benchmark range'],
       ['Combining the routes', 'A mixture, weight n/(n+3) on listings', 'Forecast-combination research: simple combinations rarely lose to clever ones; more listings, more weight', 'Picking one route; a fixed 50/50', 'The 3 is a judgement; reruns at 1 and 10', 'Sensitivity table'],
       ['Rent a use could support', 'The lower of the asking rent and what the business can afford, per scenario', 'A tenant who cannot pay the asking rent does not stay; this is what the plan ranks with', 'Ranking by asking rent alone (rewards uses that would fail)', 'Treats rent and sales as independent within one building', 'Survival of matched tenants, tracked from the first lease'],
-      ['Comes first', 'Rank acceptability (SMAA): 1,000 scenarios drawing the weights (±5 points), the weight on money (20–50%) and the rents', 'Shows whether a recommendation survives disagreement about priorities, without forcing one weight on money', 'AHP and TOPSIS (rank reversal when a use is added); one money weight fixed in advance', 'Scenario ranges are team judgement', 'Shown for every building'],
+      ['Comes first', 'Rank acceptability (SMAA): 1,000 scenarios drawing the weights (±5 points), the weight on money (20–50%) and the rents', 'Shows whether a leading candidate survives disagreement about priorities, without forcing one weight on money', 'AHP and TOPSIS (rank reversal when a use is added); one money weight fixed in advance', 'Scenario ranges are team judgement', 'Shown for every building'],
       ['Block plans', 'One parcel at a time with swaps, then every combination of each parcel\'s top uses as a check', 'Plain one-at-a-time placement has no guarantee here (neighbour effects make the objective non-submodular), so the gap is measured each time', 'Simulated annealing (a different answer each click); an integer-programming solver in the browser (heavy, opaque)', 'The full check covers each parcel\'s top uses only', 'Gap reported under the plan table'],
       ['Other cities', 'Listings enter only through pooling; operators\' figures move by CPI and BEA all-items price parity', 'The trail from source to Waverly-equivalent is shown factor by factor', 'Housing price index (Pittsburgh ×1.64, implausible); propensity matching or synthetic control (19 corridors, no time series)', 'Benefit-transfer studies put the median error of moved values near 39%', 'Held-out corridor test with and without the factor']];
     document.getElementById('earnwhy').innerHTML = `<table class="btt wide"><thead><tr><th>Part</th><th>What it does</th><th>Why this one</th><th>Rejected</th><th>Limits</th><th>How it is checked</th></tr></thead><tbody>${WHY.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="font-weight:600"'}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
@@ -1765,10 +1808,15 @@ details.vacbox > summary .small { font-weight: 400; }
     }
     se.value = sel;
     const p = PI[sel]; if (!p) return;
+    if (!planned(p)) {
+      box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px">${availPill(p)}<a class="cxsrc small" href="#panel">open the building's record</a></div>
+        <p class="small" style="margin:0">${p.availability === 'occupied' ? 'A business trades here today, so no other use and no rent figure is shown for this building.' : p.availability === 'house' ? 'A house with no shop front: no use or rent figure is shown.' : 'Not confirmed empty: no candidate use or rent figure is shown until it is.'} Pick a storefront from "Vacant or for lease" in the list.</p>`;
+      wireJumps(box); return;
+    }
     const rows = (SC[p.id] || []).filter(r => r.ok && !r.f.av).slice(0, 6).map(r => ({ r, e: earn(p, r.f) })), best = rows[0];
     const head = `<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px">${availPill(p)}<span>${p.sqft ? fmt(+p.sqft) + ' sq ft' : 'size not in the export'}</span>${p.status === 'occupied' && p.tenant ? `<span class="small">${esc(p.tenant)}</span>` : ''}<a class="cxsrc small" href="#panel">open the building's record</a></div>`;
     if (!best) { box.innerHTML = head + '<p class="small" style="margin:0">No permitted use scores above zero here.</p>'; wireJumps(box); return; }
-    const say = `<p style="margin:0;font-size:14px">At ${esc(p.address)} Greenmount the best-fitting use is <b>${esc(best.r.f.name.toLowerCase())}</b>${best.e ? `, which could support about <b>${kusd(best.e.ann[1])}</b> a year in rent (${kusd(best.e.ann[0])}–${kusd(best.e.ann[2])})` : ''}.${p.availability === 'occupied' ? ' A business trades here today; this is for planning if the space ever comes free, not a suggestion to replace it.' : ''}</p>`;
+    const say = `<p style="margin:0;font-size:14px">At ${esc(p.address)} Greenmount the highest-scoring candidate is <b>${esc(best.r.f.name.toLowerCase())}</b>${best.e ? `, which could support about <b>${kusd(best.e.ann[1])}</b> a year in rent (${kusd(best.e.ann[0])}–${kusd(best.e.ann[2])})` : ''}.</p>`;
     box.innerHTML = head + say + `<div class="tblx"><table class="btt blk"><thead><tr><th>Use</th><th>Fit score</th><th>Space used</th><th>Asking rent per sq ft</th><th>Rent it could support a year</th><th>Chance it can pay</th></tr></thead><tbody>
       ${rows.map(({ r, e }, i) => `<tr${i ? '' : ' class="cur"'}><th scope="row"><span class="sw" style="background:${cssFill(r.f.cat)};margin-right:6px;vertical-align:-1px"></span>${esc(r.f.name)}${r.f.zs !== 'P' ? ' <span class="pol cb">conditional</span>' : ''}</th>
         <td class="num">${Math.round(r.score * 100)}</td>
@@ -1777,7 +1825,7 @@ details.vacbox > summary .small { font-weight: 400; }
         <td class="num">${e ? `<b>${kusd(e.ann[1])}</b> <span class="small">(${kusd(e.ann[0])}–${kusd(e.ann[2])})</span>` : '—'}</td>
         <td class="num">${e && e.pay != null ? pctR(e.pay) : `<span class="small">${e && e.d.B ? 'no listings to compare' : 'no sales figure'}</span>`}</td></tr>`).join('')}
       </tbody></table></div>
-      <p class="small" style="margin:0">The six best-fitting permitted uses, at this building's own floor area and taxes. Rent it could support: the lower of what similar spaces ask and what such a business could afford, times the space used${rows.some(x => x.r.f.zs !== 'P') ? '; a conditional use is discounted for the chance its approval is refused' : ''}.</p>`;
+      <p class="small" style="margin:0">The six highest-scoring permitted uses, at this building's own floor area and taxes. Rent it could support: the lower of what similar spaces ask and what such a business could afford, times the space used${rows.some(x => x.r.f.zs !== 'P') ? '; a conditional use is discounted for the chance its approval is refused' : ''}.</p>`;
     wireJumps(box);
   }
 
@@ -1896,7 +1944,7 @@ details.vacbox > summary .small { font-weight: 400; }
     const merge = (which, key) => Object.values(res[which]).reduce((a, r) => Object.assign(a, r[key]), {});
     // the three plans the page offers, the search's runners-up, and the plan on the page if the reader has changed it
     const plans = [
-      { id: 'fit', name: 'Best fit', why: 'each storefront gets its best-scoring use, placed one at a time', a: assignOf(runPlan({}).out) },
+      { id: 'fit', name: 'Highest score', why: 'each storefront gets its highest-scoring candidate, placed one at a time', a: assignOf(runPlan({}).out) },
       { id: 'rent', name: 'Highest rent', why: 'the mix that could support the most rent, with neighbour and saturation effects', a: merge('E', 'best') },
       { id: 'bal', name: 'Balanced', why: `fit and rent together (rent counts ${Math.round(omega * 100)}%)`, a: merge('U', 'best') }];
     const loss = Object.entries(res.E).filter(([, r]) => r.alts.length).map(([b, r]) => ({ b, d: r.bv - r.alts[0].v, a: r.alts[0].a })).sort((x, y) => x.d - y.d);
@@ -1972,7 +2020,7 @@ details.vacbox > summary .small { font-weight: 400; }
         <div class="ctl" style="flex-wrap:wrap;gap:8px"><span>Plan for</span><div class="seg" role="group" aria-label="How cautious the plan search is">${[[0, 'a typical year'], [0.5, 'a cautious year'], [1, 'a bad year']].map(([v, l]) => `<button type="button" data-cau="${v}" aria-pressed="${Math.abs(CAUTION - v) < 0.01}">${l}</button>`).join('')}</div></div>
         <div class="wrow"><label for="hair">Same use nearby</label><input type="range" id="hair" min="0" max="30" step="5" value="${Math.round(HAIR * 100)}"><span class="n">−${Math.round(HAIR * 100)}%</span></div>
         <div class="wrow"><label for="upl">Neighbour pull</label><input type="range" id="upl" min="0" max="10" step="1" value="${Math.round(UPLIFT * 100)}"><span class="n">${Math.round(UPLIFT * 100)}%</span></div>
-        <p class="small" style="margin:0"><b>Best fit</b> gives each storefront its highest-scoring permitted use, best storefront first; after each placement that use scores lower on the same block side, and the placed use becomes a neighbour of the next storefront. A use that would be the fourth of its kind on a block side is passed over. <b>Highest rent</b> searches for the mix that could support the most rent in a typical year (the median), a bad year (the low case) or halfway between (cautious, the default). Same use nearby: each use of the same kind beyond the first on a block side (the second for food and retail, which cluster well) cuts sales and rent by this much. No block side gets more than three of one kind of use; a storefront can be left empty if every use would break that. Neighbour pull: each complementary next-door use adds this much, each conflicting or vacant one takes it away (across the street counts half; at most ±2 steps). Each sheet's figure includes these effects and says so, which is why it can differ from the same use on the Buildings and Money pages. A plan's total is its sheets added up; the range comes from ${fmt(PLN.draws || 2000)} scenarios in which the corridor's rent level and sales level move together across all buildings (half of each building's uncertainty is shared).</p>
+        <p class="small" style="margin:0"><b>Highest score</b> gives each storefront its highest-scoring permitted use, best storefront first; after each placement that use scores lower on the same block side, and the placed use becomes a neighbour of the next storefront. A use that would be the fourth of its kind on a block side is passed over. <b>Highest rent</b> searches for the mix that could support the most rent in a typical year (the median), a bad year (the low case) or halfway between (cautious, the default). Same use nearby: each use of the same kind beyond the first on a block side (the second for food and retail, which cluster well) cuts sales and rent by this much. No block side gets more than three of one kind of use; a storefront can be left empty if every use would break that. Neighbour pull: each complementary next-door use adds this much, each conflicting or vacant one takes it away (across the street counts half; at most ±2 steps). Each sheet's figure includes these effects and says so, which is why it can differ from the same use on the Buildings and Money pages. A plan's total is its sheets added up; the range comes from ${fmt(PLN.draws || 2000)} scenarios in which the corridor's rent level and sales level move together across all buildings (half of each building's uncertainty is shared).</p>
         ${RK.dropped ? `<p class="small" style="margin:0">The balanced search (fit and rent together) is not shown: ${esc(RK.dropped.name.toLowerCase())} beats it on both.</p>` : ''}
         <p class="small" style="margin:0">Search check: one-at-a-time placement with swaps reached ${pctg}% of the best plan found by trying every combination of each storefront's top ${g.Ks.length ? (Math.min(...g.Ks) === Math.max(...g.Ks) ? Math.min(...g.Ks) : Math.min(...g.Ks) + ' to ' + Math.max(...g.Ks)) : ''} uses${g.cert ? '' : ` (${esc(g.big.join('; '))}: too many combinations to check in full)`}. Businesses under rent pressure: those already trading on the same block sides whose kind of business typically supports at least ${Math.round(PRESS_GAP * 100)}% less rent than the plan's new uses there; a flag for the conversation with owners, not a prediction. With "Show details" on: how often each plan comes out highest, the share of its rent that comes from neighbour effects, and the search's runners-up.</p></div></details>`;
     if (wasOpen) el2.querySelector('details').open = true;
@@ -1992,7 +2040,7 @@ details.vacbox > summary .small { font-weight: 400; }
   function drawRoad() {
     const E = [
       ['done', 'What was it?', 'A sourced use timeline for every parcel.', 'Done for the 69 frontage parcels'],
-      ['demo', 'What could it become?', 'Ranked uses with reasons: heritage, rules, saturation, community, neighbours, precedents.', 'Score v0.4 on this page, with comparison and feedback'],
+      ['demo', 'What could it become?', 'Candidate uses with their evidence: heritage, rules, saturation, community, neighbours, precedents.', 'Score v0.4 on this page, with comparison and feedback'],
       ['demo', 'What would it earn?', 'Rent and revenue range for each use, from comps, with the rent each use could support.', 'Comps engine v1 on this page: 58 listings, 192 benchmarks, 45 operators; a rent range and a chance of paying it for each use; the same figures for any one building at its own size; eight benchmark neighbourhoods'],
       ['demo', 'Does the mix work as a block?', 'A use plan for a block or a sponsor assemblage, under a saturation limit.', 'Plan v2 on this page: a sheet for each empty storefront with its use, reasons, rent and risks; a map; a block-by-block check; three plans compared; the list of empty storefronts follows the sponsor\'s November audit and can be changed; print and CSV'],
       ['demo', 'Who is it for?', 'The customer groups that would use, lease or buy each building, their obstacles and the programmes that help.', 'Seven groups on the Who it is for page; each plan sheet names the groups its use is for'],
@@ -2002,13 +2050,13 @@ details.vacbox > summary .small { font-weight: 400; }
     const M = [
       ['past', '4 Nov 2026', 'Midterm', 'Midterm Progress Report submitted with the signed Client Agreement'],
       ['now', '10 Nov 2026', 'Now', 'Timelines for 69 parcels; score v0.4 with sourced sizes and the weights agreed with the sponsor; comps engine v1 with typical units and total rents; a plan with one sheet per empty storefront, compared on fit, rent and rent pressure; back-test v2 on blocks not seen; comps at three levels (buildings, streets, neighbourhoods) with a displacement rubric; concepts for three buildings'],
-      ['', 'Dec 2026', 'End of fall term', 'Four blind timelines and extractor precision; a use recommendation for each of the 69 frontage parcels, with reasons and risks; comps engine v1.1 (calls for the unlisted Greenmount rents); generator v1 with building-design match; the 97 focus-area parcels'],
+      ['', 'Dec 2026', 'End of fall term', 'Four blind timelines and extractor precision; candidate uses with their evidence for each empty storefront, and no other use shown for a building in use; comps engine v1.1 (calls for the unlisted Greenmount rents); generator v1 with building-design match; the 97 focus-area parcels'],
       ['', 'Mar 2027', 'Spring validation', 'Back-test repeated on four blind reference timelines; weight sensitivity; demand data if feasible; optimiser v1 for a sponsor-named assemblage'],
       ['', 'May 2027', 'Final', 'Pilot in the Property Dossier; model card and guardrails; data contract; report, community brief, CUSP showcase']];
     document.getElementById('miles').innerHTML = M.map(([c, d, t, x]) => `<div class="mile ${c}"><span class="d">${esc(d)}</span><span class="t">${esc(t)}</span><span>${esc(x)}</span></div>`).join('');
     const R = [
       ['Use-history timelines', 'done', '69 frontage parcels, 619 spans, 8 kinds of source', 'Blind references; fix the summary rows; side streets', 'Whole corridor, with its gap map'],
-      ['Candidate-use generator', 'demo', 'Score v0.4: heritage, rules, saturation, size, community, neighbours, precedents, feedback; four weight presets and a label for how firm each verdict is; default weights agreed with the sponsor on 9 Nov 2026', 'A short resident survey to test the community layer', 'Generator v1 with documented weights'],
+      ['Candidate-use generator', 'demo', 'Score v0.4: heritage, rules, saturation, size, community, neighbours, precedents, feedback; four weight presets and a label for how firm each leading candidate is; default weights agreed with the sponsor on 9 Nov 2026', 'A short resident survey to test the community layer', 'Generator v1 with documented weights'],
       ['Customer matching', 'demo', 'Seven customer groups with ranked obstacles and programmes; buildings ranked by fit', 'Interviews with 5-10 businesses per group; an intake form for both sides', 'Matching with tracked 12, 24 and 36-month survival against the BLS benchmark (about 68% at 3 years)'],
       ['Comps engine', 'demo', 'Engine v1: rent and revenue ranges for 14 uses, held-out check, other cities side by side; typical units and total rents; eight benchmark neighbourhoods on public rents and vacancy', 'Calls for the Greenmount rents listed as "contact for pricing"; Census data for catchment spending', 'Comps library, engine and model card'],
       ['Assemblage optimiser', 'demo', 'Plan v2: one sheet per empty storefront (use, reasons, rent, risks), a map and a block-by-block check; best-fit, highest-rent and balanced plans compared, with a search check and a rent-pressure flag for businesses already trading', 'A sponsor-named assemblage; owners who opt in; content uses kept apart', 'Plan for a sponsor-named assemblage'],
@@ -2060,6 +2108,12 @@ details.vacbox > summary .small { font-weight: 400; }
   let cmpIds = null, cmpFor = null;
   function drawCompare() {
     const p = PI[sel]; if (!p) return;
+    if (!planned(p)) {
+      document.getElementById('cmpfor').textContent = `${p.address} Greenmount · select an empty storefront on the map or ledger`;
+      document.getElementById('cmppick').innerHTML = '';
+      document.getElementById('cmptab').innerHTML = '<p class="small">This building is in use or not confirmed empty, so no uses are compared for it.</p>';
+      cmpFor = null; return;
+    }
     const ranked = SC[p.id] || [];
     if (cmpFor !== p.id || !cmpIds) { cmpIds = ranked.filter(r => r.ok && !r.f.av).slice(0, 3).map(r => r.f.id); cmpFor = p.id; }
     document.getElementById('cmpfor').textContent = `${p.address} Greenmount · select another building on the map or ledger`;
@@ -2153,10 +2207,10 @@ details.vacbox > summary .small { font-weight: 400; }
     st.textContent = `${rows.length} vote${rows.length === 1 ? '' : 's'} from ${people.length} ${people.length === 1 ? 'person' : 'people'}${fbState === 'read' ? ' · you can read the votes but not vote' : ''}`;
     const keys = Object.entries(FB).sort((a, b) => (b[1].up + b[1].down) - (a[1].up + a[1].down)).slice(0, 8);
     const lab = k => { const [pid, fid] = k.split('|'); return `${PI[pid] ? PI[pid].address : pid} · ${FM[fid] ? FM[fid].name : fid}`; };
-    el.innerHTML = rows.length ? `<p class="lede" style="font-size:14px">Each person's latest view of each recommendation. With feedback switched on (under How the recommendation works), each net agree adds 10% to that use's score at that building and each net disagree takes 10% off, within +20% and −40%.</p>
+    el.innerHTML = rows.length ? `<p class="lede" style="font-size:14px">Each person's latest view of each candidate. With feedback switched on (under How the candidates are scored), each net agree adds 10% to that use's score at that building and each net disagree takes 10% off, within +20% and −40%.</p>
       <div class="chips" style="margin:6px 0 10px">${keys.map(([k, x]) => `<span>${esc(lab(k))}: ▲${x.up} ▼${x.down}</span>`).join('')}</div>
       <div class="fblog">${rows.slice(0, 60).map((r, i) => { const [pid, fid] = r.k.split('|'); return `<div class="fbrow"><img alt="" data-av="${i}"><span class="w2"><b data-nm="${i}"></b><br><span class="small">${esc(r.t.slice(0, 10))}</span></span><span class="w2">${r.v === 1 ? '▲ agrees with' : '▼ disagrees with'} <b>${esc(FM[fid] ? FM[fid].name : fid)}</b> at <button type="button" class="a prow-a" data-go="${esc(pid)}" style="font-family:var(--f-mono);color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">${esc(PI[pid] ? PI[pid].address : pid)}</button><br><span class="small" data-rs="${i}"></span></span></div>`; }).join('')}</div>`
-      : `<p class="small">No votes yet. Use ▲ or ▼ under any recommendation in the building panel or the comparison above${fbState === 'read' ? '; your access lets you read votes but not add them' : ''}.</p>`;
+      : `<p class="small">No votes yet. Use ▲ or ▼ under any candidate in the building panel or the comparison above${fbState === 'read' ? '; your access lets you read votes but not add them' : ''}.</p>`;
     const ps = USR && people.length ? await USR.profiles(people) : {};
     rows.slice(0, 60).forEach((r, i) => {
       const pr = ps[r.uid] || {}, nm = el.querySelector(`[data-nm="${i}"]`), av = el.querySelector(`[data-av="${i}"]`), rs = el.querySelector(`[data-rs="${i}"]`);
@@ -2346,7 +2400,7 @@ details.vacbox > summary .small { font-weight: 400; }
       const regions = ['all', ...new Set((L.buildings || []).map(b => b.region))];
       const pass = b => (caseRegion === 'all' || b.region === caseRegion) && (!caseF.open || ((b.status === 'operating' || b.status === 'reopened') && (b.status_year || 0) >= 2025))
         && (!caseF.mission || MISSION.includes(b.operator_model)) && (!caseF.cost || costSf(b));
-      const list = simsOf(p).filter(x => pass(x.b)), top3 = list.slice(0, 3), CR = costRange(p), best = topOf(p.id);
+      const list = simsOf(p).filter(x => pass(x.b)), top3 = list.slice(0, 3), CR = planned(p) ? costRange(p) : { ok: false }, best = topOf(p.id);
       const ratio = b => (+p.sqft && b.sqft) ? b.sqft / +p.sqft : null;
       const R = [
         ['Similarity', () => '—', x => `<span class="simv">${Math.round(x.s.v * 100)}%</span>`],
@@ -2355,10 +2409,10 @@ details.vacbox > summary .small { font-weight: 400; }
         ['Built', () => p.built ? 'c. ' + p.built : 'unknown', x => x.b.year_built ? esc(String(x.b.year_built)) : '<span class="small">unknown</span>'],
         ['Floor area', () => p.sqft ? fmt(+p.sqft) + ' sq ft' : 'unknown', x => x.b.sqft ? `${fmt(x.b.sqft)} sq ft${ratio(x.b) ? `<div class="small">${ratio(x.b) >= 1 ? ratio(x.b).toFixed(1) + '× this building' : (1 / ratio(x.b)).toFixed(1) + '× smaller'}</div>` : ''}` : '<span class="small">not found</span>'],
         ['Was', () => esc(short(String(p.proven || p.cand1 || 'not enough evidence').replace(/\((\d+)d\)/g, '$1 decades').replace(/ ; /g, ', '), 110)), x => esc(short(x.b.orig_use, 90))],
-        ['Became', () => best ? `<b>${esc(best.f.name)}</b> <span class="small">best fit here, ${Math.round(best.score * 100)}/100</span>` : '—', x => `${esc(short(x.b.new_use, 110))}${x.b.year_opened ? ` <span class="small">(${x.b.year_opened})</span>` : ''}`],
+        ['Became', () => best ? `<b>${esc(best.f.name)}</b> <span class="small">highest-scoring candidate here, ${Math.round(best.score * 100)}/100</span>` : '—', x => `${esc(short(x.b.new_use, 110))}${x.b.year_opened ? ` <span class="small">(${x.b.year_opened})</span>` : ''}`],
         ['Run by', () => '<span class="small">not decided</span>', x => esc(x.b.operator_model || 'unknown')],
-        ['Total cost', () => CR.ok && CR.tot ? `${kusd(CR.tot[0])}–${kusd(CR.tot[2])} <span class="small">if it costs what similar projects did</span>` : '<span class="small">not enough cost figures</span>', x => costCell(x.b)],
-        ['Cost per sq ft, 2025 $', () => CR.ok ? `$${fmt(Math.round(CR.lo))}–$${fmt(Math.round(CR.hi))}` : '—', x => costSf(x.b) ? `$${fmt(costSf(x.b))}${+p.sqft ? `<div class="small">${kusd(costSf(x.b) * +p.sqft)} at this building's size</div>` : ''}` : '<span class="small">—</span>'],
+        ['Total cost', () => CR.ok && CR.tot ? `${kusd(CR.tot[0])}–${kusd(CR.tot[2])} <span class="small">if it costs what similar projects did</span>` : `<span class="small">${planned(p) ? 'not enough cost figures' : 'not shown for a building in use'}</span>`, x => costCell(x.b)],
+        ['Cost per sq ft, 2025 $', () => CR.ok ? `$${fmt(Math.round(CR.lo))}–$${fmt(Math.round(CR.hi))}` : '—', x => costSf(x.b) ? `$${fmt(costSf(x.b))}${planned(p) && +p.sqft ? `<div class="small">${kusd(costSf(x.b) * +p.sqft)} at this building's size</div>` : ''}` : '<span class="small">—</span>'],
         ['Money from', () => '—', x => (x.b.financing_stack || []).length ? esc(short(x.b.financing_stack.slice(0, 3).map(f => f.item).join('; '), 150)) : esc(short(x.b.financing || 'not found', 150))],
         ['Empty or bought to opening', () => '—', x => timeCell(x.b)],
         ['Status now', () => esc(p.status === 'occupied' ? 'occupied' : p.status === 'unknown' ? 'occupant not confirmed' : p.status), x => `${statusPill(x.b)}${x.b.status_evidence && x.b.status_evidence.url ? ` <a class="cxsrc small" href="${esc(x.b.status_evidence.url)}" target="_blank" rel="noopener">evidence</a>` : ''}`],
@@ -2440,10 +2494,10 @@ details.vacbox > summary .small { font-weight: 400; }
   let sortK = 'address', sortDir = 1;
   function drawTable() {
     P.forEach(p => { const t = topOf(p.id); p.top = t ? t.f.name : ''; p.topScore = t ? t.score : 0; });
-    const cols = [['address', 'No.'], ['sqft', 'Sq ft'], ['status', 'Today'], ['proven', 'Uses it has carried'], ['cand1', 'Best-proven use'], ['topScore', 'Top score'], ['decades', 'Decades'], ['availability', 'Availability']];
+    const cols = [['address', 'No.'], ['sqft', 'Sq ft'], ['status', 'Today'], ['proven', 'Uses it has carried'], ['cand1', 'Longest-recorded use'], ['topScore', 'Leading candidate (empty storefronts only)'], ['decades', 'Decades'], ['availability', 'Availability']];
     const rows = P.filter(visible).slice().sort((a, b) => { const x = a[sortK], y = b[sortK]; return (typeof x === 'number' || sortK === 'address' || sortK === 'sqft' ? (+x || 0) - (+y || 0) : String(x).localeCompare(String(y))) * sortDir; });
     let h = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" aria-sort="${sortK === k ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}">${l}${sortK === k ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>`;
-    rows.forEach(p => { h += `<tr data-id="${p.id}"><td class="num">${esc(p.address)}${p.sponsor ? ' ◆' : ''}</td><td class="num">${p.sqft ? fmt(+p.sqft) : '—'}</td><td>${esc(p.status === 'occupied' ? p.tenant : p.status)}</td><td>${esc(p.proven)}</td><td>${esc(p.cand1)}</td><td>${esc(p.top)} <span class="mono">${Math.round(p.topScore * 100)}</span></td><td class="num">${p.decades}</td><td>${esc(p.availability)}</td></tr>`; });
+    rows.forEach(p => { h += `<tr data-id="${p.id}"><td class="num">${esc(p.address)}${p.sponsor ? ' ◆' : ''}</td><td class="num">${p.sqft ? fmt(+p.sqft) : '—'}</td><td>${esc(p.status === 'occupied' ? p.tenant : p.status)}</td><td>${esc(p.proven)}</td><td>${esc(p.cand1)}</td><td>${p.top ? `${esc(p.top)} <span class="mono">${Math.round(p.topScore * 100)}</span>` : '<span class="small">—</span>'}</td><td class="num">${p.decades}</td><td>${esc(p.availability)}</td></tr>`; });
     h += '</tbody></table>';
     const el = document.getElementById('tbl'); el.innerHTML = h;
     el.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; drawTable(); });
@@ -2454,9 +2508,9 @@ details.vacbox > summary .small { font-weight: 400; }
   document.getElementById('notes').innerHTML = `
     <p><b>Sources.</b> Sponsor records are the class-A rows (records that state a use) from the team's week-1 classification of the curated layer. Polk lines come from the archive.org text of the Baltimore city directories, 1901 to 1923. Before about 1914 these blocks were numbered as York Road, so the early lines reach a parcel through a crosswalk built from Sanborn sheets that print both numbers, statements in the sponsor's records, and people listed at both addresses. Permit lines are a transcription of 108 cards from the City Archives' Master Index Cards, Building Permits (BRG48-53), 1924 to 1961. Sanborn rows are one per footprint on the 1915, 1928 and 1953 sheets at the Library of Congress. The National Register rows come from the 2013 Waverly Main Street nomination. The 1970s rows come from the team's index of the City's revitalization files (BRG48-43-10). The 2026 column is the October tenant check. Every record links to its source where one is online.</p>
     <p><b>Coding.</b> A keyword rule assigns each line to one of the team's use categories, so a few lines will be coded wrong, and most permit lines (signs, repairs, awnings) carry no use at all. A bare "store" on a permit or a Sanborn "S" says there was a shop front, not what it sold, so those records are listed but not coloured. Numbers that are not a parcel in the export go to the next parcel down the same side, and the record says the address was inferred. ${esc(D.validation)}</p>
-    <p><b>A rule that still binds.</b> The Waverly Business Area Urban Renewal Plan (1979, amended to 2012) still covers the frontage. It was approved by Ordinance 1029 on 24 May 1979. Amendment No. 2 (Ordinance 664, 4 December 1995) added that pawnshops, liquor and package goods stores and taverns not in existence on that date are not permitted in the Community Business area (plan p. 5); restaurants are not on that list. The plan also sets facade, sign and awning standards for every commercial building. Where a building's food-and-drink history is mostly a saloon, the best-proven use says so. Which parcels the plan's map marks as Community Business has not been checked parcel by parcel. This is the team's reading as students, not legal advice.</p>
+    <p><b>A rule that still binds.</b> The Waverly Business Area Urban Renewal Plan (1979, amended to 2012) still covers the frontage. It was approved by Ordinance 1029 on 24 May 1979. Amendment No. 2 (Ordinance 664, 4 December 1995) added that pawnshops, liquor and package goods stores and taverns not in existence on that date are not permitted in the Community Business area (plan p. 5); restaurants are not on that list. The plan also sets facade, sign and awning standards for every commercial building. Where a building's food-and-drink history is mostly a saloon, the longest-recorded use says so. Which parcels the plan's map marks as Community Business has not been checked parcel by parcel. This is the team's reading as students, not legal advice.</p>
     <p><b>The concepts.</b> The three concepts were drafted with AI assistance (Claude) from each building's records, its block side today, the urban renewal plan and the comps, and are reviewed by the team before use. The named businesses are examples drawn from public reporting, chosen because they fit the building and appear to need space or to have no street-front shop yet. Nobody has been contacted, and the sponsor decides whether anyone is. Every outside fact links to its source; check it again before any outreach.</p>
-    <p><b>What it is not.</b> A planning aid: not an appraisal, not an offer and not a decision. It ranks uses for a building, never buildings by price: no valuation, no appraisal language and no acquisition targeting, following the sponsor's own rules. The owner of record comes from the state assessment snapshot. The sponsor agreed the default weights and the back-test rule on ${AGREED.on}; the scores, the plan and the rent ranges are still estimates, and their limits are listed under How the recommendation works. "Best-proven use" ranks the uses a building has carried by how many decades of evidence it has, minus a penalty where the same use is already common on its block side today. The rent figures are indicative ranges from the comps library and are not an appraisal. Every row should be checked against its source before it is used.</p>
+    <p><b>What it is not.</b> A planning aid: not an appraisal, not an offer and not a decision. It ranks uses for a building, never buildings by price: no valuation, no appraisal language and no acquisition targeting, following the sponsor's own rules. The owner of record comes from the state assessment snapshot. The sponsor agreed the default weights and the back-test rule on ${AGREED.on}; the scores, the plan and the rent ranges are still estimates, and their limits are listed under How the candidates are scored. "Longest-recorded use" ranks the uses a building has carried by how many decades of evidence it has, minus a penalty where the same use is already common on its block side today. The rent figures are indicative ranges from the comps library and are not an appraisal. Every row should be checked against its source before it is used.</p>
     <p><b>Still open.</b> Which storefronts are empty now follows the sponsor's storefront audit of November 2026. The 1960s to 1990s are the thinnest decades in the record; the next sources are Polk 1930s to 1960s and newspapers through the research desk, and the 1931 Building Survey.</p>`;
 
   // ---------------- interactions
@@ -2509,10 +2563,10 @@ details.vacbox > summary .small { font-weight: 400; }
   document.getElementById('plcsv').onclick = () => {
     const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + planCSV()], { type: 'text/csv' }));
     a.href = url; a.download = 'greenmount_plan.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
-  function update() { rescore(); drawWeights(); render(); replan(); drawSeg(); }
+  function update() { rescore(); drawWeights(); drawAblation(); render(); replan(); drawSeg(); }
   [['f-all', 'all'], ['f-avail', 'avail'], ['f-sponsor', 'sponsor']].forEach(([i, v]) => document.getElementById(i).onclick = () => { filt = v; setSeg(['f-all', 'f-avail', 'f-sponsor'], i); render(); });
   document.getElementById('q').addEventListener('input', e => { q = e.target.value.replace(/\D/g, ''); const hit = P.filter(p => p.address.startsWith(q)); if (q.length >= 4 && hit.length) sel = hit[0].id; render(); });
   function render() { drawLegend(); drawMap(); drawLedger(); drawPanel(); wireJumps(document.getElementById('panel')); drawCompare(); drawCases(); drawConcept(); drawTable(); drawEarnBuilding(); }
-  drawMethodOnce(); drawEarnOnce(); drawRetailOnce(); drawWeights(); render(); drawPlan(); drawMix(); drawRoad(); drawSeg(); drawFbLog(); drawTiles(); drawVac();
+  drawMethodOnce(); drawEarnOnce(); drawRetailOnce(); drawWeights(); drawAblation(); render(); drawPlan(); drawMix(); drawRoad(); drawSeg(); drawFbLog(); drawTiles(); drawVac();
 })();
 </script>
