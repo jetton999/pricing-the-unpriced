@@ -5745,7 +5745,7 @@
   "ownership_note": "Ownership is concentrated: LLCs controlled by one owner hold 11 Greenmount properties, most with empty storefronts (The Banner, 5 Oct 2026).",
   "city_note": "Baltimore city: population 569,997 (2025 estimate), 59.2% Black, median household income $62,177 (2020-24), 19.7% in poverty. Waverly neighbourhood: 3,551 people (2010) at about 24,000 per sq mi.",
   "zoning_note": "Sponsor data flag 68 of 79 frontage properties as C-1; the study block's zoning was not independently confirmed.",
-  "urban_renewal_note": "The city lists a 'Waverly Business Area' urban renewal plan (2012) with a 2011 amendment; the brief's 1979 plan and its ban on new taverns, liquor stores and pawnshops could not be verified.",
+  "urban_renewal_note": "Waverly Business Area Urban Renewal Plan: approved by Ordinance 1029 on 24 May 1979, with five amendments to 5 December 2012. In the Community Business area it does not permit pawnshops, liquor and package goods stores or taverns that were not in existence on 4 December 1995 (plan p. 5; Amendment No. 2, Ordinance 664). Read on the city's copy of the plan on 18 November 2026. Which parcels are Community Business is on the plan's land use map (Exhibit 1) and has not been checked parcel by parcel.",
   "interventions_past": [
    "c.2005: one of seven city-funded shopping districts, with grants for Greenmount 28th-35th St; about $1M public and $3M private investment.",
    "2004: a 60,000 sq ft Giant supermarket opened.",
@@ -6152,7 +6152,7 @@
   {
    "type": "Pawn shop",
    "format_id": "pawn",
-   "waverly_evidence": "Little recent record; the brief's claim of a 1995 urban renewal ban could not be verified.",
+   "waverly_evidence": "Little recent record. The urban renewal plan does not permit pawnshops that were not in existence on 4 December 1995 (plan p. 5).",
    "law": "Not permitted in C-1 (conditional in C-2); excluded from state DHCD loans.",
    "zs": "NP",
    "research": "A 10% rise in pawnshops went with about 0.3% more theft-type crime, consistent with a stolen-goods market (d'Este 2020).",
