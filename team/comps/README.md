@@ -1,10 +1,16 @@
 # Comps library and engine (draft for review)
 
-## Comps engine v1
+## Comps engine v1.1
 
-Gives every ground-floor use a rent range and a revenue range for each Greenmount frontage parcel, and the rent
-the use could support (the lower of the asking rent and what the business could afford). The explorer
-(`team/explorer`) ranks uses and block plans with it. Method, results and limits: `MODEL_CARD.md`.
+Gives every ground-floor use that has listings a rent range for each Greenmount frontage parcel, on one basis:
+what similar space is listed for. Beside it sits an affordability check, pass or fail: do mid-scenario sales for
+that kind of business cover the mid asking rent? The explorer (`team/explorer`) shows these for empty
+storefronts only. Method, results and limits: `MODEL_CARD.md`.
+
+Changed on 18 November 2026 after the sponsor's review (findings D1 to D6): v1 took the lower of the asking rent
+and the affordable rent, which cut the uses that had both figures and left the others untouched, so the money
+ranking was an artefact. v1.1 uses the listings for every use, drops the "chance it can pay", labels the sales
+figures as low, mid and high scenarios, and reads the Harford Road row as Charles Village, not Waverly.
 
 ```bash
 python3 team/comps/comps_engine.py                 # standard library only; writes comps_ranges.json
@@ -16,7 +22,7 @@ python3 team/explorer/build_explorer.py            # rebuild the page with the n
 |---|---|
 | `comps_engine.py` | The engine |
 | `engine_inputs.json` | Every assumption, with its source or "team judgement" |
-| `library/rents.csv`, `benchmarks.csv`, `operators.csv` | 79 asking rents, 192 benchmarks, 45 operators; every row has its URL, access date and a quote |
+| `library/rents.csv`, `benchmarks.csv`, `operators.csv` | 79 rent rows (58 used: 57 asking rents and one rent in place; no signed lease), 192 benchmarks, 45 operators; every row has its URL, access date and a quote. No row has been verified by a person yet |
 | `library/*_notes.md`, `library/SCHEMA.md` | How the library was collected and what each column means |
 | `parcel_tax.csv` | City tax and building area per Greenmount parcel, from the city's Real Property layer |
 | `comps_ranges.json` | Output (generated; do not edit by hand) |
@@ -55,6 +61,17 @@ Each use is anchored on what the building has already shown it can carry, with t
   from IRS Form 990 is program-service revenue and can mix sales with service fees.
 
 ## Open checks before these figures are used
+
+- No library row has a human check on record. Two team members verify a sample against the source pages and sign
+  below; the review asks for `verified_by` and `verified_on` on each row and an archived copy of each source page.
+- R-004 (3217 Greenmount, the one rent in place): the listing gives $62,628 a year on 2,016 sq ft ($31.07 per
+  sq ft), and also a net income of $39,578; `parcel_tax.csv` lists 3,130 sq ft, which would give $20.01. A person
+  re-reads the listing. Dropping the row moves the Waverly shop median from $17.38 to $15.29.
+- Two rents in place that the team holds are not in `library/rents.csv` and so are not in the model: CAFE-04
+  (3226 Greenmount, at least $25.23 gross across eight tenants) and CAFE-05 (3010 Greenmount, $11.67 NNN, date
+  not stated). A team member enters them with a format and a basis, or records why not.
+- Waverly has four rows in the model (two by one broker, one office on Loch Raven Road, one salon). None is a
+  shop. The spring plan is 10 to 15 achieved rents by phone, logged.
 
 - SHOW-04, 3700 Falls Rd: the listing says $20.00/SF NNN (re-checked 16 Oct), but the broker flyer's text reads
   "$2 SF/YR". Confirm with the broker.

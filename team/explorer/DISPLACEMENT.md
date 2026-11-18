@@ -33,10 +33,11 @@ Three more checks apply to Greenmount itself:
 
 - **Long-standing businesses.** The page marks every business documented at the same address for 15 years or more.
   There are 5 so far, and the oldest has been on record since 1977.
-- **Rent pressure.** For any block plan, the page flags businesses already trading on a block side whose kind of
-  business typically supports at least 20% less rent than the plan's new uses there. These are the tenants who
-  could be squeezed if owners raise rents at renewal.
-- **Occupied buildings.** They are never planned. Their panel reads "if this space ever came free".
+- **Rent pressure watch list.** For any block plan, the page lists the businesses and institutions next door to
+  a storefront in the plan. These are the tenants to talk to first if owners raise rents at renewal once the block
+  fills. It is a list, not a prediction: the page does not know who rents and who owns. (Changed on 18 November
+  2026. The earlier flag compared modelled rents and could never switch on.)
+- **Occupied buildings.** They are never planned, and the page shows no other use and no dollar figure for them.
 
 ## What it does not do
 
@@ -54,7 +55,7 @@ that aim into three checks:
 
 1. **A red line.** Treat the high threshold as the line not to cross: no double-digit fall in Waverly's long-standing
    population share, and no long-standing business forced out.
-2. **A check before each lease mix.** Run the block plan and read its rent-pressure flags. Pair any flagged block side
+2. **A check before each lease mix.** Run the block plan and read its rent-pressure watch list. Pair any listed block side
    with a measure that worked in the low-rated places: stepped rents, a first right of renewal for long-standing
    tenants, buying shop units only, or the tenant-to-owner path in Idea 2.
 3. **A yearly re-rating.** Rate Waverly once a year with the same rule, starting from the baseline below.

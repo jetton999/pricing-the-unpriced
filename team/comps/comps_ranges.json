@@ -1,5 +1,5 @@
 {
- "version": "comps engine v1",
+ "version": "comps engine v1.1",
  "built_from": {
   "rents": 79,
   "rows_used": 58,
@@ -11,87 +11,108 @@
  "interval": {
   "alpha": 0.2,
   "z": 1.2816,
-  "widen": 1.2977
+  "widen": 1.297
  },
  "dollars": 2025,
  "model": {
-  "within_sd": 0.3241,
-  "between_corridor_sd": 0.2311,
+  "within_sd": 0.3243,
+  "between_corridor_sd": 0.2307,
   "between_format_sd": 0.5209,
   "city_means": {
-   "baltimore": 18.03,
+   "baltimore": 18.01,
    "other": 20.38
   },
   "waverly": {
-   "n": 5,
-   "raw": 15.69,
-   "pooled": 16.31,
-   "B": 0.2823,
-   "own_share": 0.7177
+   "n": 4,
+   "raw": 15.79,
+   "pooled": 16.49,
+   "B": 0.3306,
+   "own_share": 0.6694
   },
   "waverly_trail": [
    {
     "id": "R-001",
-    "w": 0.1509,
+    "w": 0.1774,
     "nnn": 15.0,
     "fmt": "showroom",
     "grp": "waverly"
    },
    {
     "id": "R-002",
-    "w": 0.1509,
+    "w": 0.1774,
     "nnn": 15.0,
     "fmt": "office",
     "grp": "waverly"
    },
    {
     "id": "R-004",
-    "w": 0.1509,
+    "w": 0.1774,
     "nnn": 31.07,
     "fmt": "services",
     "grp": "waverly"
    },
    {
     "id": "R-007",
-    "w": 0.1509,
+    "w": 0.1774,
     "nnn": 11.0,
     "fmt": "office",
     "grp": "waverly"
    },
    {
-    "id": "R-022",
-    "w": 0.1509,
-    "nnn": 16.74,
-    "fmt": "services",
-    "grp": "waverly"
-   },
-   {
     "id": "R-041",
-    "w": 0.0172,
+    "w": 0.0202,
     "nnn": 10.0,
     "fmt": "shop",
     "grp": "hamilton"
    },
    {
     "id": "R-054",
-    "w": 0.0172,
+    "w": 0.0202,
     "nnn": 18.0,
     "fmt": "services",
     "grp": "belair"
    },
    {
     "id": "R-042",
-    "w": 0.0129,
+    "w": 0.0151,
     "nnn": 22.8,
     "fmt": "office",
     "grp": "eastern"
    },
    {
     "id": "R-043",
-    "w": 0.0129,
+    "w": 0.0151,
     "nnn": 15.04,
     "fmt": "shop",
     "grp": "eastern"
+   },
+   {
+    "id": "R-044",
+    "w": 0.01,
+    "nnn": 23.2,
+    "fmt": "services",
+    "grp": "pigtown"
+   },
+   {
+    "id": "R-045",
+    "w": 0.01,
+    "nnn": 17.4,
+    "fmt": "cafe",
+    "grp": "pigtown"
+   },
+   {
+    "id": "R-046",
+    "w": 0.01,
+    "nnn": 4.5,
+    "fmt": "workshop",
+    "grp": "pigtown"
+   },
+   {
+    "id": "R-047",
+    "w": 0.01,
+    "nnn": 8.0,
+    "fmt": "venue",
+    "grp": "pigtown"
    },
    {
     "id": "R-016",
@@ -122,183 +143,161 @@
     "grp": "charles_village"
    },
    {
-    "id": "R-044",
+    "id": "R-022",
     "w": 0.0086,
-    "nnn": 23.2,
+    "nnn": 16.74,
     "fmt": "services",
-    "grp": "pigtown"
-   },
-   {
-    "id": "R-045",
-    "w": 0.0086,
-    "nnn": 17.4,
-    "fmt": "cafe",
-    "grp": "pigtown"
-   },
-   {
-    "id": "R-046",
-    "w": 0.0086,
-    "nnn": 4.5,
-    "fmt": "workshop",
-    "grp": "pigtown"
-   },
-   {
-    "id": "R-047",
-    "w": 0.0086,
-    "nnn": 8.0,
-    "fmt": "venue",
-    "grp": "pigtown"
+    "grp": "charles_village"
    },
    {
     "id": "R-034",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 45.61,
     "fmt": "showroom",
     "grp": "hampden"
    },
    {
     "id": "R-035",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 27.27,
     "fmt": "shop",
     "grp": "hampden"
    },
    {
     "id": "R-036",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 39.0,
     "fmt": "counter",
     "grp": "hampden"
    },
    {
     "id": "R-037",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 39.0,
     "fmt": "shop",
     "grp": "hampden"
    },
    {
     "id": "R-039",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 28.5,
     "fmt": "office",
     "grp": "hampden"
    },
    {
     "id": "R-049",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 27.0,
     "fmt": "shop",
     "grp": "fells"
    },
    {
     "id": "R-050",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 14.69,
     "fmt": "shop",
     "grp": "fells"
    },
    {
     "id": "R-051",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 28.0,
     "fmt": "shop",
     "grp": "fells"
    },
    {
     "id": "R-052",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 40.0,
     "fmt": "cafe",
     "grp": "fells"
    },
    {
     "id": "R-053",
-    "w": 0.0073,
+    "w": 0.0086,
     "nnn": 16.5,
     "fmt": "cafe",
     "grp": "fells"
    },
    {
     "id": "R-023",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 22.0,
     "fmt": "studio",
     "grp": "midtown"
    },
    {
     "id": "R-024",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 12.7,
     "fmt": "fitness",
     "grp": "midtown"
    },
    {
     "id": "R-025",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 20.0,
     "fmt": "counter",
     "grp": "midtown"
    },
    {
     "id": "R-026",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 20.0,
     "fmt": "services",
     "grp": "midtown"
    },
    {
     "id": "R-027",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 13.0,
     "fmt": "studio",
     "grp": "midtown"
    },
    {
     "id": "R-028",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 23.0,
     "fmt": "shop",
     "grp": "midtown"
    },
    {
     "id": "R-029",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 15.09,
     "fmt": "fitness",
     "grp": "midtown"
    },
    {
     "id": "R-030",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 24.0,
     "fmt": "counter",
     "grp": "midtown"
    },
    {
     "id": "R-031",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 14.0,
     "fmt": "community",
     "grp": "midtown"
    },
    {
     "id": "R-032",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 24.0,
     "fmt": "office",
     "grp": "midtown"
    },
    {
     "id": "R-033",
-    "w": 0.0039,
+    "w": 0.0046,
     "nnn": 21.0,
     "fmt": "office",
     "grp": "midtown"
    }
   ],
   "sigma_default": 0.4825,
-  "prior_rows": 3,
   "eti_median": 2.1911,
   "tax_median": 1.1911,
   "pass_through_other": 1.0,
@@ -307,14 +306,13 @@
  "formats": {
   "cafe": {
    "n_listings": 6,
-   "wA": 0.6667,
    "A": {
-    "loc": 3.027,
-    "sd": 0.4512,
+    "loc": 3.0379,
+    "sd": 0.4564,
     "q": [
-     11.57,
-     20.63,
-     36.79
+     11.62,
+     20.86,
+     37.44
     ]
    },
    "B": {
@@ -344,7 +342,7 @@
     ],
     "trail": [
      {
-      "point": "P10",
+      "point": "Low",
       "v": 200,
       "year": 2021,
       "cpi": 1.1887,
@@ -356,7 +354,7 @@
       "how": "the floor below which a full-service restaurant has 'little chance of generating profit'"
      },
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 350,
       "year": 2021,
       "cpi": 1.1887,
@@ -368,7 +366,7 @@
       "how": "middle of the $300-400 tier that nets 5-10%"
      },
      {
-      "point": "P90",
+      "point": "High",
       "v": 650,
       "year": 2019,
       "cpi": 1.2599,
@@ -383,36 +381,51 @@
    },
    "B_na": null,
    "typical": [
-    11.32,
-    20.6,
-    38.57
+    11.62,
+    20.86,
+    37.44
    ],
    "supportable": [
-    9.4,
-    15.93,
-    26.22
+    11.62,
+    20.86,
+    37.44
    ],
-   "can_pay": 0.5086,
+   "afford": {
+    "ask": 20.86,
+    "can": [
+     10.79,
+     20.53,
+     42.52
+    ],
+    "covers": [
+     false,
+     false,
+     true
+    ],
+    "passes": false,
+    "gap": -0.0161
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.32,
     "shrunk": 1.2648,
     "keep": 0.8463
    },
-   "implied_sales": 380.43,
+   "implied_sales": 384.22,
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability check not passed: in the mid sales scenario a business of this kind does not cover the mid asking rent"
+   ]
   },
   "counter": {
    "n_listings": 4,
-   "wA": 0.5714,
    "A": {
-    "loc": 3.0972,
-    "sd": 0.4512,
+    "loc": 3.1081,
+    "sd": 0.4564,
     "q": [
-     12.42,
-     22.13,
-     39.46
+     12.47,
+     22.38,
+     40.17
     ]
    },
    "B": {
@@ -442,7 +455,7 @@
     ],
     "trail": [
      {
-      "point": "P10",
+      "point": "Low",
       "v": 200,
       "year": 2021,
       "cpi": 1.1887,
@@ -454,7 +467,7 @@
       "how": "below $200 a limited-service unit has 'little chance of avoiding a loss'"
      },
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 350,
       "year": 2021,
       "cpi": 1.1887,
@@ -466,7 +479,7 @@
       "how": "middle of the $300-400 tier that nets 5-10%"
      },
      {
-      "point": "P90",
+      "point": "High",
       "v": 500,
       "year": 2021,
       "cpi": 1.1887,
@@ -481,51 +494,66 @@
    },
    "B_na": null,
    "typical": [
-    11.68,
-    21.28,
-    35.42
+    12.47,
+    22.38,
+    40.17
    ],
    "supportable": [
-    9.69,
-    16.49,
-    25.08
+    12.47,
+    22.38,
+    40.17
    ],
-   "can_pay": 0.4121,
+   "afford": {
+    "ask": 22.38,
+    "can": [
+     10.79,
+     20.53,
+     30.26
+    ],
+    "covers": [
+     false,
+     false,
+     true
+    ],
+    "passes": false,
+    "gap": -0.0828
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.4744,
     "shrunk": 1.3568,
     "keep": 0.7858
    },
-   "implied_sales": 405.43,
+   "implied_sales": 409.5,
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability check not passed: in the mid sales scenario a business of this kind does not cover the mid asking rent"
+   ]
   },
   "foodmaker": {
    "n_listings": 1,
-   "wA": 1.0,
    "A": {
-    "loc": 3.2362,
-    "sd": 0.4512,
+    "loc": 3.2472,
+    "sd": 0.4564,
     "q": [
-     14.27,
-     25.44,
-     45.35
+     14.33,
+     25.72,
+     46.16
     ]
    },
    "B": null,
    "B_na": "No sales-per-sq-ft benchmark for a bakery or roaster with a shop; the only share (4%, B-051) is dominated by grocery stores.",
    "typical": [
-    14.27,
-    25.44,
-    45.35
+    14.33,
+    25.72,
+    46.16
    ],
    "supportable": [
-    14.27,
-    25.44,
-    45.35
+    14.33,
+    25.72,
+    46.16
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 2.5303,
@@ -535,19 +563,19 @@
    "rankable": false,
    "flags": [
     "only 1 listing: the multiplier is mostly pulled back to 1",
-    "not enough evidence to rank it by money (no sales benchmark and fewer than 3 listings)"
+    "affordability not checked: no sales figure for this use",
+    "not ranked by money: fewer than 3 listings"
    ]
   },
   "tavern": {
    "n_listings": 6,
-   "wA": 0.6667,
    "A": {
-    "loc": 3.027,
-    "sd": 0.4512,
+    "loc": 3.0379,
+    "sd": 0.4564,
     "q": [
-     11.57,
-     20.63,
-     36.79
+     11.62,
+     20.86,
+     37.44
     ]
    },
    "B": {
@@ -577,7 +605,7 @@
     ],
     "trail": [
      {
-      "point": "P10",
+      "point": "Low",
       "v": 200,
       "year": 2021,
       "cpi": 1.1887,
@@ -589,7 +617,7 @@
       "how": "the floor below which a full-service restaurant has 'little chance of generating profit'"
      },
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 350,
       "year": 2021,
       "cpi": 1.1887,
@@ -601,7 +629,7 @@
       "how": "middle of the $300-400 tier that nets 5-10%"
      },
      {
-      "point": "P90",
+      "point": "High",
       "v": 650,
       "year": 2019,
       "cpi": 1.2599,
@@ -616,38 +644,52 @@
    },
    "B_na": null,
    "typical": [
-    11.32,
-    20.6,
-    38.57
+    11.62,
+    20.86,
+    37.44
    ],
    "supportable": [
-    9.4,
-    15.93,
-    26.22
+    11.62,
+    20.86,
+    37.44
    ],
-   "can_pay": 0.5086,
+   "afford": {
+    "ask": 20.86,
+    "can": [
+     10.79,
+     20.53,
+     42.52
+    ],
+    "covers": [
+     false,
+     false,
+     true
+    ],
+    "passes": false,
+    "gap": -0.0161
+   },
    "borrowed_from": "cafe",
    "multiplier": {
     "raw": 1.32,
     "shrunk": 1.2648,
     "keep": 0.8463
    },
-   "implied_sales": 380.43,
+   "implied_sales": 384.22,
    "rankable": true,
    "flags": [
-    "borrowed from cafe"
+    "borrowed from cafe",
+    "affordability check not passed: in the mid sales scenario a business of this kind does not cover the mid asking rent"
    ]
   },
   "shop": {
    "n_listings": 12,
-   "wA": 0.8,
    "A": {
-    "loc": 2.8443,
-    "sd": 0.4512,
+    "loc": 2.8552,
+    "sd": 0.4564,
     "q": [
-     9.64,
-     17.19,
-     30.65
+     9.68,
+     17.38,
+     31.19
     ]
    },
    "B": {
@@ -676,7 +718,7 @@
     ],
     "trail": [
      {
-      "point": "P10",
+      "point": "Low",
       "v": 50,
       "year": 2001,
       "cpi": 1.8193,
@@ -689,7 +731,7 @@
       "how": "$100,000, the low end of the band most gift retailers sit in, ÷ 2,000 sq ft"
      },
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 325,
       "year": 2022,
       "cpi": 1.1007,
@@ -702,7 +744,7 @@
       "how": "$650,440 per Baltimore gift retailer (2022 Economic Census) ÷ 2,000 sq ft"
      },
      {
-      "point": "P90",
+      "point": "High",
       "v": 649,
       "year": 2019,
       "cpi": 1.2599,
@@ -717,36 +759,49 @@
    },
    "B_na": null,
    "typical": [
-    9.22,
-    18.03,
-    38.69
+    9.68,
+    17.38,
+    31.19
    ],
    "supportable": [
-    5.68,
-    14.0,
-    25.91
+    9.68,
+    17.38,
+    31.19
    ],
-   "can_pay": 0.6642,
+   "afford": {
+    "ask": 17.38,
+    "can": [
+     6.0,
+     30.0,
+     71.4
+    ],
+    "covers": [
+     false,
+     true,
+     true
+    ],
+    "passes": true,
+    "gap": 0.7265
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.0586,
     "shrunk": 1.0536,
     "keep": 0.9167
    },
-   "implied_sales": 215.33,
+   "implied_sales": 217.44,
    "rankable": true,
    "flags": []
   },
   "showroom": {
    "n_listings": 5,
-   "wA": 0.625,
    "A": {
-    "loc": 2.9158,
-    "sd": 0.4512,
+    "loc": 2.9267,
+    "sd": 0.4564,
     "q": [
-     10.36,
-     18.46,
-     32.92
+     10.4,
+     18.67,
+     33.5
     ]
    },
    "B": {
@@ -774,7 +829,7 @@
     ],
     "trail": [
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 167,
       "year": 2025,
       "cpi": 1.0,
@@ -789,31 +844,45 @@
    },
    "B_na": null,
    "typical": [
-    8.03,
-    16.42,
-    30.76
+    10.4,
+    18.67,
+    33.5
    ],
    "supportable": [
-    5.8,
-    11.39,
-    19.54
+    10.4,
+    18.67,
+    33.5
    ],
-   "can_pay": 0.3024,
+   "afford": {
+    "ask": 18.67,
+    "can": [
+     5.91,
+     12.84,
+     25.7
+    ],
+    "covers": [
+     false,
+     false,
+     true
+    ],
+    "passes": false,
+    "gap": -0.3122
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.1626,
     "shrunk": 1.1317,
     "keep": 0.821
    },
-   "implied_sales": 229.49,
+   "implied_sales": 231.75,
    "rankable": true,
    "flags": [
-    "one sales figure: its spread is borrowed from the cafe benchmark"
+    "one sales figure: its spread is borrowed from the cafe benchmark",
+    "affordability check not passed: in the mid sales scenario a business of this kind does not cover the mid asking rent"
    ]
   },
   "bike": {
    "n_listings": 0,
-   "wA": 0.0,
    "A": null,
    "B": {
     "mu": 5.5114,
@@ -840,7 +909,7 @@
     ],
     "trail": [
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 179,
       "year": 2013,
       "cpi": 1.3827,
@@ -854,35 +923,26 @@
     ]
    },
    "B_na": null,
-   "typical": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "supportable": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "can_pay": null,
+   "typical": null,
+   "supportable": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": null,
-   "rankable": true,
+   "rankable": false,
    "flags": [
-    "no listings: the range comes from the affordability route only",
+    "no listings, so no rent figure: the sales figure is shown for reference and the use is not ranked by money",
     "one sales figure: its spread is borrowed from the cafe benchmark"
    ]
   },
   "services": {
    "n_listings": 5,
-   "wA": 0.625,
    "A": {
-    "loc": 2.8843,
-    "sd": 0.4512,
+    "loc": 2.8952,
+    "sd": 0.4564,
     "q": [
-     10.03,
-     17.89,
-     31.9
+     10.08,
+     18.09,
+     32.46
     ]
    },
    "B": {
@@ -910,7 +970,7 @@
     ],
     "trail": [
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 212.2,
       "year": 2022,
       "cpi": 1.1007,
@@ -926,23 +986,37 @@
    },
    "B_na": null,
    "typical": [
-    10.6,
-    19.92,
-    38.61
+    10.08,
+    18.09,
+    32.46
    ],
    "supportable": [
-    9.08,
-    15.56,
-    25.64
+    10.08,
+    18.09,
+    32.46
    ],
-   "can_pay": 0.6748,
+   "afford": {
+    "ask": 18.09,
+    "can": [
+     12.28,
+     24.67,
+     47.66
+    ],
+    "covers": [
+     false,
+     true,
+     true
+    ],
+    "passes": true,
+    "gap": 0.3638
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.1189,
     "shrunk": 1.0966,
     "keep": 0.821
    },
-   "implied_sales": 174.62,
+   "implied_sales": 176.34,
    "rankable": true,
    "flags": [
     "one sales figure: its spread is borrowed from the cafe benchmark"
@@ -950,14 +1024,13 @@
   },
   "fitness": {
    "n_listings": 3,
-   "wA": 0.5,
    "A": {
-    "loc": 2.6353,
-    "sd": 0.4512,
+    "loc": 2.6462,
+    "sd": 0.4564,
     "q": [
-     7.82,
-     13.95,
-     24.87
+     7.86,
+     14.1,
+     25.31
     ]
    },
    "B": {
@@ -985,7 +1058,7 @@
     ],
     "trail": [
      {
-      "point": "P10",
+      "point": "Low",
       "v": 77,
       "year": 2015,
       "cpi": 1.359,
@@ -997,7 +1070,7 @@
       "how": "industry average revenue per sq ft"
      },
      {
-      "point": "P50",
+      "point": "Mid",
       "v": 104,
       "year": 2015,
       "cpi": 1.359,
@@ -1009,7 +1082,7 @@
       "how": "studios under 2,000 sq ft"
      },
      {
-      "point": "P90",
+      "point": "High",
       "v": 189,
       "year": 2015,
       "cpi": 1.359,
@@ -1024,53 +1097,66 @@
    },
    "B_na": null,
    "typical": [
-    9.54,
-    21.51,
-    42.27
+    7.86,
+    14.1,
+    25.31
    ],
    "supportable": [
-    7.82,
-    13.91,
-    23.06
+    7.86,
+    14.1,
+    25.31
    ],
-   "can_pay": 0.9103,
+   "afford": {
+    "ask": 14.1,
+    "can": [
+     19.78,
+     27.49,
+     51.75
+    ],
+    "covers": [
+     true,
+     true,
+     true
+    ],
+    "passes": true,
+    "gap": 0.9495
+   },
    "borrowed_from": null,
    "multiplier": {
     "raw": 0.8076,
     "shrunk": 0.8549,
     "keep": 0.7335
    },
-   "implied_sales": 76.85,
+   "implied_sales": 77.58,
    "rankable": true,
    "flags": [
-    "the listing median implies $77/sq ft of sales, outside the benchmark range"
+    "the listing median implies $78/sq ft of sales, outside the benchmark range"
    ]
   },
   "studio": {
    "n_listings": 3,
-   "wA": 1.0,
    "A": {
-    "loc": 2.5814,
-    "sd": 0.4512,
+    "loc": 2.5923,
+    "sd": 0.4564,
     "q": [
-     7.41,
-     13.22,
-     23.56
+     7.44,
+     13.36,
+     23.98
     ]
    },
    "B": null,
    "B_na": "Arts studios and galleries pay rent from grants, classes and memberships; earned revenue is a minority of their income (operators O-010, O-024, O-039).",
    "typical": [
-    7.41,
-    13.22,
-    23.56
+    7.44,
+    13.36,
+    23.98
    ],
    "supportable": [
-    7.41,
-    13.22,
-    23.56
+    7.44,
+    13.36,
+    23.98
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 0.7504,
@@ -1078,33 +1164,34 @@
     "keep": 0.7335
    },
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability not checked: no sales figure for this use"
+   ]
   },
   "venue": {
    "n_listings": 3,
-   "wA": 1.0,
    "A": {
-    "loc": 2.1575,
-    "sd": 0.4512,
+    "loc": 2.1685,
+    "sd": 0.4564,
     "q": [
-     4.85,
-     8.65,
-     15.42
+     4.87,
+     8.74,
+     15.7
     ]
    },
    "B": null,
    "B_na": "Venues' earned revenue covers 21-36% of their income (O-009, O-022); rent is paid from grants and rentals.",
    "typical": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
    "supportable": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 0.421,
@@ -1112,33 +1199,34 @@
     "keep": 0.7335
    },
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability not checked: no sales figure for this use"
+   ]
   },
   "office": {
    "n_listings": 10,
-   "wA": 1.0,
    "A": {
-    "loc": 2.79,
-    "sd": 0.4512,
+    "loc": 2.8009,
+    "sd": 0.4564,
     "q": [
-     9.13,
-     16.28,
-     29.03
+     9.17,
+     16.46,
+     29.54
     ]
    },
    "B": null,
    "B_na": "Offices pay rent from salaries, not sales.",
    "typical": [
-    9.13,
-    16.28,
-    29.03
+    9.17,
+    16.46,
+    29.54
    ],
    "supportable": [
-    9.13,
-    16.28,
-    29.03
+    9.17,
+    16.46,
+    29.54
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 0.9977,
@@ -1146,33 +1234,34 @@
     "keep": 0.9017
    },
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability not checked: no sales figure for this use"
+   ]
   },
   "workshop": {
    "n_listings": 2,
-   "wA": 1.0,
    "A": {
-    "loc": 1.8025,
-    "sd": 0.4512,
+    "loc": 1.8135,
+    "sd": 0.4564,
     "q": [
-     3.4,
-     6.07,
-     10.81
+     3.42,
+     6.13,
+     11.01
     ]
    },
    "B": null,
    "B_na": "No sales-per-sq-ft benchmark for a maker workshop with a counter.",
    "typical": [
-    3.4,
-    6.07,
-    10.81
+    3.42,
+    6.13,
+    11.01
    ],
    "supportable": [
-    3.4,
-    6.07,
-    10.81
+    3.42,
+    6.13,
+    11.01
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 0.2168,
@@ -1182,34 +1271,34 @@
    "rankable": false,
    "flags": [
     "only 2 listings: the multiplier is mostly pulled back to 1",
-    "not enough evidence to rank it by money (no sales benchmark and fewer than 3 listings)"
+    "affordability not checked: no sales figure for this use",
+    "not ranked by money: fewer than 3 listings"
    ]
   },
   "community": {
    "n_listings": 4,
-   "wA": 1.0,
    "A": {
-    "loc": 2.995,
-    "sd": 0.4512,
+    "loc": 3.006,
+    "sd": 0.4564,
     "q": [
-     11.21,
-     19.99,
-     35.63
+     11.26,
+     20.21,
+     36.27
     ]
    },
    "B": null,
    "B_na": "Community and nonprofit spaces pay rent from contributions, not sales.",
    "typical": [
-    11.21,
-    19.99,
-    35.63
+    11.26,
+    20.21,
+    36.27
    ],
    "supportable": [
-    11.21,
-    19.99,
-    35.63
+    11.26,
+    20.21,
+    36.27
    ],
-   "can_pay": null,
+   "afford": null,
    "borrowed_from": null,
    "multiplier": {
     "raw": 1.2947,
@@ -1217,7 +1306,9 @@
     "keep": 0.7858
    },
    "rankable": true,
-   "flags": []
+   "flags": [
+    "affordability not checked: no sales figure for this use"
+   ]
   },
   "garage": {
    "not_estimated": "No vehicle-repair rents or benchmarks collected."
@@ -1335,56 +1426,56 @@
    ],
    "A": {
     "cafe": [
-     2.9317,
-     0.445
+     2.9057,
+     0.4506
     ],
     "counter": [
-     3.0036,
-     0.445
+     2.9775,
+     0.4506
     ],
     "foodmaker": [
-     3.1319,
-     0.445
+     3.1058,
+     0.4506
     ],
     "tavern": [
-     2.9317,
-     0.445
+     2.9057,
+     0.4506
     ],
     "shop": [
-     2.7531,
-     0.445
+     2.7271,
+     0.4506
     ],
     "showroom": [
-     2.8195,
-     0.445
+     2.7935,
+     0.4506
     ],
     "services": [
-     2.7159,
-     0.445
+     2.6899,
+     0.4506
     ],
     "fitness": [
-     2.5423,
-     0.445
+     2.5163,
+     0.4506
     ],
     "studio": [
-     2.4886,
-     0.445
+     2.4626,
+     0.4506
     ],
     "venue": [
-     2.0635,
-     0.445
+     2.0375,
+     0.4506
     ],
     "office": [
-     2.6993,
-     0.445
+     2.6733,
+     0.4506
     ],
     "workshop": [
-     1.7129,
-     0.445
+     1.6868,
+     0.4506
     ],
     "community": [
-     2.8992,
-     0.445
+     2.8732,
+     0.4506
     ]
    }
   },
@@ -1472,56 +1563,56 @@
    ],
    "A": {
     "cafe": [
-     3.0665,
-     0.4597
+     3.0872,
+     0.4666
     ],
     "counter": [
-     3.1355,
-     0.4597
+     3.1561,
+     0.4666
     ],
     "foodmaker": [
-     3.2771,
-     0.4597
+     3.2977,
+     0.4666
     ],
     "tavern": [
-     3.0665,
-     0.4597
+     3.0872,
+     0.4666
     ],
     "shop": [
-     2.8824,
-     0.4597
+     2.9031,
+     0.4666
     ],
     "showroom": [
-     3.0275,
-     0.4597
+     3.0482,
+     0.4666
     ],
     "services": [
-     2.9214,
-     0.4597
+     2.9421,
+     0.4666
     ],
     "fitness": [
-     2.675,
-     0.4597
+     2.6957,
+     0.4666
     ],
     "studio": [
-     2.6212,
-     0.4597
+     2.6419,
+     0.4666
     ],
     "venue": [
-     2.1997,
-     0.4597
+     2.2204,
+     0.4666
     ],
     "office": [
-     2.8279,
-     0.4597
+     2.8486,
+     0.4666
     ],
     "workshop": [
-     1.8456,
-     0.4597
+     1.8662,
+     0.4666
     ],
     "community": [
-     3.0347,
-     0.4597
+     3.0554,
+     0.4666
     ]
    }
   },
@@ -1573,56 +1664,56 @@
    ],
    "A": {
     "cafe": [
-     3.0385,
-     0.4621
+     3.0535,
+     0.4693
     ],
     "counter": [
-     3.1071,
-     0.4621
+     3.1221,
+     0.4693
     ],
     "foodmaker": [
-     3.2469,
-     0.4621
+     3.262,
+     0.4693
     ],
     "tavern": [
-     3.0385,
-     0.4621
+     3.0535,
+     0.4693
     ],
     "shop": [
-     2.8546,
-     0.4621
+     2.8697,
+     0.4693
     ],
     "showroom": [
-     2.9281,
-     0.4621
+     2.9432,
+     0.4693
     ],
     "services": [
-     2.8936,
-     0.4621
+     2.9087,
+     0.4693
     ],
     "fitness": [
-     2.6478,
-     0.4621
+     2.6628,
+     0.4693
     ],
     "studio": [
-     2.5941,
-     0.4621
+     2.6092,
+     0.4693
     ],
     "venue": [
-     2.1738,
-     0.4621
+     2.1889,
+     0.4693
     ],
     "office": [
-     2.8236,
-     0.4621
+     2.8386,
+     0.4693
     ],
     "workshop": [
-     1.8216,
-     0.4621
+     1.8367,
+     0.4693
     ],
     "community": [
-     3.0066,
-     0.4621
+     3.0216,
+     0.4693
     ]
    }
   },
@@ -1646,56 +1737,56 @@
    ],
    "A": {
     "cafe": [
-     3.0287,
-     0.4402
+     3.0396,
+     0.4453
     ],
     "counter": [
-     3.0982,
-     0.4402
+     3.1091,
+     0.4453
     ],
     "foodmaker": [
-     3.2461,
-     0.4402
+     3.257,
+     0.4453
     ],
     "tavern": [
-     3.0287,
-     0.4402
+     3.0396,
+     0.4453
     ],
     "shop": [
-     2.843,
-     0.4402
+     2.8539,
+     0.4453
     ],
     "showroom": [
-     2.9179,
-     0.4402
+     2.9288,
+     0.4453
     ],
     "services": [
-     2.8822,
-     0.4402
+     2.8931,
+     0.4453
     ],
     "fitness": [
-     2.6346,
-     0.4402
+     2.6455,
+     0.4453
     ],
     "studio": [
-     2.5803,
-     0.4402
+     2.5912,
+     0.4453
     ],
     "venue": [
-     2.1558,
-     0.4402
+     2.1667,
+     0.4453
     ],
     "office": [
-     2.7883,
-     0.4402
+     2.7992,
+     0.4453
     ],
     "workshop": [
-     1.7958,
-     0.4402
+     1.8067,
+     0.4453
     ],
     "community": [
-     3.1237,
-     0.4402
+     3.1346,
+     0.4453
     ]
    }
   },
@@ -1707,56 +1798,56 @@
    ],
    "A": {
     "cafe": [
-     3.0385,
-     0.4621
+     3.0535,
+     0.4693
     ],
     "counter": [
-     3.1071,
-     0.4621
+     3.1221,
+     0.4693
     ],
     "foodmaker": [
-     3.2469,
-     0.4621
+     3.262,
+     0.4693
     ],
     "tavern": [
-     3.0385,
-     0.4621
+     3.0535,
+     0.4693
     ],
     "shop": [
-     2.8546,
-     0.4621
+     2.8697,
+     0.4693
     ],
     "showroom": [
-     2.9281,
-     0.4621
+     2.9432,
+     0.4693
     ],
     "services": [
-     2.8936,
-     0.4621
+     2.9087,
+     0.4693
     ],
     "fitness": [
-     2.6478,
-     0.4621
+     2.6628,
+     0.4693
     ],
     "studio": [
-     2.5941,
-     0.4621
+     2.6092,
+     0.4693
     ],
     "venue": [
-     2.1738,
-     0.4621
+     2.1889,
+     0.4693
     ],
     "office": [
-     2.8236,
-     0.4621
+     2.8386,
+     0.4693
     ],
     "workshop": [
-     1.8216,
-     0.4621
+     1.8367,
+     0.4693
     ],
     "community": [
-     3.0066,
-     0.4621
+     3.0216,
+     0.4693
     ]
    }
   }
@@ -1766,451 +1857,475 @@
    "address": "2932",
    "fmt": "cafe",
    "typical": [
-    11.32,
-    20.6,
-    38.57
+    11.62,
+    20.86,
+    37.44
    ],
    "supportable": [
-    9.4,
-    15.93,
-    26.22
+    11.62,
+    20.86,
+    37.44
    ],
-   "can_pay": 0.5086
+   "afford": [
+    false,
+    false,
+    true
+   ]
   },
   {
    "address": "2932",
    "fmt": "shop",
    "typical": [
-    9.22,
-    18.03,
-    38.69
+    9.68,
+    17.38,
+    31.19
    ],
    "supportable": [
-    5.68,
-    14.0,
-    25.91
+    9.68,
+    17.38,
+    31.19
    ],
-   "can_pay": 0.6642
+   "afford": [
+    false,
+    true,
+    true
+   ]
   },
   {
    "address": "2932",
    "fmt": "fitness",
    "typical": [
-    9.54,
-    21.51,
-    42.27
-   ],
-   "supportable": [
-    7.82,
-    13.91,
-    23.06
-   ],
-   "can_pay": 0.9103
-  },
-  {
-   "address": "2932",
-   "fmt": "bike",
-   "typical": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "supportable": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "2932",
-   "fmt": "venue",
-   "typical": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "supportable": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "3026",
-   "fmt": "cafe",
-   "typical": [
-    11.32,
-    20.6,
-    38.57
-   ],
-   "supportable": [
-    9.4,
-    15.93,
-    26.22
-   ],
-   "can_pay": 0.5086
-  },
-  {
-   "address": "3026",
-   "fmt": "shop",
-   "typical": [
-    9.22,
-    18.03,
-    38.69
-   ],
-   "supportable": [
-    5.68,
-    14.0,
-    25.91
-   ],
-   "can_pay": 0.6642
-  },
-  {
-   "address": "3026",
-   "fmt": "fitness",
-   "typical": [
-    9.54,
-    21.51,
-    42.27
-   ],
-   "supportable": [
-    7.82,
-    13.91,
-    23.06
-   ],
-   "can_pay": 0.9103
-  },
-  {
-   "address": "3026",
-   "fmt": "bike",
-   "typical": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "supportable": [
-    9.81,
-    20.08,
-    39.15
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "3026",
-   "fmt": "venue",
-   "typical": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "supportable": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "3036",
-   "fmt": "cafe",
-   "typical": [
-    11.16,
-    20.48,
-    38.41
-   ],
-   "supportable": [
-    9.16,
-    15.72,
-    26.04
-   ],
-   "can_pay": 0.4958
-  },
-  {
-   "address": "3036",
-   "fmt": "shop",
-   "typical": [
-    9.16,
-    17.99,
-    38.5
-   ],
-   "supportable": [
-    5.34,
-    13.89,
-    25.84
-   ],
-   "can_pay": 0.6567
-  },
-  {
-   "address": "3036",
-   "fmt": "fitness",
-   "typical": [
-    9.54,
-    21.23,
-    41.86
-   ],
-   "supportable": [
-    7.82,
-    13.9,
-    22.92
-   ],
-   "can_pay": 0.9042
-  },
-  {
-   "address": "3036",
-   "fmt": "bike",
-   "typical": [
-    9.37,
-    19.65,
-    38.71
-   ],
-   "supportable": [
-    9.37,
-    19.65,
-    38.71
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "3036",
-   "fmt": "venue",
-   "typical": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "supportable": [
-    4.85,
-    8.65,
-    15.42
-   ],
-   "can_pay": null
-  },
-  {
-   "address": "3107",
-   "fmt": "cafe",
-   "typical": [
-    11.47,
-    20.75,
-    38.74
-   ],
-   "supportable": [
-    9.65,
-    16.16,
-    26.42
-   ],
-   "can_pay": 0.5224
-  },
-  {
-   "address": "3107",
-   "fmt": "shop",
-   "typical": [
-    9.27,
-    18.07,
-    38.89
-   ],
-   "supportable": [
-    6.01,
+    7.86,
     14.1,
-    25.98
+    25.31
    ],
-   "can_pay": 0.6721
+   "supportable": [
+    7.86,
+    14.1,
+    25.31
+   ],
+   "afford": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "2932",
+   "fmt": "bike",
+   "typical": null,
+   "supportable": null,
+   "afford": null
+  },
+  {
+   "address": "2932",
+   "fmt": "venue",
+   "typical": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "supportable": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "afford": null
+  },
+  {
+   "address": "3026",
+   "fmt": "cafe",
+   "typical": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "supportable": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "afford": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "address": "3026",
+   "fmt": "shop",
+   "typical": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "supportable": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "afford": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "3026",
+   "fmt": "fitness",
+   "typical": [
+    7.86,
+    14.1,
+    25.31
+   ],
+   "supportable": [
+    7.86,
+    14.1,
+    25.31
+   ],
+   "afford": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "3026",
+   "fmt": "bike",
+   "typical": null,
+   "supportable": null,
+   "afford": null
+  },
+  {
+   "address": "3026",
+   "fmt": "venue",
+   "typical": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "supportable": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "afford": null
+  },
+  {
+   "address": "3036",
+   "fmt": "cafe",
+   "typical": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "supportable": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "afford": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "address": "3036",
+   "fmt": "shop",
+   "typical": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "supportable": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "afford": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "3036",
+   "fmt": "fitness",
+   "typical": [
+    7.86,
+    14.1,
+    25.31
+   ],
+   "supportable": [
+    7.86,
+    14.1,
+    25.31
+   ],
+   "afford": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "3036",
+   "fmt": "bike",
+   "typical": null,
+   "supportable": null,
+   "afford": null
+  },
+  {
+   "address": "3036",
+   "fmt": "venue",
+   "typical": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "supportable": [
+    4.87,
+    8.74,
+    15.7
+   ],
+   "afford": null
+  },
+  {
+   "address": "3107",
+   "fmt": "cafe",
+   "typical": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "supportable": [
+    11.62,
+    20.86,
+    37.44
+   ],
+   "afford": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "address": "3107",
+   "fmt": "shop",
+   "typical": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "supportable": [
+    9.68,
+    17.38,
+    31.19
+   ],
+   "afford": [
+    false,
+    true,
+    true
+   ]
   },
   {
    "address": "3107",
    "fmt": "fitness",
    "typical": [
-    9.54,
-    21.8,
-    42.7
+    7.86,
+    14.1,
+    25.31
    ],
    "supportable": [
-    7.82,
-    13.92,
-    23.2
+    7.86,
+    14.1,
+    25.31
    ],
-   "can_pay": 0.9164
+   "afford": [
+    true,
+    true,
+    true
+   ]
   },
   {
    "address": "3107",
    "fmt": "bike",
-   "typical": [
-    10.28,
-    20.55,
-    39.62
-   ],
-   "supportable": [
-    10.28,
-    20.55,
-    39.62
-   ],
-   "can_pay": null
+   "typical": null,
+   "supportable": null,
+   "afford": null
   },
   {
    "address": "3107",
    "fmt": "venue",
    "typical": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
    "supportable": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
-   "can_pay": null
+   "afford": null
   },
   {
    "address": "3117",
    "fmt": "cafe",
    "typical": [
-    11.7,
-    21.34,
-    40.04
+    12.05,
+    21.92,
+    39.85
    ],
    "supportable": [
-    9.78,
-    16.46,
-    27.1
+    12.05,
+    21.92,
+    39.85
    ],
-   "can_pay": 0.5003
+   "afford": [
+    false,
+    false,
+    true
+   ]
   },
   {
    "address": "3117",
    "fmt": "shop",
    "typical": [
-    9.49,
-    18.73,
-    40.09
+    10.03,
+    18.23,
+    33.15
    ],
    "supportable": [
-    6.06,
-    14.48,
-    27.0
+    10.03,
+    18.23,
+    33.15
    ],
-   "can_pay": 0.66
+   "afford": [
+    false,
+    true,
+    true
+   ]
   },
   {
    "address": "3117",
    "fmt": "fitness",
    "typical": [
-    9.86,
-    22.2,
-    42.92
+    8.15,
+    14.82,
+    26.94
    ],
    "supportable": [
-    8.05,
-    14.47,
-    24.0
+    8.15,
+    14.82,
+    26.94
    ],
-   "can_pay": 0.902
+   "afford": [
+    true,
+    true,
+    true
+   ]
   },
   {
    "address": "3117",
    "fmt": "bike",
-   "typical": [
-    10.3,
-    20.58,
-    39.64
-   ],
-   "supportable": [
-    10.3,
-    20.58,
-    39.64
-   ],
-   "can_pay": null
+   "typical": null,
+   "supportable": null,
+   "afford": null
   },
   {
    "address": "3117",
    "fmt": "venue",
    "typical": [
-    5.01,
-    9.02,
-    16.26
+    5.07,
+    9.21,
+    16.75
    ],
    "supportable": [
-    5.01,
-    9.02,
-    16.26
+    5.07,
+    9.21,
+    16.75
    ],
-   "can_pay": null
+   "afford": null
   },
   {
    "address": "3211",
    "fmt": "cafe",
    "typical": [
-    11.59,
-    20.87,
-    38.88
+    11.62,
+    20.86,
+    37.44
    ],
    "supportable": [
-    9.83,
-    16.33,
-    26.57
+    11.62,
+    20.86,
+    37.44
    ],
-   "can_pay": 0.5331
+   "afford": [
+    false,
+    true,
+    true
+   ]
   },
   {
    "address": "3211",
    "fmt": "shop",
    "typical": [
-    9.32,
-    18.1,
-    39.06
+    9.68,
+    17.38,
+    31.19
    ],
    "supportable": [
-    6.25,
-    14.19,
-    26.04
+    9.68,
+    17.38,
+    31.19
    ],
-   "can_pay": 0.6784
+   "afford": [
+    false,
+    true,
+    true
+   ]
   },
   {
    "address": "3211",
    "fmt": "fitness",
    "typical": [
-    9.54,
-    22.04,
-    43.04
+    7.86,
+    14.1,
+    25.31
    ],
    "supportable": [
-    7.82,
-    13.93,
-    23.31
+    7.86,
+    14.1,
+    25.31
    ],
-   "can_pay": 0.9209
+   "afford": [
+    true,
+    true,
+    true
+   ]
   },
   {
    "address": "3211",
    "fmt": "bike",
-   "typical": [
-    10.64,
-    20.92,
-    39.98
-   ],
-   "supportable": [
-    10.64,
-    20.92,
-    39.98
-   ],
-   "can_pay": null
+   "typical": null,
+   "supportable": null,
+   "afford": null
   },
   {
    "address": "3211",
    "fmt": "venue",
    "typical": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
    "supportable": [
-    4.85,
-    8.65,
-    15.42
+    4.87,
+    8.74,
+    15.7
    ],
-   "can_pay": null
+   "afford": null
   }
  ],
  "nearest": {
@@ -2240,19 +2355,6 @@
     "sqft": 1555.0,
     "year": "2026",
     "url": "https://www.showcase.com/3028-3030-greenmount-ave-baltimore-md-21218/39655559/"
-   },
-   {
-    "id": "R-022",
-    "d": 0.83,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
    },
    {
     "id": "R-045",
@@ -2292,6 +2394,19 @@
     "sqft": 1800.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/1100-wicomico-st-baltimore-md-21230/cs36898502"
+   },
+   {
+    "id": "R-033",
+    "d": 1.5,
+    "address": "1501 St Paul St #113",
+    "corridor": "Station North (St Paul St, Charles North)",
+    "fmt": "office",
+    "rent": 23.0,
+    "basis": "modified gross",
+    "nnn": 21.0,
+    "sqft": 1808.0,
+    "year": "2026",
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/1501-st-paul-street/"
    }
   ],
   "counter": [
@@ -2320,19 +2435,6 @@
     "sqft": 481.0,
     "year": "2026",
     "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/1125-1131-w-36th-street/"
-   },
-   {
-    "id": "R-022",
-    "d": 1.27,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
    },
    {
     "id": "R-025",
@@ -2372,6 +2474,19 @@
     "sqft": 600.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/6124-belair-rd-baltimore-md-21206/cs42397006"
+   },
+   {
+    "id": "R-042",
+    "d": 1.57,
+    "address": "3237 Eastern Ave",
+    "corridor": "Highlandtown (Eastern Ave)",
+    "fmt": "office",
+    "rent": 22.8,
+    "basis": "NNN",
+    "nnn": 22.8,
+    "sqft": 644.0,
+    "year": "2026",
+    "url": "https://www.cityfeet.com/cont/listing/3237-eastern-ave-baltimore-md-21224/cs40861964"
    }
   ],
   "foodmaker": [
@@ -2415,19 +2530,6 @@
     "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/william-fell-tavern/"
    },
    {
-    "id": "R-022",
-    "d": 1.12,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
-   {
     "id": "R-045",
     "d": 1.18,
     "address": "803-807 Washington Blvd",
@@ -2452,6 +2554,19 @@
     "sqft": 4000.0,
     "year": "2026",
     "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/2031-e-fairmount-1/"
+   },
+   {
+    "id": "R-024",
+    "d": 1.54,
+    "address": "1733-1735 Maryland Ave (3rd floor)",
+    "corridor": "Station North / Mount Vernon (Maryland Ave)",
+    "fmt": "fitness",
+    "rent": 12.7,
+    "basis": "NNN",
+    "nnn": 12.7,
+    "sqft": 2300.0,
+    "year": "2026",
+    "url": "https://www.cityfeet.com/cont/listing/1733-1735-maryland-ave-baltimore-md-21201/cs37522571"
    }
   ],
   "tavern": [
@@ -2480,19 +2595,6 @@
     "sqft": 1555.0,
     "year": "2026",
     "url": "https://www.showcase.com/3028-3030-greenmount-ave-baltimore-md-21218/39655559/"
-   },
-   {
-    "id": "R-022",
-    "d": 0.94,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
    },
    {
     "id": "R-045",
@@ -2532,22 +2634,22 @@
     "sqft": 2004.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/508-s-broadway-baltimore-md-21231/cs41716981"
+   },
+   {
+    "id": "R-020",
+    "d": 1.52,
+    "address": "3333 N Calvert St Ste 680 (Johnston Professional Building)",
+    "corridor": "Charles Village (N Calvert St at E 33rd St)",
+    "fmt": "community",
+    "rent": 36.0,
+    "basis": "gross",
+    "nnn": 32.0,
+    "sqft": 2050.0,
+    "year": "2026",
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/johnston-professional-building-1/"
    }
   ],
   "shop": [
-   {
-    "id": "R-022",
-    "d": 0.75,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
    {
     "id": "R-002",
     "d": 0.94,
@@ -2612,6 +2714,19 @@
     "sqft": 1150.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/10-w-eager-st-baltimore-md-21201/cs13527444"
+   },
+   {
+    "id": "R-051",
+    "d": 1.18,
+    "address": "2001 Fleet St",
+    "corridor": "Fells Point (Fleet St)",
+    "fmt": "shop",
+    "rent": 30.0,
+    "basis": "modified gross",
+    "nnn": 28.0,
+    "sqft": 1200.0,
+    "year": "2026",
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/2001-fleet-street/"
    }
   ],
   "showroom": [
@@ -2722,19 +2837,6 @@
     "url": "https://www.showcase.com/3028-3030-greenmount-ave-baltimore-md-21218/39655559/"
    },
    {
-    "id": "R-022",
-    "d": 0.83,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
-   {
     "id": "R-049",
     "d": 1.11,
     "address": "508 S Broadway (1st floor)",
@@ -2772,22 +2874,22 @@
     "sqft": 1500.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/6110-harford-rd-baltimore-md-21214/cs41582660"
+   },
+   {
+    "id": "R-001",
+    "d": 1.36,
+    "address": "3117 Greenmount Ave",
+    "corridor": "Greenmount Ave, Waverly (3100 block)",
+    "fmt": "showroom",
+    "rent": 15.0,
+    "basis": "NNN",
+    "nnn": 15.0,
+    "sqft": 7000.0,
+    "year": "2026",
+    "url": "https://www.showcase.com/3117-greenmount-ave-baltimore-md-21218/39808173/"
    }
   ],
   "services": [
-   {
-    "id": "R-022",
-    "d": 0.36,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
    {
     "id": "R-004",
     "d": 0.81,
@@ -2839,6 +2941,19 @@
     "sqft": 1200.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/1214-n-charles-st-baltimore-md-21201/cs41075056"
+   },
+   {
+    "id": "R-022",
+    "d": 1.36,
+    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
+    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
+    "fmt": "services",
+    "rent": 16.74,
+    "basis": "NNN",
+    "nnn": 16.74,
+    "sqft": 1290.0,
+    "year": "2026",
+    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
    },
    {
     "id": "R-054",
@@ -2921,17 +3036,17 @@
     "url": "https://www.cityfeet.com/cont/listing/10-w-eager-st-baltimore-md-21201/cs13527444"
    },
    {
-    "id": "R-022",
-    "d": 1.34,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
+    "id": "R-001",
+    "d": 1.35,
+    "address": "3117 Greenmount Ave",
+    "corridor": "Greenmount Ave, Waverly (3100 block)",
+    "fmt": "showroom",
+    "rent": 15.0,
     "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
+    "nnn": 15.0,
+    "sqft": 7000.0,
     "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
+    "url": "https://www.showcase.com/3117-greenmount-ave-baltimore-md-21218/39808173/"
    }
   ],
   "studio": [
@@ -2960,19 +3075,6 @@
     "sqft": 1555.0,
     "year": "2026",
     "url": "https://www.showcase.com/3028-3030-greenmount-ave-baltimore-md-21218/39655559/"
-   },
-   {
-    "id": "R-022",
-    "d": 0.83,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
    },
    {
     "id": "R-047",
@@ -3010,6 +3112,19 @@
     "basis": "NNN",
     "nnn": 12.7,
     "sqft": 2300.0,
+    "year": "2026",
+    "url": "https://www.cityfeet.com/cont/listing/1733-1735-maryland-ave-baltimore-md-21201/cs37522571"
+   },
+   {
+    "id": "R-023",
+    "d": 1.49,
+    "address": "1733-1735 Maryland Ave (2nd floor)",
+    "corridor": "Station North / Mount Vernon (Maryland Ave)",
+    "fmt": "studio",
+    "rent": 22.0,
+    "basis": "NNN",
+    "nnn": 22.0,
+    "sqft": 1100.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/1733-1735-maryland-ave-baltimore-md-21201/cs37522571"
    }
@@ -3122,19 +3237,6 @@
     "url": "https://www.loopnet.fr/annonce/3217-greenmount-ave-baltimore-md/37686911"
    },
    {
-    "id": "R-022",
-    "d": 0.78,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
-   {
     "id": "R-032",
     "d": 1.05,
     "address": "11 E Mt Royal Ave",
@@ -3172,6 +3274,19 @@
     "sqft": 1493.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/711-w-40th-st-baltimore-md-21211/cs13326286"
+   },
+   {
+    "id": "R-020",
+    "d": 1.19,
+    "address": "3333 N Calvert St Ste 680 (Johnston Professional Building)",
+    "corridor": "Charles Village (N Calvert St at E 33rd St)",
+    "fmt": "community",
+    "rent": 36.0,
+    "basis": "gross",
+    "nnn": 32.0,
+    "sqft": 2050.0,
+    "year": "2026",
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/johnston-professional-building-1/"
    }
   ],
   "workshop": [
@@ -3202,19 +3317,6 @@
     "url": "https://www.loopnet.fr/annonce/3217-greenmount-ave-baltimore-md/37686911"
    },
    {
-    "id": "R-022",
-    "d": 0.78,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
-    "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
-   },
-   {
     "id": "R-032",
     "d": 1.05,
     "address": "11 E Mt Royal Ave",
@@ -3252,6 +3354,19 @@
     "sqft": 1493.0,
     "year": "2026",
     "url": "https://www.cityfeet.com/cont/listing/711-w-40th-st-baltimore-md-21211/cs13326286"
+   },
+   {
+    "id": "R-020",
+    "d": 1.19,
+    "address": "3333 N Calvert St Ste 680 (Johnston Professional Building)",
+    "corridor": "Charles Village (N Calvert St at E 33rd St)",
+    "fmt": "community",
+    "rent": 36.0,
+    "basis": "gross",
+    "nnn": 32.0,
+    "sqft": 2050.0,
+    "year": "2026",
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/johnston-professional-building-1/"
    }
   ],
   "community": [
@@ -3321,17 +3436,17 @@
     "url": "https://www.cityfeet.com/cont/listing/2229-n-charles-st-baltimore-md-21218/cs39626971"
    },
    {
-    "id": "R-022",
-    "d": 1.41,
-    "address": "3500-3510 Harford Rd (Ste 3508-3510)",
-    "corridor": "Harford Rd, 3500 block (21218, east of Waverly)",
-    "fmt": "services",
-    "rent": 16.74,
-    "basis": "NNN",
-    "nnn": 16.74,
-    "sqft": 1290.0,
+    "id": "R-020",
+    "d": 1.45,
+    "address": "3333 N Calvert St Ste 680 (Johnston Professional Building)",
+    "corridor": "Charles Village (N Calvert St at E 33rd St)",
+    "fmt": "community",
+    "rent": 36.0,
+    "basis": "gross",
+    "nnn": 32.0,
+    "sqft": 2050.0,
     "year": "2026",
-    "url": "https://www.cityfeet.com/cont/listing/3500-3510-harford-rd-baltimore-md-21218/cs37321785"
+    "url": "https://www.commercialsearch.com/commercial-property/us/md/baltimore/johnston-professional-building-1/"
    }
   ]
  },
@@ -3352,12 +3467,12 @@
     "studio"
    ],
    "raw": 18.11,
-   "pooled": 18.1,
-   "B": 0.1517,
+   "pooled": 18.09,
+   "B": 0.1523,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
-   "at_baltimore_prices": 18.1,
+   "at_baltimore_prices": 18.09,
    "rows": [
     "R-023",
     "R-024",
@@ -3373,6 +3488,33 @@
    ]
   },
   {
+   "id": "charles_village",
+   "name": "Charles Village and Harford Rd (21218)",
+   "city": "Baltimore",
+   "district_id": null,
+   "n": 5,
+   "formats": [
+    "community",
+    "office",
+    "services",
+    "shop"
+   ],
+   "raw": 16.43,
+   "pooled": 16.86,
+   "B": 0.2832,
+   "rpp": 104.487,
+   "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
+   "ratio": 1.0,
+   "at_baltimore_prices": 16.86,
+   "rows": [
+    "R-016",
+    "R-017",
+    "R-018",
+    "R-020",
+    "R-022"
+   ]
+  },
+  {
    "id": "fells",
    "name": "Fells Point and Butcher's Hill",
    "city": "Baltimore",
@@ -3384,7 +3526,7 @@
    ],
    "raw": 20.83,
    "pooled": 19.99,
-   "B": 0.2823,
+   "B": 0.2832,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
@@ -3410,69 +3552,18 @@
     "showroom"
    ],
    "raw": 31.64,
-   "pooled": 26.99,
-   "B": 0.2823,
+   "pooled": 26.97,
+   "B": 0.2832,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
-   "at_baltimore_prices": 26.99,
+   "at_baltimore_prices": 26.97,
    "rows": [
     "R-034",
     "R-035",
     "R-036",
     "R-037",
     "R-039"
-   ]
-  },
-  {
-   "id": "waverly",
-   "name": "Waverly (Greenmount Ave, Loch Raven Rd)",
-   "city": "Baltimore",
-   "district_id": null,
-   "n": 5,
-   "formats": [
-    "office",
-    "services",
-    "showroom"
-   ],
-   "raw": 15.69,
-   "pooled": 16.31,
-   "B": 0.2823,
-   "rpp": 104.487,
-   "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
-   "ratio": 1.0,
-   "at_baltimore_prices": 16.31,
-   "rows": [
-    "R-001",
-    "R-002",
-    "R-004",
-    "R-007",
-    "R-022"
-   ]
-  },
-  {
-   "id": "charles_village",
-   "name": "Charles Village and Harford Rd (21218)",
-   "city": "Baltimore",
-   "district_id": null,
-   "n": 4,
-   "formats": [
-    "community",
-    "office",
-    "shop"
-   ],
-   "raw": 16.73,
-   "pooled": 17.15,
-   "B": 0.3297,
-   "rpp": 104.487,
-   "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
-   "ratio": 1.0,
-   "at_baltimore_prices": 17.15,
-   "rows": [
-    "R-016",
-    "R-017",
-    "R-018",
-    "R-020"
    ]
   },
   {
@@ -3489,7 +3580,7 @@
    ],
    "raw": 15.18,
    "pooled": 16.07,
-   "B": 0.3297,
+   "B": 0.3306,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
@@ -3499,6 +3590,31 @@
     "R-045",
     "R-046",
     "R-047"
+   ]
+  },
+  {
+   "id": "waverly",
+   "name": "Waverly (Greenmount Ave, Loch Raven Rd)",
+   "city": "Baltimore",
+   "district_id": null,
+   "n": 4,
+   "formats": [
+    "office",
+    "services",
+    "showroom"
+   ],
+   "raw": 15.79,
+   "pooled": 16.49,
+   "B": 0.3306,
+   "rpp": 104.487,
+   "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
+   "ratio": 1.0,
+   "at_baltimore_prices": 16.49,
+   "rows": [
+    "R-001",
+    "R-002",
+    "R-004",
+    "R-007"
    ]
   },
   {
@@ -3512,12 +3628,12 @@
     "shop"
    ],
    "raw": 18.06,
-   "pooled": 18.04,
-   "B": 0.4958,
+   "pooled": 18.03,
+   "B": 0.497,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
-   "at_baltimore_prices": 18.04,
+   "at_baltimore_prices": 18.03,
    "rows": [
     "R-042",
     "R-043"
@@ -3533,12 +3649,12 @@
     "services"
    ],
    "raw": 16.41,
-   "pooled": 17.47,
-   "B": 0.663,
+   "pooled": 17.46,
+   "B": 0.664,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
-   "at_baltimore_prices": 17.47,
+   "at_baltimore_prices": 17.46,
    "rows": [
     "R-054"
    ]
@@ -3554,7 +3670,7 @@
    ],
    "raw": 9.49,
    "pooled": 14.52,
-   "B": 0.663,
+   "B": 0.664,
    "rpp": 104.487,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL12580",
    "ratio": 1.0,
@@ -3577,7 +3693,7 @@
    ],
    "raw": 19.52,
    "pooled": 19.8,
-   "B": 0.3297,
+   "B": 0.3306,
    "rpp": 103.595,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL16980",
    "ratio": 1.0086,
@@ -3601,12 +3717,12 @@
     "office"
    ],
    "raw": 32.97,
-   "pooled": 28.13,
-   "B": 0.3297,
+   "pooled": 28.12,
+   "B": 0.3306,
    "rpp": 108.884,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL47900",
    "ratio": 0.9596,
-   "at_baltimore_prices": 27.0,
+   "at_baltimore_prices": 26.98,
    "rows": [
     "R-063",
     "R-064",
@@ -3627,12 +3743,12 @@
     "workshop"
    ],
    "raw": 13.67,
-   "pooled": 15.59,
-   "B": 0.3297,
+   "pooled": 15.6,
+   "B": 0.3306,
    "rpp": 102.554,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL37980",
    "ratio": 1.0188,
-   "at_baltimore_prices": 15.88,
+   "at_baltimore_prices": 15.89,
    "rows": [
     "R-071",
     "R-072",
@@ -3653,7 +3769,7 @@
    ],
    "raw": 20.89,
    "pooled": 20.68,
-   "B": 0.396,
+   "B": 0.3971,
    "rpp": 100.298,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL19820",
    "ratio": 1.0418,
@@ -3676,11 +3792,11 @@
    ],
    "raw": 17.29,
    "pooled": 18.76,
-   "B": 0.4958,
+   "B": 0.497,
    "rpp": 94.671,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL38300",
    "ratio": 1.1037,
-   "at_baltimore_prices": 20.7,
+   "at_baltimore_prices": 20.71,
    "rows": [
     "R-059",
     "R-060"
@@ -3696,12 +3812,12 @@
     "shop"
    ],
    "raw": 28.17,
-   "pooled": 22.73,
-   "B": 0.663,
+   "pooled": 22.72,
+   "B": 0.664,
    "rpp": 108.884,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL47900",
    "ratio": 0.9596,
-   "at_baltimore_prices": 21.81,
+   "at_baltimore_prices": 21.8,
    "rows": [
     "R-062"
    ]
@@ -3716,12 +3832,12 @@
     "fitness"
    ],
    "raw": 23.39,
-   "pooled": 21.35,
-   "B": 0.663,
+   "pooled": 21.34,
+   "B": 0.664,
    "rpp": 92.597,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL35380",
    "ratio": 1.1284,
-   "at_baltimore_prices": 24.09,
+   "at_baltimore_prices": 24.08,
    "rows": [
     "R-075"
    ]
@@ -3736,8 +3852,8 @@
     "office"
    ],
    "raw": 14.53,
-   "pooled": 18.18,
-   "B": 0.663,
+   "pooled": 18.19,
+   "B": 0.664,
    "rpp": 94.671,
    "rpp_url": "https://fred.stlouisfed.org/series/RPPALL38300",
    "ratio": 1.1037,
@@ -4106,15 +4222,15 @@
   "nominal_cover": 0.6842,
   "below": 8,
   "above": 10,
-  "widen": 1.2977,
+  "widen": 1.297,
   "honest_hits": 46,
   "honest_cover": 0.807,
   "baltimore_n": 38,
   "baltimore_nominal": 27,
   "baltimore_widened": 32,
-  "interval_score_model": 30.7169,
+  "interval_score_model": 30.8696,
   "interval_score_naive": 39.4689,
-  "skill": 0.2217,
+  "skill": 0.2179,
   "nominal_ci95": [
    0.5476,
    0.8009
@@ -4124,95 +4240,80 @@
    0.8995
   ],
   "jackknife_plus_waverly_shop": [
-   9.29,
-   31.36
+   9.37,
+   31.83
   ]
  },
  "sensitivity": [
   {
    "what": "Lease-basis loads (modified gross / gross)",
    "setting": "$2 / $4 (default)",
-   "result": "Waverly shop listing median $17.19"
+   "result": "Waverly shop listing median $17.38"
   },
   {
    "what": "Lease-basis loads (modified gross / gross)",
    "setting": "$0 / $0",
-   "result": "Waverly shop listing median $17.45"
+   "result": "Waverly shop listing median $17.70"
   },
   {
    "what": "Lease-basis loads (modified gross / gross)",
    "setting": "$3 / $6",
-   "result": "Waverly shop listing median $17.11"
+   "result": "Waverly shop listing median $17.26"
   },
   {
    "what": "Drop the one in-place lease (R-004, 3217)",
    "setting": "dropped",
-   "result": "Waverly shop listing median $15.69"
-  },
-  {
-   "what": "Weight on listings, n/(n+k), cafe",
-   "setting": "k = 1 (weight 0.86)",
-   "result": "typical rent P10/P50/P90 $11.46 / $20.62 / $37.53"
-  },
-  {
-   "what": "Weight on listings, n/(n+k), cafe",
-   "setting": "k = 3 (weight 0.67)",
-   "result": "typical rent P10/P50/P90 $11.32 / $20.60 / $38.57"
-  },
-  {
-   "what": "Weight on listings, n/(n+k), cafe",
-   "setting": "k = 10 (weight 0.38)",
-   "result": "typical rent P10/P50/P90 $11.09 / $20.57 / $40.25"
+   "result": "Waverly shop listing median $15.29"
   },
   {
    "what": "Borrowed sales spread (bike)",
    "setting": "sigma = 0.3",
-   "result": "affordable rent P10/P50/P90 $12.97 / $20.08 / $30.53"
+   "result": "affordable rent low/mid/high $12.97 / $20.08 / $30.53"
   },
   {
    "what": "Borrowed sales spread (bike)",
    "setting": "sigma = 0.6",
-   "result": "affordable rent P10/P50/P90 $8.13 / $20.08 / $45.87"
+   "result": "affordable rent low/mid/high $8.13 / $20.08 / $45.87"
   },
   {
    "what": "Borrowed sales spread (bike)",
    "setting": "sigma = 0.483 (default, from cafe)",
-   "result": "affordable rent P10/P50/P90 $9.81 / $20.08 / $39.15"
+   "result": "affordable rent low/mid/high $9.81 / $20.08 / $39.15"
   },
   {
    "what": "Share of sales spent on rent (cafe)",
    "setting": "5.7%",
-   "result": "affordable rent median $19.39"
+   "result": "affordable rent, mid scenario $19.39"
   },
   {
    "what": "Share of sales spent on rent (cafe)",
    "setting": "10.0%",
-   "result": "affordable rent median $35.67"
+   "result": "affordable rent, mid scenario $35.67"
   },
   {
    "what": "Share of sales spent on rent (shop)",
    "setting": "6.0%",
-   "result": "affordable rent median $19.27"
+   "result": "affordable rent, mid scenario $19.27"
   },
   {
    "what": "Share of sales spent on rent (shop)",
    "setting": "12.0%",
-   "result": "affordable rent median $40.73"
+   "result": "affordable rent, mid scenario $40.73"
   },
   {
    "what": "Share of sales spent on rent (services)",
    "setting": "8.0%",
-   "result": "affordable rent median $16.49"
+   "result": "affordable rent, mid scenario $16.49"
   },
   {
    "what": "Share of sales spent on rent (services)",
    "setting": "15.0%",
-   "result": "affordable rent median $32.84"
+   "result": "affordable rent, mid scenario $32.84"
   },
   {
    "what": "Share of sales spent on rent (fitness)",
    "setting": "13.0%",
-   "result": "affordable rent median $16.18"
+   "result": "affordable rent, mid scenario $16.18"
   }
  ],
  "approval": {

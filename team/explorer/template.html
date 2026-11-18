@@ -439,7 +439,7 @@ details.vacbox > summary .small { font-weight: 400; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Waverly, Baltimore · Greenmount Ave, E 29th to E 33rd St · 16 Nov 2026<span class="xcol"> · extractor v1 · score v0.4 · comps engine v1 · back-test v2 · comps at three levels</span></div>
+    <div class="eyebrow">Waverly, Baltimore · Greenmount Ave, E 29th to E 33rd St · 18 Nov 2026<span class="xcol"> · extractor v1 · score v0.5 · comps engine v1.1 · back-test v2 · comps at three levels</span></div>
     <h1>Greenmount Frontage Explorer</h1>
     <p class="lede">For every building on the Greenmount frontage, E 29th to E 33rd St: what it was, what it could become, what that could earn, who it is for, and whether the mix works as a block. Every answer links to its sources.</p>
     <ol class="start"><li>Pick a building on the map</li><li>Read its record on the right; an empty storefront also shows candidate uses with their evidence</li><li>See the plan for the empty storefronts in <b>Block plan</b>, and what each use could pay in <b>Money</b></li><li>See who each use is for in <b>Who it is for</b>, and how the building compares in <b>Comps</b></li></ol>
@@ -494,7 +494,7 @@ details.vacbox > summary .small { font-weight: 400; }
   </section>
 
   <section data-view="e" class="card" id="method" aria-labelledby="mh">
-    <div class="bar"><h2 id="mh">How the candidates are scored</h2><span class="small">score v0.4 · change the weights and every view updates</span></div>
+    <div class="bar"><h2 id="mh">How the candidates are scored</h2><span class="small">score v0.5 · change the weights and every view updates</span></div>
     <p class="lede" style="font-size:14px">After two rule filters, each use is scored on six inputs: heritage, saturation, size, community, neighbours and precedents. Change the weights and every view updates.<span class="xcol"><span class="fbonly"> Team and sponsor votes are recorded beside each score; they change it only if you switch that on below.</span> The block plan places uses one at a time under a saturation limit, and the comps engine adds what each use could pay and earn.</span> The concepts are written text drafted with AI assistance (Claude) from cited sources, for the team to review.</p>
     <ol class="flow" id="flow"></ol>
     <div class="grid2 even">
@@ -525,7 +525,7 @@ details.vacbox > summary .small { font-weight: 400; }
   </section>
 
   <section data-view="m" class="card" id="earn" aria-labelledby="eh">
-    <div class="bar"><h2 id="eh">What each use could pay</h2><span class="small">2025 dollars · triple-net rents (the tenant pays taxes and insurance on top)</span></div>
+    <div class="bar"><h2 id="eh">What similar space asks, and what each use could afford</h2><span class="small">2025 dollars · triple-net rents (the tenant pays taxes and insurance on top)</span></div>
     <p class="lede" style="font-size:14px" id="earnlede"></p>
     <div class="tiles" id="earntiles"></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
@@ -551,7 +551,7 @@ details.vacbox > summary .small { font-weight: 400; }
   <section data-view="p" class="card" id="planS" aria-labelledby="ph">
     <div class="bar"><h2 id="ph">The plan for the empty storefronts</h2>
       <div class="ctl noprint"><button type="button" class="cx-tab" id="plprint">Print</button><button type="button" class="cx-tab" id="plcsv">Download as CSV</button></div></div>
-    <p class="lede" style="font-size:14px">One candidate use for each empty storefront, chosen so that no block fills up with one kind of shop. Buildings in use are not planned. Each sheet gives the evidence, the rent the use could support, who the use is for and what to watch. Change any use, or the list of empty storefronts, to see the effect.</p>
+    <p class="lede" style="font-size:14px">One candidate use for each empty storefront, chosen so that no block fills up with one kind of shop. Buildings in use are not planned. Each sheet gives the evidence, what similar space asks in rent, who the use is for and what to watch. Change any use, or the list of empty storefronts, to see the effect.</p>
     <div class="ctl noprint">
       <span>Show</span>
       <div class="seg" role="group" aria-label="Which plan to show" id="plmode"><button type="button" data-pm="fit" aria-pressed="true">Highest score</button><button type="button" data-pm="rent" aria-pressed="false">Highest rent</button><button type="button" data-pm="bal" aria-pressed="false" hidden>Balanced</button></div>
@@ -654,7 +654,8 @@ details.vacbox > summary .small { font-weight: 400; }
   const CX = D.concepts || {}, CXO = D.concept_order || [];
   let cxSel = CXO[0];
 
-  // ---------------- score engine (v0.4): six factors after the rule filters
+  // ---------------- score engine (v0.5): six factors after the rule filters. v0.5 is v0.4 without today's tenant in the
+  // heritage input (build_explorer.py) and with one store across two parcels counted once.
   const L = D.lib || {};
   const AVER = {}; (L.aversion || []).forEach(a => { if (a.format_id) AVER[a.format_id] = a; });
   const EXTRA = [
@@ -678,7 +679,7 @@ details.vacbox > summary .small { font-weight: 400; }
   const AGREED = { on: '9 November 2026' };
   // weight presets: the team default is the set agreed with the sponsor; the others are starting points to compare
   const WPRE = {
-    team: { name: 'Team default', w: { h: 35, s: 20, f: 15, c: 10, a: 10, k: 10 }, note: "The team's weights (score v0.4), agreed with the sponsor on 9 November 2026: history leads, then room on the block and size." },
+    team: { name: 'Team default', w: { h: 35, s: 20, f: 15, c: 10, a: 10, k: 10 }, note: "The team's weights, agreed with the sponsor on 9 November 2026: history leads, then room on the block and size." },
     history: { name: 'History first', w: { h: 55, s: 15, f: 10, c: 7, a: 7, k: 6 }, note: 'History carries over half the weight: what a building has carried decides most of the score.' },
     neigh: { name: 'Neighbourhood first', w: { h: 20, s: 20, f: 10, c: 25, a: 15, k: 10 }, note: 'What residents asked for and how a use fits its neighbours lead; history counts less.' },
     prec: { name: 'Proven elsewhere', w: { h: 20, s: 15, f: 15, c: 10, a: 10, k: 30 }, note: 'How similar buildings elsewhere turned out leads: uses that worked in comparable reuses score higher.' } };
@@ -872,15 +873,14 @@ details.vacbox > summary .small { font-weight: 400; }
     return [hs, ss, fs, cs, ns, ps, zs, fbs].filter(Boolean).join(' · ');
   }
 
-  // ---------------- comps engine v1 (team/comps): rent, revenue and the rent a use could support
-  // Mirrors team/comps/comps_engine.py: listing route A (lognormal), affordability route B (two-piece lognormal
-  // sales x share - taxes), typical rent = mixture, supportable rent = max(0, min(A, B)).
+  // ---------------- comps engine v1.1 (team/comps): the rent similar space asks, and an affordability check
+  // Mirrors team/comps/comps_engine.py. One basis for every use: the rent figure is the listing route A (lognormal).
+  // The sales scenarios B (low, mid, high sales x rent share - taxes) are a check beside it, pass or fail.
+  // v1 took the lower of A and B, which cut the uses that had both and left the rest untouched (sponsor review, D1).
   const CO = D.comps || null;
   const ZQ = CO ? CO.interval.z : 1.2816, AQ = CO ? CO.interval.alpha / 2 : 0.1;
   const PLN = (CO && CO.plan) || {};
   let CAUTION = PLN.caution ?? 0.5, HAIR = PLN.same_use_haircut ?? 0.15, UPLIFT = PLN.neighbour_uplift ?? 0.04;
-  function erfc(x) { const z = Math.abs(x), t = 1 / (1 + 0.5 * z); const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? r : 2 - r; }
-  const Phi = x => 0.5 * erfc(-x / Math.SQRT2);
   function PhiInv(p) {
     const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
     const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
@@ -891,11 +891,8 @@ details.vacbox > summary .small { font-weight: 400; }
     if (p > 1 - pl) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
     const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
   }
-  const cdfLn = (x, A) => x <= 0 ? 0 : Phi((Math.log(x) - A[0]) / A[1]);
   const qLn = (p, A) => Math.exp(A[0] + A[1] * PhiInv(p));
-  const cdfTp = (y, B) => { if (y <= 0) return 0; const t = Math.log(y) - B.mu; return Phi(t / (t < 0 ? B.slo : B.shi)); };
   const qTp = (p, B) => { const e = PhiInv(p); return Math.exp(B.mu + (e < 0 ? B.slo : B.shi) * e); };
-  function bisect(F, p, hi) { let lo = 0; while (F(hi) < p) hi *= 2; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (F(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
   const cfOf = fid => CO && CO.formats[fid] && !CO.formats[fid].not_estimated ? CO.formats[fid] : null;
   function cdist(p, fid, mult) {
     const cf = cfOf(fid); if (!cf) return null;
@@ -905,24 +902,22 @@ details.vacbox > summary .small { font-weight: 400; }
     if (A) A = [A[0] + m, A[1]];
     const B = cf.B ? { mu: cf.B.mu + m, slo: cf.B.slo, shi: cf.B.shi, share: cf.B.share } : null;
     const eti = pa.eti ?? CO.model.eti_median;
-    return { A, B, eti, wA: cf.wA, own: pa.own_listings || null, taxFrom: pa.tax != null ? 'parcel' : 'median' };
+    return { A, B, eti, own: pa.own_listings || null, taxFrom: pa.tax != null ? 'parcel' : 'median' };
   }
-  const cdfB = (d, x) => cdfTp((x + d.eti) / d.B.share, d.B);
   const qB = (d, p) => d.B.share * qTp(p, d.B) - d.eti;
-  function qTypical(d, p) {
-    if (d.A && !d.B) return qLn(p, d.A);
-    if (d.B && !d.A) return Math.max(0, qB(d, p));
-    return bisect(x => d.wA * cdfLn(x, d.A) + (1 - d.wA) * cdfB(d, x), p, 50);
-  }
-  function qSupport(d, p) {
-    if (d.A && !d.B) return qLn(p, d.A);
-    if (d.B && !d.A) return Math.max(0, qB(d, p));
-    const F = x => 1 - (1 - cdfLn(x, d.A)) * (1 - cdfB(d, x));
-    return F(0) >= p ? 0 : bisect(F, p, 50);
-  }
-  function canPay(d, n = 400) { if (!(d.A && d.B)) return null; let s = 0; for (let j = 0; j < n; j++) s += 1 - cdfB(d, qLn((j + 0.5) / n, d.A)); return s / n; }
-  const unitsOf = (p, f) => p.sqft ? Math.max(1, Math.min(f.maxUnits || 3, Math.ceil(+p.sqft / f.size[1]))) : 1;
-  const usableOf = (p, f) => p.sqft ? Math.min(+p.sqft, unitsOf(p, f) * f.size[1]) : null;
+  // one basis for every use: the listing route. A use with no listings has no rent figure.
+  const qTypical = (d, p) => d.A ? qLn(p, d.A) : null;
+  const qSupport = qTypical;
+  // affordability is a check, not a rent: in the low, mid and high sales scenarios, does what a business of this kind
+  // could afford cover the mid asking rent? No probability is attached: the sales figures are scenarios, not a sample.
+  function afford(d) { if (!(d.A && d.B)) return null; const ask = qLn(0.5, d.A), can = [AQ, 0.5, 1 - AQ].map(q => qB(d, q)), c = can.map(v => v >= ask); return { ask, can, c, pass: c[1], gap: can[1] / ask - 1 }; }
+  const affWord = a => a.pass ? `passes${a.c[0] ? ', even in the low sales scenario' : ' in the mid sales scenario, not in the low one'}`
+    : `not passed: in the mid sales scenario such a business could afford about ${usd(Math.max(0, a.can[1]))} per sq ft against ${usd(a.ask)} asked (${Math.abs(Math.round(a.gap * 100))}% short)${a.c[2] ? '; it passes only in the high scenario' : ''}`;
+  const affShort = a => a ? `${a.pass ? 'passes' : 'not passed'} <span class="small">${Math.abs(Math.round(a.gap * 100))}% ${a.gap >= 0 ? 'to spare' : 'short'}</span>` : '';
+  // rent is paid on the ground floor (sponsor review, C4): money figures use the ground-floor area, an estimate until measured
+  const areaOf = p => +p.gf || +p.sqft || 0;
+  const unitsOf = (p, f) => areaOf(p) ? Math.max(1, Math.min(f.maxUnits || 3, Math.ceil(areaOf(p) / f.size[1]))) : 1;
+  const usableOf = (p, f) => areaOf(p) ? Math.min(areaOf(p), unitsOf(p, f) * f.size[1]) : null;
   const rankable = fid => { const c = cfOf(fid); return !!(c && c.rankable); };
   const apprOf = f => (CO && CO.approval && CO.approval[f.zs]) ?? 1;
   const ECACHE = {};
@@ -931,11 +926,11 @@ details.vacbox > summary .small { font-weight: 400; }
     const key = p.id + '|' + f.id + '|' + (mult || 1).toFixed(4);
     if (ECACHE[key] !== undefined) return ECACHE[key];
     const d = cdist(p, f.id, mult), u = usableOf(p, f);
-    if (!d || !u) return (ECACHE[key] = null);
+    if (!d || !d.A || !u) return (ECACHE[key] = null);
     const qs = fn => [AQ, 0.5, 1 - AQ].map(fn);
     const ap = apprOf(f);
     const sup = qs(x => qSupport(d, x));
-    const r = { d, u, ap, units: unitsOf(p, f), rankable: rankable(f.id), typ: qs(x => qTypical(d, x)), sup, ann: sup.map(x => x * u * ap), pay: canPay(d),
+    const r = { d, u, ap, units: unitsOf(p, f), rankable: rankable(f.id), typ: qs(x => qTypical(d, x)), sup, ann: sup.map(x => x * u * ap), aff: afford(d),
       A: d.A ? qs(x => qLn(x, d.A)) : null, Bq: d.B ? qs(x => Math.max(0, qB(d, x))) : null,
       sales: d.B ? qs(x => qTp(x, d.B)) : null, rev: d.B ? qs(x => qTp(x, d.B) * u) : null };
     r.el = (1 - CAUTION) * r.ann[1] + CAUTION * r.ann[0];
@@ -950,12 +945,8 @@ details.vacbox > summary .small { font-weight: 400; }
   function gauss(R) { let u = 0, v = 0; while (u === 0) u = R(); v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   function gammaR(k, R) { if (k < 1) return gammaR(k + 1, R) * Math.pow(R(), 1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = gauss(R); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = R(); if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; } }
   const hashId = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  // one draw of supportable rent per sq ft, given shared (zA, zS) and own (eA, eS) normal draws
-  function drawX(d, zA, zS) {
-    const M = d.A ? Math.exp(d.A[0] + d.A[1] * zA) : null;
-    const Bv = d.B ? d.B.share * Math.exp(d.B.mu + (zS < 0 ? d.B.slo : d.B.shi) * zS) - d.eti : null;
-    return Math.max(0, M == null ? Bv : Bv == null ? M : Math.min(M, Bv));
-  }
+  // one draw of the asking rent per sq ft, given a normal draw for the rent level (the sales draw is no longer used)
+  function drawX(d, zA) { return d.A ? Math.exp(d.A[0] + d.A[1] * zA) : 0; }
   // rank acceptability for one building (SMAA): weights drawn around the sliders, money weight 20-50%
   const SMAA = {};
   function smaaOf(p) {
@@ -966,7 +957,7 @@ details.vacbox > summary .small { font-weight: 400; }
     if (ranked.length < 2) return (SMAA[p.id] = { key, rows: [] });
     const R = rngOf(hashId(p.id)), N = 1000, rho = PLN.shared_shock ?? 0.5, conc = PLN.weight_concentration ?? 75;
     const om = PLN.money_weight || [0.2, 0.5], ks = ['h', 's', 'f', 'c', 'a', 'k'], tot = ks.reduce((a, k) => a + WT[k], 0) || 1;
-    const w0 = ks.map(k => Math.max(0.02, WT[k] / tot)), Eref = (CO.model.baltimore_p90 || 34) * (+p.sqft || 1500);
+    const w0 = ks.map(k => Math.max(0.02, WT[k] / tot)), Eref = (CO.model.baltimore_p90 || 34) * (areaOf(p) || 1500);
     const first = ranked.map(() => 0), top3 = ranked.map(() => 0), cw = ranked.map(() => ks.map(() => 0).concat([0]));
     for (let s = 0; s < N; s++) {
       const g = w0.map(w => gammaR(conc * w, R)), gs = g.reduce((a, b) => a + b, 0), w = g.map(x => x / gs);
@@ -1017,7 +1008,6 @@ details.vacbox > summary .small { font-weight: 400; }
     if (other && Math.abs(me.b1 - other.b1) < 0.15) return `<span class="pill">Close call</span> with ${on}: first in ${pctR(me.b1)} of ${n} priority mixes, against ${pctR(other.b1)}`;
     return `<span class="pill warn">Depends on priorities</span> first in ${pctR(me.b1)} of ${n} priority mixes${other ? `; ${on} in ${pctR(other.b1)}${sm.when && sm.rows[0] === other ? ' (' + esc(sm.when) + ')' : ''}` : ''}`;
   }
-  const payWord = x => x >= 0.6 ? 'can usually pay the asking rent' : x >= 0.4 ? 'about even against the asking rent' : 'often cannot pay the asking rent';
   // test hook: compare these functions with the Python engine's worked examples (team/comps/comps_ranges.json)
   window.__compsProbe = () => {
     if (!CO || !CO.examples) return null;
@@ -1026,9 +1016,11 @@ details.vacbox > summary .small { font-weight: 400; }
     CO.examples.forEach(x => {
       const p = P.find(q => q.address === x.address) || { address: x.address };
       const d = cdist(p, x.fmt); if (!d) return;
-      const js = { typical: [AQ, 0.5, 1 - AQ].map(q => qTypical(d, q)), supportable: [AQ, 0.5, 1 - AQ].map(q => qSupport(d, q)), can_pay: canPay(d) };
-      ['typical', 'supportable'].forEach(k => js[k].forEach((v, i) => { const py = x[k][i]; const e = Math.abs(v - py) / Math.max(1, py); n++; if (e > worst) worst = e; if (e > 0.005) bad.push([x.address, x.fmt, k, i, v, py]); }));
-      if (x.can_pay != null) { const e = Math.abs(js.can_pay - x.can_pay); n++; if (e > worst) worst = e; if (e > 0.005) bad.push([x.address, x.fmt, 'can_pay', js.can_pay, x.can_pay]); }
+      const af = afford(d), js = { typical: d.A ? [AQ, 0.5, 1 - AQ].map(q => qTypical(d, q)) : null, supportable: d.A ? [AQ, 0.5, 1 - AQ].map(q => qSupport(d, q)) : null };
+      ['typical', 'supportable'].forEach(k => {
+        n++; if (!x[k] || !js[k]) { if ((x[k] == null) !== (js[k] == null)) bad.push([x.address, x.fmt, k, 'present on one side only']); return; }
+        js[k].forEach((v, i) => { const py = x[k][i]; const e = Math.abs(v - py) / Math.max(1, py); n++; if (e > worst) worst = e; if (e > 0.005) bad.push([x.address, x.fmt, k, i, v, py]); }); });
+      n++; if (JSON.stringify(af ? af.c : null) !== JSON.stringify(x.afford == null ? null : x.afford)) bad.push([x.address, x.fmt, 'afford', af && af.c, x.afford]);
     });
     return { compared: n, worst_rel_err: worst, bad: bad.slice(0, 5) };
   };
@@ -1280,8 +1272,9 @@ details.vacbox > summary .small { font-weight: 400; }
     const push = (show ? ranked : []).filter(r => r.f.av && !r.bl && r.fi >= 0.5).map(r => `${esc(r.f.name.toLowerCase())} (${esc(r.f.av.grade)} objection)`);
     const sims = simsOf(p).slice(0, 3), st = p.story || [0, 0];
     const sm = smaaOf(p), b1 = id => { const x = sm && sm.rows.find(y => y.r.f.id === id); return x ? x.b1 : null; };
-    const money = r => { const e = CO && earn(p, r.f); if (!e) return ''; return `could support <b>${kusd(e.ann[1])}</b>/yr <span class="small">(${kusd(e.ann[0])}–${kusd(e.ann[2])})</span>`; };
-    const unitLine = r => { const e = CO && earn(p, r.f), z = SZ[r.f.id]; if (!e) return ''; return `<div class="small">For ${fmt(Math.round(e.u))} sq ft${e.units > 1 ? ` in ${e.units} units` : ''}; a typical unit of this use is about ${z ? `${fmt(z.typical)} sq ft (${fmt(z.low)}–${fmt(z.high)})` : 'not sourced yet'}.</div>`; };
+    const money = r => { const e = CO && earn(p, r.f); if (!e) return CO ? '<b>Rent:</b> no figure for this use; there are no listings to base one on.' : '';
+      return `<b>Rent at asking levels:</b> ${kusd(e.ann[0])} a year in the low case <span class="small">(mid ${kusd(e.ann[1])}, high ${kusd(e.ann[2])})</span>. ${e.aff ? 'Affordability check ' + esc(affWord(e.aff)) : 'Affordability not checked: no sales figure for this use'}.`; };
+    const unitLine = r => { const e = CO && earn(p, r.f), z = SZ[r.f.id]; if (!e) return ''; return `<div class="small">On ${fmt(Math.round(e.u))} sq ft of ground floor${e.units > 1 ? ` in ${e.units} units` : ''} (${esc(p.gfb || 'area not known')}). A typical unit of this use is about ${z ? `${fmt(z.typical)} sq ft (${fmt(z.low)}–${fmt(z.high)})` : 'not sourced yet'}.</div>`; };
     const rv = (p.rv || [])[0];
     const isRetail = top3.some(r => r.f.cat === 'retail goods');
     const evs = p.ev.slice().sort((a, b) => (+a.y || 9999) - (+b.y || 9999)).map(e => `<div class="ev"><div class="y">${esc(e.y || '—')}</div><div><div class="src"><span>${esc(e.src)}</span>${e.cat ? `<span class="pill" style="font-size:11px;padding:0 6px"><span class="sw" style="width:8px;height:8px;background:${cssFill(e.cat)}"></span>${esc(e.cat)}</span>` : ''}${e.m ? `<span title="the address was inferred, not read: through the York Road renumbering or a neighbouring house number">address inferred: ${esc(e.m)}</span>` : ''}</div><div>${esc(e.t)}</div><div class="small">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.ref || 'source')}</a>` : esc(e.ref)}</div></div></div>`).join('');
@@ -1320,7 +1313,7 @@ details.vacbox > summary .small { font-weight: 400; }
       ${isShop(p) ? `<div class="vacsw"><span>For the plan, count this storefront as</span><div class="seg" role="group" aria-label="Count this storefront as"><button type="button" data-vac="empty" aria-pressed="${isEmpty(p)}">empty</button><button type="button" data-vac="occupied" aria-pressed="${!isEmpty(p)}">in use</button></div>${VAC[p.id] ? '<button type="button" class="cx-tab" data-vac="reset">as recorded</button>' : ''}</div>` : ''}
       <dl class="facts">
         ${todayLine(p)}
-        <dt>Size</dt><dd class="mono">${p.sqft ? fmt(+p.sqft) + ' sq ft' : 'not in export'}</dd>
+        <dt>Size</dt><dd><span class="mono">${p.sqft ? fmt(+p.sqft) + ' sq ft' : 'not in export'}</span>${p.sqft ? ' whole building' : ''}${p.gf ? `<div class="small">Ground floor about ${fmt(p.gf)} sq ft (${esc(p.gfb)})</div>` : ''}</dd>
         <dt>Built</dt><dd>${p.built ? 'c. ' + p.built : 'unknown'}${p.form ? ' · ' + esc(p.form) : ''}</dd>
         <dt>Rules</dt><dd>${esc(p.zoning || '—')}; <a class="cxsrc" href="${esc(D.urp_src)}" target="_blank" rel="noopener">urban renewal plan</a> (Ordinance 1029, 1979; Amendment No. 2, 1995): no new taverns, liquor stores or pawnshops (plan p. 5); restaurants are not on that list; facade and sign standards. The team's reading as students, not legal advice</dd>
       </dl>
@@ -1402,7 +1395,7 @@ details.vacbox > summary .small { font-weight: 400; }
       ['computed', 'Feedback', 'Team and sponsor votes on each candidate, shown beside it; applied as a bounded multiplier only when switched on'],
       ['computed', 'Block plan', 'Uses placed one at a time; each placement changes saturation and the neighbours of the next'],
       ['hand', 'Concepts and businesses', 'Drafted as text for three buildings with AI assistance, every fact sourced, and checked against the score'],
-      [CO ? 'computed' : 'next', 'What it earns', 'Rent and revenue ranges for each use from listings in 17 corridors and industry benchmarks; plans ranked by the rent the uses could support']];
+      [CO ? 'computed' : 'next', 'What it earns', 'Rent ranges for each use from listings in 17 corridors, with an affordability check from sales benchmarks; plans compared on rent at asking levels']];
     document.getElementById('flow').innerHTML = FLOW.map(([s, t, d]) => `<li class="${s}${t === 'Feedback' ? ' fbonly' : ''}"><b>${esc(t)}</b><span class="st ${s}">${s === 'computed' ? 'computed' : s === 'hand' ? 'written' : 'next'}</span><span>${esc(d)}</span></li>`).join('');
     document.getElementById('wts').innerHTML = `<div class="seg" role="group" aria-label="Weight presets">${Object.entries(WPRE).map(([k, v]) => `<button type="button" data-wp="${k}" aria-pressed="${k === wpre}">${esc(v.name)}</button>`).join('')}</div>
       <p class="small" id="wpnote" style="margin:0"></p>
@@ -1467,7 +1460,9 @@ details.vacbox > summary .small { font-weight: 400; }
     document.getElementById('limits').innerHTML = [
       'Which storefronts are empty follows the sponsor\'s storefront audit of November 2026 (24 storefronts as of 17 November; the list has moved and may move again). The list can be changed on the Block plan page, and a storefront counted as empty there is planned whatever the record says.',
       'No demand data yet (households, spending, foot traffic). Planned for spring.',
-      'Rent ranges rest on asking rents (5 of them in Waverly, none for a bike shop) and on national sales benchmarks; revenue ranges cannot yet be checked against local operators.',
+      `Rent figures rest on asking rents: ${CO ? CO.model.waverly.n : 4} of them in Waverly, none of them a shop and none a signed lease. The affordability check rests on national sales benchmarks that cannot yet be checked against local operators. Ground-floor areas are estimates until the team measures them.`,
+      'The score favours one use whatever the building: see "What each input changes" above. Read a candidate with its evidence line, not by its rank alone.',
+      'Candidate uses are shown only for empty storefronts. The back-test covers buildings that are in use today, so it says little about empty ones.',
       'Corridor saturation is measured against the 1920-23 mix: a use is not penalised until its share of storefronts passes its 1920s share. Being rare now earns no bonus, because the back-test shows that trades which left main streets have not come back.',
       'The weights are team judgement. Move the sliders to see how much the ranking depends on them.',
       'Usual sizes are the sourced typical ranges of each use (Money tab), which describe one unit; housing has none and keeps the team\'s range.',
@@ -1527,7 +1522,7 @@ details.vacbox > summary .small { font-weight: 400; }
     document.getElementById('formula').innerHTML = `score = heritage × ${pc('h')} + room × ${pc('s')} + size × ${pc('f')} + community × ${pc('c')} + neighbours × ${pc('a')} + precedents × ${pc('k')}, then times 0.75 for a conditional use, times 0.3 / 0.6 / 0.85 for a strong / moderate / weak community objection<span class="fbonly">, and, only when switched on, times the feedback multiplier</span>. Uses barred by the plan or not permitted in C-1 are left out. <b>Heritage</b> = decades on record at the building ÷ 5 (capped), halved for a single record, +0.1 for two kinds of source; with no record, the street's record at a third of the weight. <b>Room</b> = 1 − saturation: half a block-side term (0 of the same use → 1, 1 → 0.6, 2 → 0.25, 3+ → 0) and half a corridor term (1 while the use's storefront share is at or below its 1920-23 share). <b>Size</b> = 1 inside the usual range (the sourced typical range of the use), 0 at three times outside it; a building can be split into two units (× 0.85) or three (× 0.8), and for studios and offices into as many as 12 (× 0.8). <b>Neighbours</b> = the weighted mean of the matrix values for next-door and across-the-street uses, scaled to 0-1. <b>Precedents</b> = among the 8 most similar reuse cases, the similarity-weighted share that went this way and are still open (closed cases count against), doubled and capped at 1.<span class="fbonly"> <b>Feedback</b> = 1 + 0.1 × (agree − disagree), kept between 0.6 and 1.2.</span>`;
   }
 
-  // ---------------- block plan: one recommended use for each empty storefront, placed one at a time under a saturation limit
+  // ---------------- block plan: one candidate use for each empty storefront, placed one at a time under a saturation limit
   let PLAN = null, SHEETS = [], RKLAST = null;
   let planBase = 'fit', userCh = {};   // which plan is shown (fit, rent or bal) and the storefronts the reader changed
   function runPlan(ov) {
@@ -1552,27 +1547,22 @@ details.vacbox > summary .small { font-weight: 400; }
     return Object.entries(cnt || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([c, n]) =>
       `<span class="mc${before && n > ((before || {})[c] || 0) ? ' up' : ''}${n >= 3 ? ' full' : ''}"><span class="sw" style="background:${fill(c)}"></span>${esc(c)} ${n}</span>`).join('') || '<span class="small">no confirmed businesses</span>';
   }
-  // rent pressure on businesses already trading: an anti-displacement flag for the talk with owners, not a prediction
-  const PRESS_FMT = { 'food & drink': 'cafe', 'retail goods': 'shop', 'personal services': 'services', 'office': 'office' }, PRESS_GAP = 0.2;
+  // Rent pressure watch list: the businesses and institutions next door to a storefront in the plan (houses are left out). A list for the talk
+  // with owners, not a prediction. The first version compared modelled rents: a business was flagged when its kind
+  // supported 20% less rent than the new uses on its block side. With every use priced near the corridor's level that
+  // could never happen, and it put rent figures on buildings in use, so it was replaced (sponsor review, C5).
   function pressureOf(assign) {
-    if (!CO) return null;
-    const bySide = {};
-    Object.entries(assign).forEach(([pid, fid]) => { const p = PI[pid], f = FM[fid]; if (!p || !f) return; const e = earn(p, f); if (!e || !e.rankable) return; (bySide[p.side] = bySide[p.side] || []).push(e.sup[1]); });
-    const sides = {}, hit = [];
-    Object.entries(bySide).forEach(([s, v]) => {
-      const level = v.reduce((a, b) => a + b, 0) / v.length;
-      const at = P.filter(q => q.side === s && q.status === 'occupied').map(q => {
-        const vals = String(q.uses_now || '').split(' ; ').filter(c => PRESS_FMT[c]).map(c => { const e = earn(q, FM[PRESS_FMT[c]]); return e ? e.sup[1] : null; }).filter(x => x != null);
-        if (!vals.length) return null;
-        const v2 = Math.min(...vals);
-        return v2 < (1 - PRESS_GAP) * level ? { q, v: v2 } : null; }).filter(Boolean);
-      sides[s] = { level, at }; hit.push(...at);
+    const ids = new Set(Object.keys(assign)), sides = {}, hit = [];
+    P.filter(q => q.status === 'occupied' && !q.dup && (q.now || []).some(c => c !== 'residential')).forEach(q => {   // businesses and institutions, not houses
+      const nb = q.nb || {}, next = [nb.left, nb.right].filter(id => id && ids.has(id));
+      if (!next.length) return;
+      const x = { q, next }; hit.push(x); (sides[q.side] = sides[q.side] || { at: [] }).at.push(x);
     });
     return { sides, n: hit.length, legacy: hit.filter(x => x.q.since && x.q.since.legacy).length, hit };
   }
   const longStanding = s => P.filter(q => q.side === s && q.status === 'occupied' && q.since && q.since.legacy);
   const streetOrder = ps => ps.slice().sort((a, b) => SIDE_ORDER.indexOf(a.side) - SIDE_ORDER.indexOf(b.side) || a.address - b.address);
-  // how firm a recommendation is, in plain words: how often it comes first when the weights and the weight on money are varied
+  // how firm a leading candidate is, in plain words: how often it comes first when the weights and the weight on money are varied
   function firmLine(p, r) {
     const sm = smaaOf(p); if (!sm || !sm.rows || !sm.rows.length) return '';
     const me = sm.rows.find(x => x.r.f.id === r.f.id); if (!me) return '';
@@ -1592,9 +1582,10 @@ details.vacbox > summary .small { font-weight: 400; }
     if (f.zs !== 'P') watch.push('needs an approval: ' + (ZTXT[f.zs] || f.zs));
     if (r.s.n >= 2) watch.push(`would be the ${ordinal(r.s.n + 1)} ${f.cat} business on this block side`);
     if (r.fi < 0.6) watch.push('the space is a stretch for this use');
-    if (e && e.pay != null && e.pay < 0.4) watch.push('a business of this kind often cannot pay the asking rent');
-    if (CO && !cf) watch.push('no rent estimate for this use');
-    else if (cf && cf.n_listings < 3) watch.push(cf.n_listings ? `the rent range rests on ${cf.n_listings} listing${cf.n_listings > 1 ? 's' : ''}` : 'no local listings for this use: the range comes from sales figures');
+    if (e && e.aff && !e.aff.pass) watch.push(`affordability check not passed (${Math.abs(Math.round(e.aff.gap * 100))}% short in the mid sales scenario)`);
+    if (CO && !e) watch.push('no rent figure for this use: there are no listings to base one on');
+    else if (cf && cf.n_listings < 3) watch.push(`the rent range rests on ${cf.n_listings} listing${cf.n_listings > 1 ? 's' : ''}`);
+    if (e && !p.gfm) watch.push('the ground-floor area is an estimate, not measured');
     if (rd.vbn === 'open') watch.push('open vacant-building notice');
     if (rd.viol) watch.push(`${rd.viol} violation${rd.viol > 1 ? 's' : ''} in 12 months`);
     if (rd.receiv) watch.push('receivership: ' + rd.receiv);
@@ -1610,12 +1601,12 @@ details.vacbox > summary .small { font-weight: 400; }
     const opts = (SC[p.id] || []).filter(x => x.ok && !x.f.av).map(x => `<option value="${x.f.id}"${x.f.id === f.id ? ' selected' : ''}>${esc(x.f.name)} · ${Math.round(x.score * 100)}</option>`).join('');
     return `<article class="sheet${userCh[p.id] ? ' mine' : ''}" id="sheet-${p.id}">
       <div class="top"><button type="button" class="ad" data-go="${p.id}" title="Open this building's record">${esc(p.address)} Greenmount</button><span>${availPill(p)}${p.sponsor ? ' <span class="pill">3D tour</span>' : ''}</span></div>
-      <div class="small">${esc(SIDE[p.side])}${p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}${e && e.units > 1 ? `, as ${e.units} units` : ''}${p.built ? ' · built c. ' + p.built : ''}</div>
+      <div class="small">${esc(SIDE[p.side])}${p.gf ? ' · ground floor about ' + fmt(p.gf) + ' sq ft' + (p.gfm ? '' : ' (estimate)') : p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}${e && e.units > 1 ? `, as ${e.units} units` : ''}${p.built ? ' · built c. ' + p.built : ''}</div>
       <div class="use"><span class="sw" style="background:${cssFill(f.cat)}"></span><span>${esc(f.name)}</span><span class="sc" title="Fit score out of 100, after the uses placed before it">${Math.round(r.score * 100)}<span class="small">/100</span></span></div>
-      ${e ? `<div class="smoney">could support <b>${kusd(e.ann[1])}</b> a year <span class="small">(${kusd(e.ann[0])}–${kusd(e.ann[2])})${s.ctx.length ? ' · ' + esc(s.ctx.join(', ')) : ''}</span></div>` : ''}
+      ${e ? `<div class="smoney">rent at asking levels: <b>${kusd(e.ann[0])}</b> a year in the low case <span class="small">(mid ${kusd(e.ann[1])}, high ${kusd(e.ann[2])})${s.ctx.length ? ' · ' + esc(s.ctx.join(', ')) : ''}</span></div>` : ''}
       <dl>
-        <dt>Why</dt><dd>${esc(s.why) || 'the best-scoring permitted use here'}</dd>
-        ${e ? `<dt>Rent</dt><dd>asking rent about ${usd(e.typ[1])} per sq ft a year${e.pay != null ? `; ${pctR(e.pay)} chance a business of this kind can pay it` : ''}</dd>` : ''}
+        <dt>Evidence</dt><dd>${esc(s.why) || 'the highest-scoring permitted use here; no record of it at this building'}</dd>
+        ${e ? `<dt>Rent</dt><dd>similar space asks about ${usd(e.typ[1])} per sq ft a year (${usd(e.typ[0])}–${usd(e.typ[2])}). Affordability check ${e.aff ? esc(affWord(e.aff)) : 'not made: no sales figure for this use'}</dd>` : ''}
         <dt>Who for</dt><dd>${whoLinks(f.id) || 'no customer group matched yet'}${s.pain ? `<div class="small">first obstacle: ${esc(s.pain.charAt(0).toLowerCase() + s.pain.slice(1))}</div>` : ''}</dd>
         ${s.cost ? `<dt>Works</dt><dd>about ${kusd(s.cost.tot[0])}–${kusd(s.cost.tot[2])} to convert, if it costs what ${s.cost.xs.length} similar reuse projects did <span class="small">(a first range, not a quote)</span></dd>` : ''}
         <dt>Watch</dt><dd>${watch.length ? esc(watch.join('; ')) : 'nothing flagged'}</dd>
@@ -1655,7 +1646,7 @@ details.vacbox > summary .small { font-weight: 400; }
       const was = full.filter(([c]) => ((BASE.side[s] || {})[c] || 0) >= 3), made = full.filter(([c]) => ((BASE.side[s] || {})[c] || 0) < 3);
       const notes = [], ls = longStanding(s), pr = PR && PR.sides[s];
       if (made.length) notes.push(`<span class="warn">The plan brings ${made.map(([c]) => esc(c)).join(', ')} to three here, which counts as full.</span>`);
-      if (pr && pr.at.length) notes.push(`<span class="warn">Rent pressure: the new uses could support about ${usd(pr.level)} per sq ft. ${pr.at.map(x => `${esc(x.q.tenant || x.q.address)}${x.q.since && x.q.since.legacy ? ' (here since ' + x.q.since.year + ')' : ''}`).join('; ')} ${pr.at.length === 1 ? 'is' : 'are'} of a kind that typically supports at least ${Math.round(PRESS_GAP * 100)}% less, and could be squeezed if owners reprice at renewal.</span>`);
+      if (pr && pr.at.length) notes.push(`<span class="warn">Rent pressure watch: ${pr.at.map(x => `${esc(String(x.q.tenant || '').split(' ; ')[0] || 'the occupant')} at ${esc(x.q.address)}${x.q.since && x.q.since.legacy ? ' (here since ' + x.q.since.year + ')' : ''}`).join('; ')} ${pr.at.length === 1 ? 'trades' : 'trade'} next door to a storefront in the plan. If owners reprice at renewal once the block fills, these are the businesses to talk to first.</span>`);
       if (was.length) notes.push(`Already full today: ${was.map(([c, n]) => `${esc(c)} (${n})`).join(', ')}.`);
       if (ls.length) notes.push(`Long-standing: ${ls.map(q => `${esc(q.since.name || q.tenant || q.address)} at ${esc(q.address)}, since ${q.since.year}`).join('; ')}.`);
       rows += `<tr><th scope="row">${esc(SIDE[s])}</th><td>${here.map(p => `<a class="cxsrc" href="#sheet-${p.id}">${esc(p.address)}</a> ${esc(out[p.id].r.f.name.toLowerCase())}`).join('<br>')}</td>
@@ -1688,7 +1679,7 @@ details.vacbox > summary .small { font-weight: 400; }
     sv.querySelectorAll('[data-id]').forEach(elx => {
       const p = PI[elx.dataset.id], o = out[p.id], s = o && SHEETS.find(z => z.p.id === p.id);
       elx.addEventListener('pointerenter', e => {
-        tp.innerHTML = `<b>${esc(p.address)} Greenmount</b>${p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}<br>Today: ${esc(p.status === 'occupied' ? (p.tenant || p.uses_now) : p.status === 'unknown' ? 'occupant not confirmed' : p.status)}${o ? `<br>Plan: ${esc(o.r.f.name)} (${Math.round(o.r.score * 100)})${s && s.e ? '<br>Could support ' + kusd(s.e.ann[1]) + ' a year' : ''}` : ''}`;
+        tp.innerHTML = `<b>${esc(p.address)} Greenmount</b>${p.sqft ? ' · ' + fmt(+p.sqft) + ' sq ft' : ''}<br>Today: ${esc(p.status === 'occupied' ? (p.tenant || p.uses_now) : p.status === 'unknown' ? 'occupant not confirmed' : p.status)}${o ? `<br>Plan: ${esc(o.r.f.name)} (${Math.round(o.r.score * 100)})${s && s.e ? '<br>Rent at asking levels: ' + kusd(s.e.ann[0]) + ' a year in the low case' : ''}` : ''}`;
         tp.hidden = false; move(e); });
       elx.addEventListener('pointermove', move);
       elx.addEventListener('pointerleave', () => { tp.hidden = true; });
@@ -1700,9 +1691,9 @@ details.vacbox > summary .small { font-weight: 400; }
   }
   function planCSV() {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['address', 'block_side', 'status', 'empty_according_to', 'sq_ft', 'candidate_use', 'use_category', 'fit_score', 'why', 'rent_supported_low_per_year', 'rent_supported_typical_per_year', 'rent_supported_high_per_year', 'block_effect_on_rent', 'asking_rent_per_sq_ft', 'chance_can_pay', 'who_it_is_for', 'conversion_cost_low', 'conversion_cost_high', 'watch', 'next_best_use'];
-    const rows = SHEETS.map(s => [s.p.address + ' Greenmount Ave', SIDE[s.p.side], s.p.status, s.p._src === 'you' ? "the reader's mark" : s.p._src === 'sponsor' ? "the sponsor's check" : "the team's check", s.p.sqft || '', s.f.name, s.f.cat, Math.round(s.r.score * 100), s.why,
-      ...(s.e ? s.e.ann.map(x => Math.round(x / 100) * 100) : ['', '', '']), s.e ? s.ctx.join(', ') : '', s.e ? s.e.typ[1].toFixed(2) : '', s.e && s.e.pay != null ? Math.round(s.e.pay * 100) + '%' : '', s.who.map(x => x.name).join('; '), s.cost ? Math.round(s.cost.tot[0] / 1000) * 1000 : '', s.cost ? Math.round(s.cost.tot[2] / 1000) * 1000 : '', s.watch.join('; '), s.next ? s.next.f.name : '']);
+    const head = ['address', 'block_side', 'status', 'empty_according_to', 'ground_floor_sq_ft', 'ground_floor_basis', 'candidate_use', 'use_category', 'fit_score', 'evidence', 'rent_at_asking_low_per_year', 'rent_at_asking_mid_per_year', 'rent_at_asking_high_per_year', 'block_effect_on_rent', 'asking_rent_per_sq_ft', 'affordability_check', 'who_it_is_for', 'conversion_cost_low', 'conversion_cost_high', 'watch', 'next_best_use'];
+    const rows = SHEETS.map(s => [s.p.address + ' Greenmount Ave', SIDE[s.p.side], s.p.status, s.p._src === 'you' ? "the reader's mark" : s.p._src === 'sponsor' ? "the sponsor's check" : "the team's check", s.p.gf || '', s.p.gfb || '', s.f.name, s.f.cat, Math.round(s.r.score * 100), s.why,
+      ...(s.e ? s.e.ann.map(x => Math.round(x / 100) * 100) : ['', '', '']), s.e ? s.ctx.join(', ') : '', s.e ? s.e.typ[1].toFixed(2) : '', s.e ? (s.e.aff ? (s.e.aff.pass ? 'passes' : 'not passed') : 'not checked') : '', s.who.map(x => x.name).join('; '), s.cost ? Math.round(s.cost.tot[0] / 1000) * 1000 : '', s.cost ? Math.round(s.cost.tot[2] / 1000) * 1000 : '', s.watch.join('; '), s.next ? s.next.f.name : '']);
     return [head].concat(rows).map(r => r.map(q).join(',')).join('\r\n');
   }
   const ordinal = n => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
@@ -1717,40 +1708,40 @@ details.vacbox > summary .small { font-weight: 400; }
     if (!CO) { document.getElementById('earn').hidden = true; return; }
     const m = CO.model, h = CO.holdout, bf = CO.built_from, w = m.waverly;
     const bt = D.backtest2 && D.backtest2.decision, t6 = D.backtest2 ? (D.backtest2.transfer || []).find(x => x.cut === 1960) : null;
-    document.getElementById('earnlede').textContent = `Can each kind of business afford the rent on Greenmount? Two sets of public figures answer it: what ${bf.rows_used} similar spaces in ${bf.corridors} corridors are listed for, and what each kind of business usually takes in. These are planning ranges, not what a building is worth.`;
+    document.getElementById('earnlede').textContent = `What does similar space ask in rent, and could each kind of business afford it? Two sets of public figures: what ${bf.rows_used} spaces in ${bf.corridors} corridors are listed for (${w.n} of them in Waverly, none of them a shop), and sales figures for each kind of business in a low, a mid and a high scenario. The rent figures come from the listings only. They are asking rents, not signed leases, and they are planning ranges, not what a building is worth.`;
     document.getElementById('earntiles').innerHTML = `
       <div class="tile"><span class="k">Asking rent on Waverly's corridor</span><span class="v">${usd(w.pooled)}</span><span class="s">per sq ft a year, from ${w.n} local listings and Baltimore's other main streets</span></div>
       <div class="tile"><span class="k">Evidence</span><span class="v">${bf.rows_used} listings</span><span class="s">in ${bf.corridors} corridors, with ${bf.benchmarks} sales and cost benchmarks; every figure links to its source</span></div>
       <div class="tile"><span class="k">How reliable</span><span class="v">${h.honest_hits} of ${h.n}</span><span class="s">listings the engine had not seen fell inside its range; the aim is 8 in 10</span></div>
       <div class="tile xcol"><span class="k">Against a plain range</span><span class="v">${Math.round(h.skill * 100)}% better</span><span class="s">Interval score (width plus a penalty for misses) of the engine's range, against the P10–P90 of all listings with no pooling.</span></div>
       <div class="tile xcol"><span class="k">Between corridors</span><span class="v">±${Math.round((Math.exp(m.between_corridor_sd) - 1) * 100)}%</span><span class="s">Typical spread of corridor rent levels, after format; within a corridor listings spread ±${Math.round((Math.exp(m.within_sd) - 1) * 100)}%. Location matters more than the kind of use.</span></div>`;
-    const ids = Object.keys(CO.formats).filter(id => FM[id]), est = ids.filter(id => !CO.formats[id].not_estimated);
-    // one row per use: where its rent usually falls, what such a business could afford, and the chance it can pay
+    const ids = Object.keys(CO.formats).filter(id => FM[id]), est = ids.filter(id => !CO.formats[id].not_estimated && CO.formats[id].typical);
+    const nolist = ids.filter(id => !CO.formats[id].not_estimated && !CO.formats[id].typical).map(id => esc(FNAME(id).toLowerCase()));
+    // one row per use: where its asking rent usually falls, what such a business could afford, and the check
     const mx = Math.ceil(Math.max(...est.map(id => Math.max(CO.formats[id].typical[2], CO.formats[id].B ? CO.formats[id].B.q[1] : 0))) / 10) * 10;
     const pos = v => (Math.max(0, Math.min(mx, v)) / mx * 100).toFixed(1) + '%';
     const ticks = []; for (let t = 0; t <= mx; t += 10) ticks.push(t);
     document.getElementById('earnchart').innerHTML = `
-      <div class="rrow2 hd"><div class="nm">Use</div><div class="tr"><div class="rax">${ticks.map(t => `<span style="left:${pos(t)}">$${t}</span>`).join('')}</div></div><div class="ask">Rent per sq ft a year</div><div class="yr">Rent a year, typical unit</div><div class="pay">Chance it can pay</div></div>
+      <div class="rrow2 hd"><div class="nm">Use</div><div class="tr"><div class="rax">${ticks.map(t => `<span style="left:${pos(t)}">$${t}</span>`).join('')}</div></div><div class="ask">Rent per sq ft a year</div><div class="yr">Rent a year, typical unit</div><div class="pay">Affordability check</div></div>
       ${est.map(id => { const f = CO.formats[id], z = SZ[id], tot = z ? f.typical[1] * z.typical : null;
-        const tipx = `${FNAME(id)}: usually ${usd(f.typical[0])} to ${usd(f.typical[2])} per sq ft a year, typically ${usd(f.typical[1])}. ${f.n_listings} listing${f.n_listings === 1 ? '' : 's'}${f.B ? `; a business of this kind could afford about ${usd(f.B.q[1])}` : '; no sales figure for this use'}.${(f.flags || []).length ? ' ' + f.flags.join('; ') + '.' : ''}`;
+        const tipx = `${FNAME(id)}: usually ${usd(f.typical[0])} to ${usd(f.typical[2])} per sq ft a year, typically ${usd(f.typical[1])}. ${f.n_listings} listing${f.n_listings === 1 ? '' : 's'}${f.B ? `; in the mid sales scenario a business of this kind could afford about ${usd(f.B.q[1])}` : '; no sales figure for this use'}.${(f.flags || []).length ? ' ' + f.flags.join('; ') + '.' : ''}`;
         return `<div class="rrow2" title="${esc(tipx)}"><div class="nm"><span class="sw" style="background:${cssFill(FM[id].cat)}"></span><span>${esc(FNAME(id))}</span></div>
           <div class="tr"><div class="rtrack"><i class="ln" style="left:${pos(f.typical[0])};width:${((Math.min(f.typical[2], mx) - f.typical[0]) / mx * 100).toFixed(1)}%"></i>${f.B ? `<i class="af" style="left:${pos(f.B.q[1])}"></i>` : ''}<i class="md" style="left:${pos(f.typical[1])}"></i></div></div>
           <div class="ask mono"><b>${usd(f.typical[1])}</b> <span class="small">${usd(f.typical[0])}–${usd(f.typical[2])}</span></div>
           <div class="yr mono">${tot ? `<b>${kusd(tot)}</b> <span class="small">${fmt(z.typical)} sq ft</span>` : '<span class="small">—</span>'}</div>
-          <div class="pay">${f.can_pay == null ? `<span class="small">${f.B ? 'no listings to compare' : 'no sales figure'}</span>` : `<span class="meter"><i style="width:${Math.round(f.can_pay * 100)}%"></i></span><span class="mono">${pctR(f.can_pay)}</span>`}</div></div>`; }).join('')}`;
+          <div class="pay">${f.afford ? `<span>${f.afford.passes ? 'passes' : 'not passed'}</span> <span class="small">${Math.abs(Math.round(f.afford.gap * 100))}% ${f.afford.gap >= 0 ? 'to spare' : 'short'}</span>` : '<span class="small">not checked</span>'}</div></div>`; }).join('')}`;
     const noest = ids.filter(id => CO.formats[id].not_estimated).map(id => esc(FNAME(id).toLowerCase()));
-    document.getElementById('earnnote').innerHTML = `<span class="rkey"><i class="ln"></i>where the rent usually falls (8 cases in 10)</span><span class="rkey"><i class="md"></i>typical rent</span><span class="rkey"><i class="af"></i>what a business of this kind could afford from its sales</span><br>Chance it can pay: how often the sales of such a business would cover the asking rent. Uses with no sales figure (offices, arts and community space) do not pay rent out of sales per sq ft, or have too little data; a use with no local listings has nothing to compare its sales against.${noest.length ? ` Not estimated: ${noest.join(' and ')}.` : ''} Hover a row for its sources in brief; the full table is below.`;
+    document.getElementById('earnnote').innerHTML = `<span class="rkey"><i class="ln"></i>where the asking rent usually falls (8 listings in 10)</span><span class="rkey"><i class="md"></i>mid asking rent</span><span class="rkey"><i class="af"></i>what a business of this kind could afford, mid sales scenario</span><br>Affordability check: passes when mid-scenario sales, at the usual share spent on rent and after taxes, cover the mid asking rent. The sales figures are scenarios from trade surveys and Census receipts, not a sample of local businesses, so this is a rough screen and no probability is given. A pass or a fail by a few percent is not firm. Uses with no sales figure (offices, arts and community space) are not checked.${nolist.length ? ` No rent figure, because there are no listings: ${nolist.join(' and ')}.` : ''}${noest.length ? ` Not estimated: ${noest.join(' and ')}.` : ''} Hover a row for its sources in brief; the full table is below.`;
     document.getElementById('earnguard').innerHTML = bt ? `<b>${bt.passes ? 'Why dollar figures are shown.' : 'Dollar figures and the back-test.'}</b> The rule agreed with the sponsor on ${AGREED.on} is that no dollar figure rests on history until history passes a test on buildings the model had not seen (p below 0.05, and a lower held-out log loss). The test ${bt.passes ? 'passes' : 'does not pass'}: p = ${bt.p_perm.toFixed(3)}${t6 ? `; held-out log loss ${t6.logloss_base} to ${t6.logloss_history}, held-out AUC ${t6.auc_base} to ${t6.auc_history}` : ''}. ${bt.passes ? '' : `A leak was found in the sponsor's review of 17 November 2026 and fixed: National Register rows that state a building's use as of 2013 were counted as pre-1960 history on the other blocks. Before the fix the test gave p = 0.023. What this means for the plan totals, which mix history and money, is being decided with the sponsor. `}The ranges on this page come from listings and benchmarks and do not rest on history.` : '';
-    document.getElementById('earntab').innerHTML = `<table class="btt wide"><thead><tr><th>Use</th><th>Listings</th><th>Listing route /sq ft</th><th>Affordability route /sq ft</th><th>Typical rent /sq ft</th><th>Typical unit</th><th>Rent a year, typical unit</th><th>Sales /sq ft</th><th>Can pay the asking rent</th><th>Notes</th></tr></thead><tbody>
-      ${ids.map(id => { const f = CO.formats[id], z = SZ[id]; if (f.not_estimated) return `<tr><td>${esc(FNAME(id))}</td><td colspan="9" class="small">${esc(f.not_estimated)}</td></tr>`;
-        const tot = z ? f.typical.map(x => x * z.typical) : null, sup = z && f.supportable ? f.supportable[1] * z.typical : null;
+    document.getElementById('earntab').innerHTML = `<table class="btt wide"><thead><tr><th>Use</th><th>Listings</th><th>Asking rent /sq ft: mid (low–high)</th><th>Could afford /sq ft: mid scenario (low–high)</th><th>Typical unit</th><th>Rent a year, typical unit</th><th>Sales /sq ft: mid scenario (low–high)</th><th>Affordability check</th><th>Notes</th></tr></thead><tbody>
+      ${ids.map(id => { const f = CO.formats[id], z = SZ[id]; if (f.not_estimated) return `<tr><td>${esc(FNAME(id))}</td><td colspan="8" class="small">${esc(f.not_estimated)}</td></tr>`;
+        const tot = z && f.typical ? f.typical.map(x => x * z.typical) : null;
         return `<tr><td><span class="sw" style="background:${cssFill(FM[id].cat)};margin-right:6px;vertical-align:-1px"></span>${esc(FNAME(id))}</td><td class="num">${f.n_listings}${f.borrowed_from ? ' <span class="small">(cafe)</span>' : ''}</td>
-          <td class="num">${f.A ? rng(f.A.q) : '—'}</td><td class="num">${f.B ? rng(f.B.q) : `<span class="small">${esc(f.B_na ? 'not sales-based' : '—')}</span>`}</td>
-          <td class="num"><b>${rng(f.typical)}</b>${f.A && f.B ? `<div class="small">${Math.round(f.wA * 100)}% listings, ${100 - Math.round(f.wA * 100)}% affordability</div>` : ''}</td>
+          <td class="num">${f.A ? `<b>${rng(f.A.q)}</b>` : '<span class="small">no listings</span>'}</td><td class="num">${f.B ? rng(f.B.q) : `<span class="small">${esc(f.B_na ? 'not sales-based' : '—')}</span>`}</td>
           <td class="num">${z ? `${fmt(z.typical)} sq ft<div class="small">${fmt(z.low)}–${fmt(z.high)}</div>` : '<span class="small">—</span>'}</td>
-          <td class="num">${tot ? `<b>${rng(tot, kusd)}</b>${sup != null ? `<div class="small">supports about ${kusd(sup)}</div>` : ''}` : '—'}</td>
-          <td class="num">${f.B ? rng(f.B.sales_q, usd) : '—'}</td><td class="num">${f.can_pay == null ? '—' : pctR(f.can_pay)}</td><td class="small">${esc((f.flags || []).join('; '))}</td></tr>`; }).join('')}
-      </tbody></table><p class="small">At Waverly, for a parcel with the corridor's median taxes (${usd(m.tax_median)}/sq ft city tax + ${usd(m.pass_through_other)} assumed insurance). The building panel uses each parcel's own taxes and floor area, and leaves out a building's own listing (3117, 3028-3030 and 3217 are in the library). Can pay: the chance that what the business could afford from its sales covers the asking rent. <b>Total rent a year</b> = the typical asking rent per sq ft × the typical unit for the use (sourced, below); "supports" uses the rent the use could support instead. The range is the rent range only: units vary in size too.</p>`;
+          <td class="num">${tot ? `<b>${rng(tot, kusd)}</b>` : '—'}</td>
+          <td class="num">${f.B ? rng(f.B.sales_q, usd) : '—'}</td><td class="num">${f.afford ? affShort(f.afford) : '—'}</td><td class="small">${esc((f.flags || []).join('; '))}</td></tr>`; }).join('')}
+      </tbody></table><p class="small">At Waverly, for a parcel with the corridor's median taxes (${usd(m.tax_median)}/sq ft city tax + ${usd(m.pass_through_other)} assumed insurance). The building panel uses each parcel's own taxes and ground-floor area, and leaves out a building's own listing (3117, 3028-3030 and 3217 are in the library). <b>Rent a year</b> = the asking rent per sq ft × the typical unit for the use (sourced, below). The range is the rent range only: units vary in size too. Every use is on one basis, the listings; the sales figures only feed the affordability check.</p>`;
     drawSizesOnce();
     const pk = document.getElementById('earnpick');
     pk.innerHTML = ids.filter(id => !CO.formats[id].not_estimated).map(id => `<button type="button" class="chip" data-e="${id}" aria-pressed="${id === earnSel}"><span class="sw" style="background:${cssFill(FM[id].cat)}"></span>${esc(FNAME(id))}</button>`).join('');
@@ -1778,26 +1769,26 @@ details.vacbox > summary .small { font-weight: 400; }
       <li><b>Baltimore only.</b> Of ${h.baltimore_n} Baltimore listings, ${h.baltimore_nominal} fall inside the nominal range and ${h.baltimore_widened} inside the widened one.</li>
       <li><b>A second way to the same range.</b> The jackknife+ method (no lognormal assumption) gives ${usd(jk[0])}–${usd(jk[1])} for a Waverly shop, against ${usd(CO.formats.shop.A.q[0])}–${usd(CO.formats.shop.A.q[2])} from the model.</li>
       <li><b>Sample size.</b> With about 57 held-out listings, a coverage check can only catch a range that is badly off; it cannot tell 75% from 85%.</li>
-      <li><b>Asking is not paid.</b> Listings are asking rents; signed rents are often lower. Only one listing (3217) is a rent being paid.</li></ul>
+      <li><b>Asking is not paid.</b> Of the ${bf.rows_used} rows, ${bf.rows_used - 1} are asking rents and one (3217) is a rent being paid; none is a signed lease. Signed rents are often lower. The 3217 figure is to be re-read by a team member: the same listing gives a net income that implies a lower rent. Two rents in place that the team holds (3226 and 3010 Greenmount) are not in the model yet. Waverly has ${w.n} rows and none is a shop.</li>
+      <li><b>No human check yet.</b> The library rows were collected with AI assistance. None has been verified by a team member, and the "Checked by" lines are blank.</li></ul>
       <h3 style="margin-top:10px">What moves the numbers</h3>
       <div class="tbl"><table class="btt"><thead><tr><th>Assumption</th><th>Setting</th><th>Result</th></tr></thead><tbody>${CO.sensitivity.map(x => `<tr><td>${esc(x.what)}</td><td class="num">${esc(x.setting)}</td><td class="num">${esc(x.result)}</td></tr>`).join('')}</tbody></table></div>
-      <p class="small">The lease-basis allowance barely matters; the one rent actually being paid (3217) matters most for Waverly. The weight on listings and the borrowed spread move the edges of the range more than the middle.</p>`;
+      <p class="small">The lease-basis allowance barely matters; the one rent actually being paid (3217) matters most for Waverly. The borrowed sales spread moves the affordability check, not the rent figure.</p>`;
     // why
     const WHY = [
       ['Asking rents to triple-net', 'Subtract a stated allowance for taxes, insurance and common charges ($2 for modified gross, $4 for gross)', 'Listings mix lease bases; without this a gross $20 and a triple-net $20 look the same', 'Leaving bases mixed; a full adjustment grid (no paired listings to calibrate it)', 'The allowance is an assumption; reruns at $0 and $3/$6 move the Waverly median by under 2%', 'Sensitivity table'],
       ['Rent level by corridor', 'Empirical Bayes partial pooling of log rents by corridor, toward a city mean (closed form, DerSimonian-Laird)', `${bf.rows_used} rows in ${bf.corridors} corridors is the textbook case for shrinkage: each corridor's weight on its own rows is set by its sample size, and every estimate is a visible weighted sum of listings`, 'Hedonic regression (about 28 parameters for 58 rows); quantile regression and random forests (too few rows in the tails, no transparency); pooling by three tiers (the between-tier spread comes out zero); full Bayesian sampling (needs libraries the repo does not use)', 'Asking rents, not signed; Waverly has 5 listings and none of them is a shop', 'Held-out coverage by source'],
       ['Use multipliers', 'Each use\'s average gap from its city mean, shrunk toward 1 by its number of listings', 'Uses with 1 or 2 listings should not swing the estimate', 'Raw averages (one cafe listing would set the cafe rent)', 'Uses and corridors overlap (Hampden lists mostly small shops)', 'Shrink factor shown per use'],
       ['Range width', 'Lognormal range widened by a factor taken from held-out residuals (the normalised conformal idea)', `The plain range covered ${Math.round(h.nominal_cover * 100)}% of unseen listings when it should cover 80%`, 'Split conformal (wastes half of 58 rows); trusting the model\'s own width', 'Coverage holds on average, not for every corridor', 'Honest re-check without each row'],
-      ['Affordability route', 'Sales per sq ft (two-piece lognormal through the benchmark P10, P50, P90) × the usual rent share − parcel taxes', 'Independent of local listings, and the only route for uses with no listings (bike shops)', 'Census receipts per business as the median (chains included, no floor area); wages-based revenue (no floor-area data per worker)', 'Shares are national medians or vendor guidance; benchmarks from other years and places', 'Implied sales at the listing median checked against the benchmark range'],
-      ['Combining the routes', 'A mixture, weight n/(n+3) on listings', 'Forecast-combination research: simple combinations rarely lose to clever ones; more listings, more weight', 'Picking one route; a fixed 50/50', 'The 3 is a judgement; reruns at 1 and 10', 'Sensitivity table'],
-      ['Rent a use could support', 'The lower of the asking rent and what the business can afford, per scenario', 'A tenant who cannot pay the asking rent does not stay; this is what the plan ranks with', 'Ranking by asking rent alone (rewards uses that would fail)', 'Treats rent and sales as independent within one building', 'Survival of matched tenants, tracked from the first lease'],
+      ['Affordability check', 'Sales per sq ft in a low, a mid and a high scenario × the usual share spent on rent − parcel taxes, set against the mid asking rent: pass or fail', 'Independent of local listings; it says whether a use could carry the rent without claiming a probability', 'A "chance it can pay" (v1): the sales figures are scenarios from trade surveys, a webinar deck and Census receipts over an assumed floor area, not a sample, so a probability had no basis', 'Shares are national medians or vendor guidance; benchmarks from other years and places; a pass or fail by a few percent is not firm', 'Implied sales at the listing median checked against the scenario range'],
+      ['One basis for every use', 'The rent figure is the listing route for every use; affordability sits beside it as a check and does not change it', 'v1 took the lower of the two routes. That cut the uses that had both (cafe 22%, shop 19%) and left the uses with one route untouched, so the money ranking followed which uses had a sales figure (sponsor review, 17 Nov 2026)', 'The lower of the two routes, and a mixture of the two weighted by the number of listings (both v1)', 'Asking rents, not signed leases; a use with no listings gets no rent figure', 'Uses with fewer than three listings are not ranked by money'],
       ['Comes first', 'Rank acceptability (SMAA): 1,000 scenarios drawing the weights (±5 points), the weight on money (20–50%) and the rents', 'Shows whether a leading candidate survives disagreement about priorities, without forcing one weight on money', 'AHP and TOPSIS (rank reversal when a use is added); one money weight fixed in advance', 'Scenario ranges are team judgement', 'Shown for every building'],
       ['Block plans', 'One parcel at a time with swaps, then every combination of each parcel\'s top uses as a check', 'Plain one-at-a-time placement has no guarantee here (neighbour effects make the objective non-submodular), so the gap is measured each time', 'Simulated annealing (a different answer each click); an integer-programming solver in the browser (heavy, opaque)', 'The full check covers each parcel\'s top uses only', 'Gap reported under the plan table'],
       ['Other cities', 'Listings enter only through pooling; operators\' figures move by CPI and BEA all-items price parity', 'The trail from source to Waverly-equivalent is shown factor by factor', 'Housing price index (Pittsburgh ×1.64, implausible); propensity matching or synthetic control (19 corridors, no time series)', 'Benefit-transfer studies put the median error of moved values near 39%', 'Held-out corridor test with and without the factor']];
     document.getElementById('earnwhy').innerHTML = `<table class="btt wide"><thead><tr><th>Part</th><th>What it does</th><th>Why this one</th><th>Rejected</th><th>Limits</th><th>How it is checked</th></tr></thead><tbody>${WHY.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="font-weight:600"'}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
       <p class="small">Full method notes, sources and the model card: <span class="mono">team/comps/MODEL_CARD.md</span>. Every assumption is in <span class="mono">team/comps/engine_inputs.json</span>; change one and rerun <span class="mono">comps_engine.py</span>.</p>`;
   }
-  // one building: the rent each of its best-fitting uses could support, at its own size and taxes
+  // one building: what similar space asks for each of its highest-scoring uses, at its own ground-floor area and taxes
   function drawEarnBuilding() {
     const box = document.getElementById('earnbld'), se = document.getElementById('ebsel'); if (!box || !se) return;
     if (!CO) { document.getElementById('earnone').hidden = true; return; }
@@ -1814,18 +1805,18 @@ details.vacbox > summary .small { font-weight: 400; }
       wireJumps(box); return;
     }
     const rows = (SC[p.id] || []).filter(r => r.ok && !r.f.av).slice(0, 6).map(r => ({ r, e: earn(p, r.f) })), best = rows[0];
-    const head = `<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px">${availPill(p)}<span>${p.sqft ? fmt(+p.sqft) + ' sq ft' : 'size not in the export'}</span>${p.status === 'occupied' && p.tenant ? `<span class="small">${esc(p.tenant)}</span>` : ''}<a class="cxsrc small" href="#panel">open the building's record</a></div>`;
+    const head = `<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px">${availPill(p)}<span>${p.gf ? 'ground floor about ' + fmt(p.gf) + ' sq ft' + (p.gfm ? '' : ' (estimate)') : p.sqft ? fmt(+p.sqft) + ' sq ft' : 'size not in the export'}</span><a class="cxsrc small" href="#panel">open the building's record</a></div>`;
     if (!best) { box.innerHTML = head + '<p class="small" style="margin:0">No permitted use scores above zero here.</p>'; wireJumps(box); return; }
-    const say = `<p style="margin:0;font-size:14px">At ${esc(p.address)} Greenmount the highest-scoring candidate is <b>${esc(best.r.f.name.toLowerCase())}</b>${best.e ? `, which could support about <b>${kusd(best.e.ann[1])}</b> a year in rent (${kusd(best.e.ann[0])}–${kusd(best.e.ann[2])})` : ''}.</p>`;
-    box.innerHTML = head + say + `<div class="tblx"><table class="btt blk"><thead><tr><th>Use</th><th>Fit score</th><th>Space used</th><th>Asking rent per sq ft</th><th>Rent it could support a year</th><th>Chance it can pay</th></tr></thead><tbody>
+    const say = `<p style="margin:0;font-size:14px">At ${esc(p.address)} Greenmount the highest-scoring candidate is <b>${esc(best.r.f.name.toLowerCase())}</b>${best.e ? `, for which similar space asks about <b>${kusd(best.e.ann[0])}</b> a year in the low case (mid ${kusd(best.e.ann[1])}, high ${kusd(best.e.ann[2])})` : ''}.</p>`;
+    box.innerHTML = head + say + `<div class="tblx"><table class="btt blk"><thead><tr><th>Use</th><th>Fit score</th><th>Space used</th><th>Asking rent per sq ft: mid (low–high)</th><th>Rent at asking levels a year: low case (mid, high)</th><th>Affordability check</th></tr></thead><tbody>
       ${rows.map(({ r, e }, i) => `<tr${i ? '' : ' class="cur"'}><th scope="row"><span class="sw" style="background:${cssFill(r.f.cat)};margin-right:6px;vertical-align:-1px"></span>${esc(r.f.name)}${r.f.zs !== 'P' ? ' <span class="pol cb">conditional</span>' : ''}</th>
         <td class="num">${Math.round(r.score * 100)}</td>
         <td class="num">${e ? `${fmt(Math.round(e.u))} sq ft${e.units > 1 ? ` <span class="small">${e.units} units</span>` : ''}` : '—'}</td>
-        <td class="num">${e ? rng(e.typ) : '<span class="small">no estimate</span>'}</td>
-        <td class="num">${e ? `<b>${kusd(e.ann[1])}</b> <span class="small">(${kusd(e.ann[0])}–${kusd(e.ann[2])})</span>` : '—'}</td>
-        <td class="num">${e && e.pay != null ? pctR(e.pay) : `<span class="small">${e && e.d.B ? 'no listings to compare' : 'no sales figure'}</span>`}</td></tr>`).join('')}
+        <td class="num">${e ? rng(e.typ) : '<span class="small">no rent figure</span>'}</td>
+        <td class="num">${e ? `<b>${kusd(e.ann[0])}</b> <span class="small">(${kusd(e.ann[1])}, ${kusd(e.ann[2])})</span>` : '—'}</td>
+        <td class="num">${e && e.aff ? affShort(e.aff) : `<span class="small">${e ? 'not checked: no sales figure' : 'no rent figure: no listings'}</span>`}</td></tr>`).join('')}
       </tbody></table></div>
-      <p class="small" style="margin:0">The six highest-scoring permitted uses, at this building's own floor area and taxes. Rent it could support: the lower of what similar spaces ask and what such a business could afford, times the space used${rows.some(x => x.r.f.zs !== 'P') ? '; a conditional use is discounted for the chance its approval is refused' : ''}.</p>`;
+      <p class="small" style="margin:0">The six highest-scoring permitted uses, at this building's own ground-floor area and taxes. Rent at asking levels: what similar space is listed for, times the ground-floor space used (${esc(p.gfb || 'area not known')})${rows.some(x => x.r.f.zs !== 'P') ? '; a conditional use is discounted for the chance its approval is refused' : ''}. The affordability check sets mid-scenario sales against the mid asking rent.</p>`;
     wireJumps(box);
   }
 
@@ -1835,22 +1826,22 @@ details.vacbox > summary .small { font-weight: 400; }
     const wt = (m.waverly_trail || []).filter(x => x.grp === 'waverly');
     const left = f.A ? `<div class="wbox"><h3>Listing route</h3><ol class="checks">
       <li>Waverly's ${m.waverly.n} listings average ${usd(m.waverly.raw)} triple-net equivalent after adjusting for their uses: ${wt.map(x => `${srcA(x.id)} ${usd(x.nnn)} (${esc(FNAME(x.fmt).toLowerCase())})`).join(', ')}.</li>
-      <li>Pooling pulls that ${Math.round(m.waverly.B * 100)}% of the way toward Baltimore's mean of ${usd(m.city_means.baltimore)}: ${usd(m.waverly.pooled)}. The five local listings carry ${Math.round(m.waverly.own_share * 100)}% (about ${Math.round(m.waverly.own_share / m.waverly.n * 100)}% each); the other Baltimore corridors the rest.</li>
+      <li>Pooling pulls that ${Math.round(m.waverly.B * 100)}% of the way toward Baltimore's mean of ${usd(m.city_means.baltimore)}: ${usd(m.waverly.pooled)}. The ${m.waverly.n} local listings carry ${Math.round(m.waverly.own_share * 100)}% (about ${Math.round(m.waverly.own_share / m.waverly.n * 100)}% each); the other Baltimore corridors the rest.</li>
       <li>${esc(name)}: ${f.borrowed_from ? `no listings of its own, so the cafe multiplier is borrowed: ` : `${f.n_listings} listing${f.n_listings === 1 ? '' : 's'} put it at `}×${f.multiplier.raw.toFixed(2)} of its city's mean; kept ${Math.round(f.multiplier.keep * 100)}% of the way from 1: ×${f.multiplier.shrunk.toFixed(2)}.</li>
       <li>Range: listings spread ±${Math.round((Math.exp(m.within_sd) - 1) * 100)}% within a corridor, plus the uncertainty of the pooled mean, widened ×${CO.interval.widen.toFixed(2)}: <b>${rng(f.A.q)}</b> per sq ft.</li></ol>
       <h3 style="margin-top:6px">Nearest listings</h3><div class="tbl"><table class="btt"><thead><tr><th>Row</th><th>Where</th><th>Asking → triple-net</th></tr></thead><tbody>${nearest}</tbody></table></div>
       <p class="small">Listed by closeness (same corridor, same city, same family of use, similar size). Shown for checking; the range comes from the pooled model, not from these rows alone.</p></div>`
-      : `<div class="wbox"><h3>Listing route</h3><p class="small">No listings for this use, so this route is empty and the range rests on what such a business could afford.</p></div>`;
+      : `<div class="wbox"><h3>Listing route</h3><p class="small">No listings for this use, so it has no rent figure and is not ranked by money. The sales figures beside this are shown for reference.</p></div>`;
     const B = f.B, cen = CO.census[earnSel] || [];
-    const right = B ? `<div class="wbox"><h3>Affordability route</h3><ol class="checks">
-      ${B.trail.map(t => `<li><b>${esc(t.point)}</b> ${usd(t.v)}/sq ft in ${t.year} (${t.rows.map(srcA).join(', ')}: ${esc(t.how)}) × ${t.cpi.toFixed(3)} for prices since then${t.local !== 1 ? ` × ${t.local} for Waverly's lower spending on eating out` : ''} = <b>${usd(t.out)}</b></li>`).join('')}
-      ${B.spread === 'borrowed' ? `<li>One figure only, so the spread is borrowed from the cafe benchmark (±${Math.round((Math.exp(m.sigma_default * ZQ) - 1) * 100)}% at P90): sales ${rng(B.sales_q)} per sq ft.</li>` : `<li>Sales per sq ft: ${rng(B.sales_q)}.</li>`}
+    const right = B ? `<div class="wbox"><h3>Affordability check</h3><ol class="checks">
+      ${B.trail.map(t => `<li><b>${esc(t.point)} scenario</b> ${usd(t.v)}/sq ft in ${t.year} (${t.rows.map(srcA).join(', ')}: ${esc(t.how)}) × ${t.cpi.toFixed(3)} for prices since then${t.local !== 1 ? ` × ${t.local} for Waverly's lower spending on eating out` : ''} = <b>${usd(t.out)}</b></li>`).join('')}
+      ${B.spread === 'borrowed' ? `<li>One figure only, so the low and high scenarios borrow the cafe benchmark's spread (±${Math.round((Math.exp(m.sigma_default * ZQ) - 1) * 100)}%): sales ${rng(B.sales_q)} per sq ft.</li>` : `<li>Sales per sq ft: ${rng(B.sales_q)}.</li>`}
       <li>× ${(B.share * 100).toFixed(1)}% of sales usually spent on rent (${B.share_rows.map(srcA).join(', ')}: ${esc(B.share_how)})</li>
       <li>− ${usd(m.eti_median)} taxes and insurance for a parcel with the median city tax: <b>${rng(B.q)}</b> per sq ft it could afford.</li>
       ${f.implied_sales ? `<li>Check: the listing median implies ${usd(f.implied_sales)} of sales per sq ft at this share; the benchmark range is ${usd(B.sales_q[0])}–${usd(B.sales_q[2])}.</li>` : ''}</ol>
       ${cen.length ? `<p class="small">For scale, Baltimore's employer businesses of this kind take in (2022 Economic Census, chains included, no floor area): ${cen.map(c => `${esc(c.what.replace(/^\d+\s*/, '').toLowerCase())} ${kusd(c.v)} ${srcA(c.id)}`).join('; ')}.</p>` : ''}</div>`
-      : `<div class="wbox"><h3>Affordability route</h3><p class="small">${esc(f.B_na || 'Not available.')}</p>${cen.length ? `<p class="small">Baltimore employer businesses of this kind (2022 Economic Census): ${cen.map(c => `${kusd(c.v)} ${srcA(c.id)}`).join('; ')}.</p>` : ''}</div>`;
-    document.getElementById('earntrail').innerHTML = left + right + `<div class="small" style="grid-column:1/-1">Combined: ${f.A && f.B ? `${Math.round(f.wA * 100)}% weight on listings (${f.n_listings} listings, n/(n+3)), the rest on affordability: ` : ''}<b>typical asking rent ${rng(f.typical)}</b> per sq ft; <b>rent it could support ${rng(f.supportable)}</b>${f.can_pay != null ? `; it can pay the asking rent in ${pctR(f.can_pay)} of cases` : ''}.${(f.flags || []).length ? ' ' + esc(f.flags.join('; ').replace(/^./, ch => ch.toUpperCase())) + '.' : ''}</div>`;
+      : `<div class="wbox"><h3>Affordability check</h3><p class="small">${esc(f.B_na || 'Not available.')}</p>${cen.length ? `<p class="small">Baltimore employer businesses of this kind (2022 Economic Census): ${cen.map(c => `${kusd(c.v)} ${srcA(c.id)}`).join('; ')}.</p>` : ''}</div>`;
+    document.getElementById('earntrail').innerHTML = left + right + `<div class="small" style="grid-column:1/-1">${f.typical ? `<b>Rent figure: ${rng(f.typical)}</b> per sq ft a year, from the listings` : '<b>No rent figure</b>: there are no listings for this use'}${f.afford ? `. <b>Affordability check ${f.afford.passes ? 'passes' : 'not passed'}</b>: in the mid sales scenario such a business could afford ${usd(f.afford.can[1])} per sq ft against ${usd(f.afford.ask)} asked` : ''}.${(f.flags || []).length ? ' ' + esc(f.flags.join('; ').replace(/^./, ch => ch.toUpperCase())) + '.' : ''}</div>`;
   }
 
   // ---------------- plans ranked by what they could earn (same parcels, different mixes)
@@ -1935,7 +1926,7 @@ details.vacbox > summary .small { font-weight: 400; }
     const objE = (p, f, m) => el(p, f, m);
     const om = PLN.money_weight || [0.2, 0.5], omega = (om[0] + om[1]) / 2, Pref = CO.model.baltimore_p90 || 34;
     const fitOf = (p, f) => { const r = (SC[p.id] || []).find(x => x.f.id === f.id); return r ? (r.pol > 0 ? r.score / r.pol : r.score) : 0; };
-    const objU = (p, f, m, hair) => { const e = el(p, f, m); return e == null ? null : (1 - omega) * fitOf(p, f) * hair + omega * Math.min(1, e / (Pref * (+p.sqft || 1500))); };
+    const objU = (p, f, m, hair) => { const e = el(p, f, m); return e == null ? null : (1 - omega) * fitOf(p, f) * hair + omega * Math.min(1, e / (Pref * (areaOf(p) || 1500))); };
     const res = { E: {}, U: {} }; let gap = { g: 0, b: 0, cert: true, Ks: [], big: [] };
     Object.entries(blocks).forEach(([b, ps]) => {
       res.E[b] = searchBlock(ps, objE); res.U[b] = searchBlock(ps, objU);
@@ -1945,7 +1936,7 @@ details.vacbox > summary .small { font-weight: 400; }
     // the three plans the page offers, the search's runners-up, and the plan on the page if the reader has changed it
     const plans = [
       { id: 'fit', name: 'Highest score', why: 'each storefront gets its highest-scoring candidate, placed one at a time', a: assignOf(runPlan({}).out) },
-      { id: 'rent', name: 'Highest rent', why: 'the mix that could support the most rent, with neighbour and saturation effects', a: merge('E', 'best') },
+      { id: 'rent', name: 'Highest rent', why: 'the mix with the most rent at asking levels, with neighbour and saturation effects', a: merge('E', 'best') },
       { id: 'bal', name: 'Balanced', why: `fit and rent together (rent counts ${Math.round(omega * 100)}%)`, a: merge('U', 'best') }];
     const loss = Object.entries(res.E).filter(([, r]) => r.alts.length).map(([b, r]) => ({ b, d: r.bv - r.alts[0].v, a: r.alts[0].a })).sort((x, y) => x.d - y.d);
     loss.slice(0, 2).forEach((x, i) => plans.push({ id: 'r' + (i + 1), extra: true, name: `Rent runner-up ${i + 1}`, why: `as the highest-rent plan, with the ${x.b} block's next-best mix`, a: Object.assign({}, merge('E', 'best'), x.a) }));
@@ -1960,7 +1951,7 @@ details.vacbox > summary .small { font-weight: 400; }
       const ids = Object.keys(pl.a); pl.fit = ids.length ? ids.reduce((s, id) => s + fitOf(PI[id], FM[pl.a[id]]), 0) / ids.length : 0;
       const cnt = counts(pl.a); let credit = 0, tot = 0, cond = 0, weak = 0, thin = 0, noest = 0;
       ids.forEach(id => { const p = PI[id], f = FM[pl.a[id]], mo = multOf(p, f, pl.a, cnt), e = earn(p, f, mo.m), e0 = earn(p, f, mo.m / mo.up);
-        if (e && e0) { tot += e.ann[1]; credit += e.ann[1] - e0.ann[1]; if (e.pay != null && e.pay < 0.4) weak++; if (!e.rankable) thin++; } else noest++;
+        if (e && e0) { tot += e.ann[1]; credit += e.ann[1] - e0.ann[1]; if (e.aff && !e.aff.pass) weak++; if (!e.rankable) thin++; } else noest++;
         if (f.zs !== 'P') cond++; });
       pl.tot = tot; pl.credit = tot ? credit / tot : 0; pl.cond = cond; pl.weak = weak; pl.thin = thin; pl.noest = noest; pl.n = ids.length;
       pl.miss = avail.filter(p => !pl.a[p.id]).length;
@@ -1997,32 +1988,32 @@ details.vacbox > summary .small { font-weight: 400; }
     basis.innerHTML = `<b>What every plan obeys.</b> C-1 zoning and the Waverly renewal plan (no new taverns, liquor stores or pawnshops), and only storefronts counted as empty are planned: here, those empty on the tenant list, which follows the sponsor's storefront audit of November 2026${nMk ? `, with ${nMk} changed by the reader` : ''}. State law allows no new liquor licence in this district (the 43rd) except for a restaurant with at least 75 seats and $200,000 invested, so a smaller place that wants to serve alcohol would have to take over an existing licence. This is the team's reading as students, not legal advice. Scores use ${teamW ? `the weights agreed with the sponsor on ${AGREED.on}` : 'your own weights, set on the Evidence and method page'}. Most of these storefronts have other owners, so a shared plan needs their agreement.`;
     if (!CO) { tiles.innerHTML = t1; el2.innerHTML = ''; return; }
     const RK = RKLAST = rankPlans(PLAN.avail), cur = RK.plans.find(pl => pl.current) || RK.plans[0], prc = pressureOf(cur.a);
-    const flags = pl => [pl.miss ? `${pl.miss} storefront${pl.miss > 1 ? 's' : ''} left empty` : '', pl.noest ? `${pl.noest} use${pl.noest > 1 ? 's' : ''} with no rent estimate, not in the total` : '', pl.thin ? `${pl.thin} use${pl.thin > 1 ? 's' : ''} on thin rent evidence` : '', pl.cond ? `${pl.cond} needing an approval` : '', pl.weak ? `${pl.weak} that often cannot pay the asking rent` : ''].filter(Boolean);
+    const flags = pl => [pl.miss ? `${pl.miss} storefront${pl.miss > 1 ? 's' : ''} left empty` : '', pl.noest ? `${pl.noest} use${pl.noest > 1 ? 's' : ''} with no rent figure, not in the total` : '', pl.thin ? `${pl.thin} use${pl.thin > 1 ? 's' : ''} on thin rent evidence` : '', pl.cond ? `${pl.cond} needing an approval` : '', pl.weak ? `${pl.weak} that do not pass the affordability check` : ''].filter(Boolean);
     tiles.innerHTML = t1 + `
-      <div class="tile"><span class="k">Rent the uses could support</span><span class="v">${kusd(cur.tot)}</span><span class="s">a year, the ${cur.n} sheets added up; range ${kusd(cur.q[0])}–${kusd(cur.q[2])}. A planning figure, not what a building is worth.</span></div>
-      <div class="tile"><span class="k">Fit, on average</span><span class="v">${Math.round(cur.fit * 100)}<span style="font-size:18px;color:var(--ink-2)"> /100</span></span><span class="s">how well each use suits its building, block and neighbours</span></div>
-      <div class="tile"><span class="k">Businesses under rent pressure</span><span class="v">${prc ? prc.n : 0}</span><span class="s">${prc && prc.n ? `already trading beside the new uses${prc.legacy ? `, ${prc.legacy} of them long-standing` : ''}; see Block by block` : 'none of the businesses already trading on these block sides'}</span></div>`;
+      <div class="tile"><span class="k">Rent at asking levels, low case</span><span class="v">${kusd(cur.q[0])}</span><span class="s">a year, for the ${cur.n - cur.noest} sheets with a rent figure, on ground-floor areas that are estimates; mid case ${kusd(cur.tot)}, high ${kusd(cur.q[2])}. ${D.backtest2 && D.backtest2.decision && !D.backtest2.decision.passes ? 'Under review: the back-test did not pass, and what that means for this total is being decided with the sponsor. ' : ''}A planning figure, not what a building is worth.</span></div>
+      <div class="tile"><span class="k">Score, on average</span><span class="v">${Math.round(cur.fit * 100)}<span style="font-size:18px;color:var(--ink-2)"> /100</span></span><span class="s">how well each use suits its building, block and neighbours</span></div>
+      <div class="tile"><span class="k">Rent pressure watch list</span><span class="v">${prc ? prc.n : 0}</span><span class="s">${prc && prc.n ? `businesses and institutions next door to a storefront in the plan${prc.legacy ? `, ${prc.legacy} of them long-standing` : ''}; see Block by block` : 'no business trades next door to a storefront in the plan'}</span></div>`;
     document.querySelectorAll('#plmode button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.pm === planBase); if (b.dataset.pm === 'bal') b.hidden = !RK.plans.some(pl => pl.id === 'bal'); });
     const mixOf = a => { const c = {}; Object.values(a).forEach(fid => { const n = FM[fid].name; c[n] = (c[n] || 0) + 1; }); return Object.entries(c).sort((x, y) => y[1] - x[1]).map(([n, k]) => `${k} ${esc(n.toLowerCase())}`).join(', '); };
     const g = RK.gap, pctg = g.b ? Math.round(1000 * g.g / g.b) / 10 : 100;
     const shown = RK.plans.filter(pl => !pl.extra || pl.current).concat(RK.plans.filter(pl => pl.extra && !pl.current));
     const wasOpen = !!(el2.querySelector('details') && el2.querySelector('details').open);
     el2.innerHTML = `<h3>Compare the plans</h3>
-      <div class="tblx"><table class="btt blk"><thead><tr><th>Plan</th><th>Uses</th><th>Fit, average</th><th>Rent the uses could support a year</th><th>Businesses under rent pressure</th><th class="xcol">Highest in</th><th class="xcol">Neighbour effects</th><th class="noprint"></th></tr></thead><tbody>
+      <div class="tblx"><table class="btt blk"><thead><tr><th>Plan</th><th>Uses</th><th>Score, average</th><th>Rent at asking levels a year: low case (mid, high)</th><th>On the rent pressure watch list</th><th class="xcol">Highest in</th><th class="xcol">Neighbour effects</th><th class="noprint"></th></tr></thead><tbody>
       ${shown.map(pl => { const z = pressureOf(pl.a), fl = flags(pl); return `<tr class="${pl.current ? 'cur' : ''}${pl.extra && !pl.current ? ' xcol' : ''}"><th scope="row">${esc(pl.name)}<div class="small" style="font-weight:400">${esc(pl.why)}</div></th>
         <td>${mixOf(pl.a)}${fl.length ? `<div class="small">${fl.join(' · ')}</div>` : ''}</td>
-        <td class="num">${Math.round(pl.fit * 100)}</td><td class="num">${kusd(pl.tot)} <span class="small">(${kusd(pl.q[0])}–${kusd(pl.q[2])})</span></td>
+        <td class="num">${Math.round(pl.fit * 100)}</td><td class="num">${kusd(pl.q[0])} <span class="small">(${kusd(pl.tot)}, ${kusd(pl.q[2])})</span></td>
         <td class="num">${z ? `${z.n}${z.legacy ? ` <span class="small">(${z.legacy} long-standing)</span>` : ''}` : '—'}</td>
         <td class="num xcol">${pctR(pl.pbest)}</td><td class="num xcol">${pl.credit >= 0 ? '+' : '−'}${Math.abs(Math.round(pl.credit * 100))}%</td>
         <td class="noprint">${pl.current ? '<span class="small">shown</span>' : `<button type="button" class="cx-tab" data-apply="${esc(pl.id)}" aria-label="Show the plan called ${esc(pl.name)}">Show</button>`}</td></tr>`; }).join('')}
       </tbody></table></div>
       <details class="noprint"><summary class="small">How the plans are calculated, and the settings behind them</summary><div class="wbox" style="margin-top:8px">
-        <div class="ctl" style="flex-wrap:wrap;gap:8px"><span>Plan for</span><div class="seg" role="group" aria-label="How cautious the plan search is">${[[0, 'a typical year'], [0.5, 'a cautious year'], [1, 'a bad year']].map(([v, l]) => `<button type="button" data-cau="${v}" aria-pressed="${Math.abs(CAUTION - v) < 0.01}">${l}</button>`).join('')}</div></div>
+        <div class="ctl" style="flex-wrap:wrap;gap:8px"><span>Plan for</span><div class="seg" role="group" aria-label="How cautious the plan search is">${[[0, 'the mid case'], [0.5, 'halfway'], [1, 'the low case']].map(([v, l]) => `<button type="button" data-cau="${v}" aria-pressed="${Math.abs(CAUTION - v) < 0.01}">${l}</button>`).join('')}</div></div>
         <div class="wrow"><label for="hair">Same use nearby</label><input type="range" id="hair" min="0" max="30" step="5" value="${Math.round(HAIR * 100)}"><span class="n">−${Math.round(HAIR * 100)}%</span></div>
         <div class="wrow"><label for="upl">Neighbour pull</label><input type="range" id="upl" min="0" max="10" step="1" value="${Math.round(UPLIFT * 100)}"><span class="n">${Math.round(UPLIFT * 100)}%</span></div>
-        <p class="small" style="margin:0"><b>Highest score</b> gives each storefront its highest-scoring permitted use, best storefront first; after each placement that use scores lower on the same block side, and the placed use becomes a neighbour of the next storefront. A use that would be the fourth of its kind on a block side is passed over. <b>Highest rent</b> searches for the mix that could support the most rent in a typical year (the median), a bad year (the low case) or halfway between (cautious, the default). Same use nearby: each use of the same kind beyond the first on a block side (the second for food and retail, which cluster well) cuts sales and rent by this much. No block side gets more than three of one kind of use; a storefront can be left empty if every use would break that. Neighbour pull: each complementary next-door use adds this much, each conflicting or vacant one takes it away (across the street counts half; at most ±2 steps). Each sheet's figure includes these effects and says so, which is why it can differ from the same use on the Buildings and Money pages. A plan's total is its sheets added up; the range comes from ${fmt(PLN.draws || 2000)} scenarios in which the corridor's rent level and sales level move together across all buildings (half of each building's uncertainty is shared).</p>
+        <p class="small" style="margin:0"><b>Highest score</b> gives each storefront its highest-scoring permitted use, best storefront first; after each placement that use scores lower on the same block side, and the placed use becomes a neighbour of the next storefront. A use that would be the fourth of its kind on a block side is passed over. <b>Highest rent</b> searches for the mix with the most rent at asking levels in the mid case, the low case or halfway between (the default). Every use is priced on the same basis, what similar space is listed for, so plans differ little in rent, and mostly through floor area, approvals and neighbours. A use with fewer than three listings is not ranked by money. Same use nearby: each use of the same kind beyond the first on a block side (the second for food and retail, which cluster well) cuts sales and rent by this much. No block side gets more than three of one kind of use; a storefront can be left empty if every use would break that. Neighbour pull: each complementary next-door use adds this much, each conflicting or vacant one takes it away (across the street counts half; at most ±2 steps). Each sheet's figure includes these effects and says so, which is why it can differ from the same use on the Buildings and Money pages. A plan's total is its sheets added up; the range comes from ${fmt(PLN.draws || 2000)} scenarios in which the corridor's rent level and sales level move together across all buildings (half of each building's uncertainty is shared).</p>
         ${RK.dropped ? `<p class="small" style="margin:0">The balanced search (fit and rent together) is not shown: ${esc(RK.dropped.name.toLowerCase())} beats it on both.</p>` : ''}
-        <p class="small" style="margin:0">Search check: one-at-a-time placement with swaps reached ${pctg}% of the best plan found by trying every combination of each storefront's top ${g.Ks.length ? (Math.min(...g.Ks) === Math.max(...g.Ks) ? Math.min(...g.Ks) : Math.min(...g.Ks) + ' to ' + Math.max(...g.Ks)) : ''} uses${g.cert ? '' : ` (${esc(g.big.join('; '))}: too many combinations to check in full)`}. Businesses under rent pressure: those already trading on the same block sides whose kind of business typically supports at least ${Math.round(PRESS_GAP * 100)}% less rent than the plan's new uses there; a flag for the conversation with owners, not a prediction. With "Show details" on: how often each plan comes out highest, the share of its rent that comes from neighbour effects, and the search's runners-up.</p></div></details>`;
+        <p class="small" style="margin:0">Search check: one-at-a-time placement with swaps reached ${pctg}% of the best plan found by trying every combination of each storefront's top ${g.Ks.length ? (Math.min(...g.Ks) === Math.max(...g.Ks) ? Math.min(...g.Ks) : Math.min(...g.Ks) + ' to ' + Math.max(...g.Ks)) : ''} uses${g.cert ? '' : ` (${esc(g.big.join('; '))}: too many combinations to check in full)`}. Rent pressure watch list: the businesses and institutions next door to a storefront in the plan (houses are left out). It is a list for the conversation with owners, not a prediction: the page does not know who rents and who owns, and it shows no rent figure for a building in use. An earlier version of this flag compared modelled rents and could never switch on. With "Show details" on: how often each plan comes out highest, the share of its rent that comes from neighbour effects, and the search's runners-up.</p></div></details>`;
     if (wasOpen) el2.querySelector('details').open = true;
     el2.querySelectorAll('[data-apply]').forEach(b => b.onclick = () => {
       const pl = RK.byId[b.dataset.apply] || RK.plans.find(x => x.id === b.dataset.apply); if (!pl) return;
@@ -2040,8 +2031,8 @@ details.vacbox > summary .small { font-weight: 400; }
   function drawRoad() {
     const E = [
       ['done', 'What was it?', 'A sourced use timeline for every parcel.', 'Done for the 69 frontage parcels'],
-      ['demo', 'What could it become?', 'Candidate uses with their evidence: heritage, rules, saturation, community, neighbours, precedents.', 'Score v0.4 on this page, with comparison and feedback'],
-      ['demo', 'What would it earn?', 'Rent and revenue range for each use, from comps, with the rent each use could support.', 'Comps engine v1 on this page: 58 listings, 192 benchmarks, 45 operators; a rent range and a chance of paying it for each use; the same figures for any one building at its own size; eight benchmark neighbourhoods'],
+      ['demo', 'What could it become?', 'Candidate uses with their evidence: heritage, rules, saturation, community, neighbours, precedents.', 'Score v0.5 on this page, for the empty storefronts, with comparison and feedback'],
+      ['demo', 'What would it earn?', 'Rent range for each use, from comps, with a check on whether the use could afford it.', 'Comps engine v1.1 on this page: 58 listings, 192 benchmarks, 45 operators; a rent range on one basis and an affordability check for each use; the same figures for any one building at its own size; eight benchmark neighbourhoods'],
       ['demo', 'Does the mix work as a block?', 'A use plan for a block or a sponsor assemblage, under a saturation limit.', 'Plan v2 on this page: a sheet for each empty storefront with its use, reasons, rent and risks; a map; a block-by-block check; three plans compared; the list of empty storefronts follows the sponsor\'s November audit and can be changed; print and CSV'],
       ['demo', 'Who is it for?', 'The customer groups that would use, lease or buy each building, their obstacles and the programmes that help.', 'Seven groups on the Who it is for page; each plan sheet names the groups its use is for'],
       ['demo', 'How far can it be trusted?', 'Validation report and a model card that says where not to use it.', 'Back-test v2, corrected on 17 Nov 2026 for a leak: it does not pass the agreed rule on Greenmount blocks the model had not seen (p = 0.055; 0.023 before the fix); four blind reference timelines next']];
@@ -2049,16 +2040,16 @@ details.vacbox > summary .small { font-weight: 400; }
       <div class="end" style="margin-top:12px">${E.map(([s, q, d, n]) => `<div class="endc"><span class="st ${s}">${s === 'done' ? 'done' : s === 'demo' ? 'working draft' : 'next'}</span><div class="q">${esc(q)}</div><div>${esc(d)}</div><div class="small">${esc(n)}</div></div>`).join('')}</div>`;
     const M = [
       ['past', '4 Nov 2026', 'Midterm', 'Midterm Progress Report submitted with the signed Client Agreement'],
-      ['now', '10 Nov 2026', 'Now', 'Timelines for 69 parcels; score v0.4 with sourced sizes and the weights agreed with the sponsor; comps engine v1 with typical units and total rents; a plan with one sheet per empty storefront, compared on fit, rent and rent pressure; back-test v2 on blocks not seen; comps at three levels (buildings, streets, neighbourhoods) with a displacement rubric; concepts for three buildings'],
+      ['now', '18 Nov 2026', 'Now', 'Timelines for 69 parcels. After the sponsor review of 17 Nov: candidate uses with their evidence for the 24 empty storefronts and none for buildings in use; score v0.5, which leaves the business there today out of the history; comps engine v1.1 on one rent basis, with ground-floor estimates; back-test v2 corrected for a leak, which does not pass the agreed rule; nothing checked by a second person yet'],
       ['', 'Dec 2026', 'End of fall term', 'Four blind timelines and extractor precision; candidate uses with their evidence for each empty storefront, and no other use shown for a building in use; comps engine v1.1 (calls for the unlisted Greenmount rents); generator v1 with building-design match; the 97 focus-area parcels'],
       ['', 'Mar 2027', 'Spring validation', 'Back-test repeated on four blind reference timelines; weight sensitivity; demand data if feasible; optimiser v1 for a sponsor-named assemblage'],
       ['', 'May 2027', 'Final', 'Pilot in the Property Dossier; model card and guardrails; data contract; report, community brief, CUSP showcase']];
     document.getElementById('miles').innerHTML = M.map(([c, d, t, x]) => `<div class="mile ${c}"><span class="d">${esc(d)}</span><span class="t">${esc(t)}</span><span>${esc(x)}</span></div>`).join('');
     const R = [
       ['Use-history timelines', 'done', '69 frontage parcels, 619 spans, 8 kinds of source', 'Blind references; fix the summary rows; side streets', 'Whole corridor, with its gap map'],
-      ['Candidate-use generator', 'demo', 'Score v0.4: heritage, rules, saturation, size, community, neighbours, precedents, feedback; four weight presets and a label for how firm each leading candidate is; default weights agreed with the sponsor on 9 Nov 2026', 'A short resident survey to test the community layer', 'Generator v1 with documented weights'],
+      ['Candidate-use generator', 'demo', 'Score v0.5: heritage, rules, saturation, size, community, neighbours, precedents, feedback; four weight presets and a label for how firm each leading candidate is; default weights agreed with the sponsor on 9 Nov 2026', 'A short resident survey to test the community layer', 'Generator v1 with documented weights'],
       ['Customer matching', 'demo', 'Seven customer groups with ranked obstacles and programmes; buildings ranked by fit', 'Interviews with 5-10 businesses per group; an intake form for both sides', 'Matching with tracked 12, 24 and 36-month survival against the BLS benchmark (about 68% at 3 years)'],
-      ['Comps engine', 'demo', 'Engine v1: rent and revenue ranges for 14 uses, held-out check, other cities side by side; typical units and total rents; eight benchmark neighbourhoods on public rents and vacancy', 'Calls for the Greenmount rents listed as "contact for pricing"; Census data for catchment spending', 'Comps library, engine and model card'],
+      ['Comps engine', 'demo', 'Engine v1.1: rent ranges for 13 uses on one basis, an affordability check, held-out check, other cities side by side; typical units and total rents; eight benchmark neighbourhoods on public rents and vacancy', 'Calls for the Greenmount rents listed as "contact for pricing"; Census data for catchment spending', 'Comps library, engine and model card'],
       ['Assemblage optimiser', 'demo', 'Plan v2: one sheet per empty storefront (use, reasons, rent, risks), a map and a block-by-block check; best-fit, highest-rent and balanced plans compared, with a search check and a rent-pressure flag for businesses already trading', 'A sponsor-named assemblage; owners who opt in; content uses kept apart', 'Plan for a sponsor-named assemblage'],
       ['Validation', 'demo', 'Back-test v2: run on 52 Greenmount parcels outside the frontage (p = 0.055 after a leak was fixed on 17 Nov 2026; 0.023 before); case statuses checked against 2025-26 sources; decision rule agreed with the sponsor on 9 Nov 2026', 'Four blind timelines', 'Validation report'],
       ['Pilot and handoff', 'demo', 'This page', 'Settle with the sponsor which storefronts are empty; agree the hand-off format', 'Property Dossier pilot, model card, data contract, report']];
@@ -2143,9 +2134,9 @@ details.vacbox > summary .small { font-weight: 400; }
       ${tr('Precedents', r => `${n100(r.pr.v)} ${r.pr.hits.length} of 8 similar cases`)}
       ${tr('Best matching case', best)}
       ${CO ? (() => { const E = r => earn(p, r.f), sm = smaaOf(p), b1 = r => { const x = sm && sm.rows.find(y => y.r.f.id === r.f.id); return x ? pctR(x.b1) + ' of scenarios' : '—'; };
-        return tr('Typical asking rent /sq ft', r => E(r) ? rng(E(r).typ) : 'not estimated')
-          + tr('Revenue /yr', r => E(r) && E(r).rev ? rng(E(r).rev, kusd) : (E(r) ? 'no sales benchmark' : '—'))
-          + tr('Rent it could support /yr', r => E(r) ? rng(E(r).ann, kusd) + (E(r).pay != null ? `<div class="small">${payWord(E(r).pay)} (${pctR(E(r).pay)})</div>` : '') + (E(r).rankable ? '' : '<div class="small">too little evidence to rank by money</div>') : '—')
+        return tr('Asking rent /sq ft', r => E(r) ? rng(E(r).typ) : 'no rent figure')
+          + tr('Sales /yr: mid scenario (low–high)', r => E(r) && E(r).rev ? rng(E(r).rev, kusd) : (E(r) ? 'no sales figure' : '—'))
+          + tr('Rent at asking levels /yr', r => E(r) ? `${kusd(E(r).ann[0])} in the low case <span class="small">(mid ${kusd(E(r).ann[1])}, high ${kusd(E(r).ann[2])})</span><div class="small">affordability check ${E(r).aff ? esc(affWord(E(r).aff)) : 'not made: no sales figure'}</div>` + (E(r).rankable ? '' : '<div class="small">fewer than three listings: not ranked by money</div>') : '—')
           + tr('Comes first', b1); })() : ''}
       ${tr('Zoning', r => esc(ZTXT[r.f.zs] || r.f.zs) + (r.f.urp ? '; barred by the urban renewal plan' : ''))}
       ${tr('Multipliers', r => [r.pol < 1 ? `conditional ×${r.pol}` : '', r.avm < 1 ? `objection ×${r.avm}` : '', r.fbm !== 1 ? `feedback ×${r.fbm.toFixed(2)}` : ''].filter(Boolean).join(', ') || 'none')}

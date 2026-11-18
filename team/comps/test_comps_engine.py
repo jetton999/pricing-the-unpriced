@@ -118,6 +118,56 @@ class TestModel(unittest.TestCase):
         self.assertLessEqual(h['nominal_ci95'][0], h['nominal_cover'])
 
 
+class TestOneBasis(unittest.TestCase):
+    """Engine v1.1, after the sponsor's review of 17 November 2026 (findings D1, D2, D3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = jload()
+        cls.fmts = {f: r for f, r in cls.d['formats'].items() if 'not_estimated' not in r}
+
+    def test_corridor_rule_order(self):
+        # "Harford Rd, 3500 block (21218, east of Waverly)" is Charles Village: the most specific rule comes first
+        inp = E.Inputs(E.load_inputs())
+        self.assertEqual(inp.corridor('Harford Rd, 3500 block (21218, east of Waverly)'), 'charles_village')
+        self.assertEqual(inp.corridor('Greenmount Ave, Waverly (3100 block)'), 'waverly')
+        for d in E.rent_rows(inp):
+            if d['grp'] == 'waverly':
+                self.assertNotIn('harford', d['corridor'].lower(), d['id'])
+
+    def test_the_rent_figure_is_the_listing_route_for_every_use(self):
+        for f, r in self.fmts.items():
+            if r['A']:
+                self.assertEqual(r['typical'], r['A']['q'], f)
+                self.assertEqual(r['supportable'], r['A']['q'], f)   # no cut for uses that also have a sales figure
+            else:
+                self.assertIsNone(r['typical'], f)                   # no listings, no rent figure
+                self.assertIsNone(r['supportable'], f)
+                self.assertFalse(r['rankable'], f)
+
+    def test_money_ranking_needs_three_listings(self):
+        for f, r in self.fmts.items():
+            self.assertEqual(r['rankable'], bool(r['A']) and r['n_listings'] >= 3, f)
+
+    def test_affordability_is_a_check_not_a_probability(self):
+        for f, r in self.fmts.items():
+            self.assertNotIn('can_pay', r, f)
+            a = r['afford']
+            if not (r['A'] and r['B']):
+                self.assertIsNone(a, f)
+                continue
+            self.assertEqual(a['passes'], a['can'][1] >= a['ask'], f)
+            self.assertEqual(a['passes'], a['covers'][1], f)
+            self.assertEqual(a['covers'], sorted(a['covers']), f)    # a higher sales scenario never covers less
+            self.assertEqual(a['passes'], a['gap'] >= 0, f)
+
+    def test_sales_figures_are_labelled_as_scenarios(self):
+        for f, r in self.fmts.items():
+            for t in (r['B'] or {}).get('trail', []):
+                self.assertIn(t['point'], ('Low', 'Mid', 'High'), f)
+        self.assertNotRegex(json.dumps(self.d['sensitivity']), r'P10|P50|P90')
+
+
 class TestWords(unittest.TestCase):
     def test_no_guardrail_words_in_outputs(self):
         d = jload()

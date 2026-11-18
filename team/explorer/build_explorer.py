@@ -245,6 +245,56 @@ for q in data['props']:
                       permits=int(g.get('active_permit_count') or 0), receiv=g.get('receivership_status', ''),
                       taxcert=g.get('tax_certificate_active', '') == 'true', owner=OWNER_KIND(g.get('owner_name', '')),
                       walk=q['sponsor'])
+    try:
+        q['storeys'] = float((r or {}).get('stories') or 0) or None
+    except ValueError:
+        q['storeys'] = None
+
+# ---- ground-floor area (sponsor review of 17 Nov 2026, C4). The export gives whole-building floor area only, and
+# rent for a storefront use is paid on the ground floor. Until the team measures each ground floor, the page uses an
+# estimate: whole-building area divided by the storeys in the National Register inventory, and never more than the lot.
+# team/evidence/ground_floor_areas.csv lists every parcel with that estimate; a measured area entered there replaces it.
+import math  # noqa: E402
+
+
+def lot_sqft(ring):
+    if not ring:
+        return None
+    lat0 = sum(y for _, y in ring) / len(ring)
+    kx, ky = 111320 * math.cos(math.radians(lat0)), 110540      # metres per degree
+    pts = [(x * kx, y * ky) for x, y in ring]
+    a = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    return abs(a) / 2 * 10.7639
+
+
+GF_PATH = os.path.join(REPO, 'team', 'evidence', 'ground_floor_areas.csv')
+GF_COLS = ['property_id', 'address', 'structure_sqft', 'storeys_nr_inventory', 'lot_sqft', 'estimate_sqft', 'estimate_basis',
+           'measured_sqft', 'measured_source', 'measured_by', 'measured_on']
+gf_kept = {r['property_id']: r for r in rd(GF_PATH)} if os.path.exists(GF_PATH) else {}
+gf_rows = []
+for q in data['props']:
+    sq, st, lot = (int(q['sqft']) if q['sqft'] else None), q.pop('storeys'), lot_sqft(q['ring'])
+    est, basis = None, 'no floor area in the export'
+    if sq:
+        est = sq / st if st else float(sq)
+        basis = (f'whole building {sq:,} sq ft over {st:g} storey{"s" if st != 1 else ""} (National Register inventory)' if st
+                 else f'whole building {sq:,} sq ft; storeys not on record')
+        if lot and est > lot:
+            est, basis = lot, basis + f', capped at the lot ({lot:,.0f} sq ft)'
+        est = int(round(est / 10.0)) * 10
+    kept = gf_kept.get(q['id'], {})
+    meas = (kept.get('measured_sqft') or '').strip()
+    if meas:
+        q['gf'], q['gfb'], q['gfm'] = int(float(meas)), 'measured: ' + (kept.get('measured_source') or 'source not entered'), True
+    else:
+        q['gf'], q['gfb'], q['gfm'] = est, 'estimate: ' + basis, False
+    gf_rows.append(dict(property_id=q['id'], address=q['address'] + ' Greenmount Ave', structure_sqft=sq or '', storeys_nr_inventory=f'{st:g}' if st else '',
+                        lot_sqft=f'{lot:.0f}' if lot else '', estimate_sqft=est or '', estimate_basis=basis, measured_sqft=meas,
+                        measured_source=kept.get('measured_source', ''), measured_by=kept.get('measured_by', ''), measured_on=kept.get('measured_on', '')))
+with open(GF_PATH, 'w', encoding='utf-8', newline='') as fh:
+    w = csv.DictWriter(fh, fieldnames=GF_COLS, lineterminator='\n')
+    w.writeheader()
+    w.writerows(gf_rows)
 by_side = collections.defaultdict(list)
 for q in data['props']:
     by_side[q['side']].append(q)

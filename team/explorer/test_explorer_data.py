@@ -212,17 +212,13 @@ class TestNeighbourhoods(unittest.TestCase):
                 self.assertAlmostEqual(r['nnn_equiv'], v - loads[r['lease_type']], places=2, msg=n['id'])
                 self.assertIn(r['kind'], ('listing', 'rent being paid'), n['id'])
 
-    def test_waverly_vacancy_is_the_sponsors_count(self):
-        import csv
-        with open(os.path.join(REPO, 'storefront_assessments.csv'), encoding='utf-8-sig') as fh:
-            rows = list(csv.DictReader(fh))
-        ids = {p['id'] for p in _page_data()['props']}
-        fr = [r for r in rows if r['property_id'] in ids]
-        vac = sum(r['status'] in ('vacant_storefront', 'listed_likely_dead') for r in fr)
-        occ = sum(r['status'] in ('open_active', 'office_industrial', 'institution') for r in fr)
+    def test_one_count_of_empty_storefronts(self):
+        # the Comps tab and the plan give the same number: the tenant list as built (the sponsor's November audit)
+        props = _page_data()['props']
+        vac = sum(p['availability'] == 'available now' for p in props)
         v = self.d['rows'][0]['retail_vacancy'][0]
-        self.assertEqual(v['count_note'], f"{vac} of {vac + occ} storefront parcels vacant")
-        self.assertAlmostEqual(v['value_pct'], round(100 * vac / (vac + occ), 1))
+        self.assertTrue(v['count_note'].startswith(f"{vac} of "), v['count_note'])
+        self.assertIn(f"{vac} of ", {x['k']: x['t'] for x in self.d['compare']}['Vacancy'])
 
     def test_comparison_quotes_the_rows(self):
         c = {x['k']: x['t'] for x in self.d['compare']}
@@ -230,6 +226,83 @@ class TestNeighbourhoods(unittest.TestCase):
         self.assertIn(f"${w['rent_median']:,.0f} per sq ft", c['Rent'])
         for n in self.d['rows'][1:]:
             self.assertIn(f"{n['short']} {n['calc']['rent_x_waverly']:.1f}", c['Rent'])
+
+
+class TestReviewFixes(unittest.TestCase):
+    """What the sponsor's review of 17 November 2026 asked the page to stop doing (findings C2 to C6, D6, F1, F2).
+    The score and the plan run in the browser, so these check the page data and the page source, not the ranking."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = _page_data()
+        cls.props = cls.d['props']
+        cls.src = {}
+        for name in ('template.html', 'build_explorer.py', 'extras.py', 'concepts.json', 'library.json', 'index.html'):
+            with open(os.path.join(HERE, name), encoding='utf-8') as fh:
+                cls.src[name] = fh.read()
+
+    def test_empty_storefronts_follow_the_audit(self):
+        empty = [p for p in self.props if p['availability'] == 'available now']
+        self.assertEqual(len(empty), 24)
+        house = {p['address']: p['availability'] for p in self.props}
+        self.assertEqual(house['2936'], 'house')                     # a vacant house is not an empty storefront
+        self.assertTrue({'2942', '3211'} <= {p['address'] for p in empty})   # added by the sponsor on 17 November
+
+    def test_one_store_counts_once(self):
+        by = {p['address']: p for p in self.props}
+        self.assertEqual(by['3133']['dup'], by['3127']['id'])
+        self.assertEqual(by['3127']['dup'], '')
+
+    def test_todays_tenant_is_not_heritage(self):
+        import csv
+        with open(os.path.join(REPO, 'team', 'extractor', 'out', 'evidence.csv'), encoding='utf-8-sig') as fh:
+            ev = list(csv.DictReader(fh))
+        hist, cur = {}, {}
+        for e in ev:
+            if not (e['use_category'] and e['year']) or e['use_subcategory'] == 'store building (generic)':
+                continue
+            (cur if e['source'].split(':')[0] == 'current_2026' else hist).setdefault(e['property_id'], set()).add(e['use_category'])
+        only_today = 0
+        for p in self.props:
+            self.assertEqual(set(p['h']), hist.get(p['id'], set()) - {'vacant'}, p['address'])
+            only_today += bool(cur.get(p['id'], set()) - hist.get(p['id'], set()) - {'vacant'})
+        self.assertGreater(only_today, 0)    # some parcels do have a use today that their history does not: the test bites
+
+    def test_no_early_benchmark_strings(self):
+        self.assertNotIn('BENCH', self.src['build_explorer.py'])
+        self.assertFalse(any('econ' in p for p in self.props))
+        self.assertNotIn('CAFE-04', self.src['index.html'])
+
+    def test_ground_floor_area(self):
+        import csv
+        with open(os.path.join(REPO, 'team', 'evidence', 'ground_floor_areas.csv'), encoding='utf-8') as fh:
+            sheet = {r['property_id']: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(sheet), {p['id'] for p in self.props})
+        for p in self.props:
+            if p['sqft']:
+                self.assertTrue(0 < p['gf'] <= int(p['sqft']) + 5, p['address'])    # never more than the whole building
+                self.assertTrue(p['gfb'].startswith(('estimate: ', 'measured: ')), p['address'])
+                self.assertEqual(p['gfm'], bool(sheet[p['id']]['measured_sqft']), p['address'])
+
+    def test_no_statement_about_the_sponsors_holdings_or_private_data(self):
+        pat = re.compile(r"sponsor's LLC|sponsor-linked|lease-to-own|\bNDA\b|2731 Greenmount|sponsor notes|Sponsor walk-through|private_calibration", re.I)
+        for name, text in self.src.items():
+            self.assertEqual(pat.findall(text), [], name)
+
+    def test_rules_cite_the_plan(self):
+        t = self.src['template.html'] + self.src['build_explorer.py']
+        self.assertIn('Ordinance 1029', t)
+        self.assertIn('not legal advice', t)
+        self.assertNotIn('could not be verified', self.src['library.json'])
+
+    def test_page_words(self):
+        t = self.src['template.html']
+        for gone in ('Chance it can pay', 'chance a business of this kind can pay', 'could support <b>', 'If this space ever came free',
+                     'Best fit', 'recommended use for each', 'PRESS_GAP'):
+            self.assertNotIn(gone, t, gone)
+        for kept in ('Candidate uses, with the evidence for each', 'no other use, no rent figure and no cost figure', 'What each input changes',
+                     'Rent pressure watch', 'in the low case'):
+            self.assertIn(kept, t, kept)
 
 
 if __name__ == '__main__':

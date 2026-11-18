@@ -1,4 +1,4 @@
-"""Comps engine v1: rent and revenue ranges for each ground-floor use on the Greenmount frontage (Idea 1).
+"""Comps engine v1.1: rent and revenue ranges for each ground-floor use on the Greenmount frontage (Idea 1).
 
 Run from anywhere (standard library only):   python3 team/comps/comps_engine.py
 Inputs beside this script:  library/rents.csv, library/benchmarks.csv, library/operators.csv,
@@ -9,11 +9,14 @@ What it computes (MODEL_CARD.md explains why each method was chosen and what was
   1. Listing route. Asking rents made triple-net equivalent, logged, pooled by corridor with empirical Bayes
      (each corridor's mean pulled toward its city's mean, more strongly the fewer rows it has), plus a shrunk
      multiplier per format. The 80% range is widened until it covers 80% of listings held out by source.
-  2. Affordability route. Sales per sq ft (benchmark rows, in 2025 dollars) x the share of sales the format
-     usually spends on rent - the parcel's taxes and insurance.
-  3. Typical rent = a mixture of the two routes, weighted n/(n+3) toward the listings.
+  2. Affordability check. Sales per sq ft in a low, a mid and a high scenario (benchmark rows, in 2025 dollars)
+     x the share of sales the format usually spends on rent - the parcel's taxes and insurance.
+  3. One basis for every use (v1.1, after the sponsor's review of 17 November 2026): the rent figure is the
+     listing route, for every use. Affordability is a check beside it, pass or fail: does the mid sales scenario
+     cover the mid asking rent? It no longer changes the rent figure. v1 took the lower of the two routes, which
+     cut the uses that had both (cafe, shop) and left the uses that had one untouched, so the money ranking was
+     an artefact of which uses had a sales figure. A use with no listings gets no rent figure and is not ranked.
      Revenue = sales per sq ft x usable floor area.
-     Supportable rent (what the explorer ranks with) = the lower of the listing rent and what the use can afford.
   4. Checks: held-out coverage, interval score against a naive range, a Baltimore-only check, sensitivity
      reruns, a cross-city comparison with price-level factors, and operators' figures against the ranges.
 """
@@ -310,12 +313,12 @@ def bisect(cdf, p, hi):
 
 
 class Dist:
-    """One format at one parcel: listing route A, affordability route B, and what follows from them."""
+    """One format at one parcel: the listing route A (the rent figure), the sales scenarios B (the affordability check)."""
 
-    def __init__(self, A, Bp, eti, wA, mult=1.0):
+    def __init__(self, A, Bp, eti, mult=1.0):
         self.A = None if A is None else (A[0] + math.log(mult), A[1])      # (log loc, widened sd)
         self.B = None if Bp is None else dict(Bp, mu=Bp['mu'] + math.log(mult))
-        self.eti, self.wA = eti, wA
+        self.eti = eti
 
     def cdfA(self, x):
         return cdf_ln(x, *self.A)
@@ -336,33 +339,30 @@ class Dist:
         return q_tp(p, b['mu'], b['slo'], b['shi'])
 
     def typical(self, p):
-        """Mixture of the two routes, weight wA on listings."""
-        if self.A and not self.B:
-            return self.qA(p)
-        if self.B and not self.A:
-            return max(0.0, self.qB(p))
-        w = self.wA
-        return bisect(lambda x: w * self.cdfA(x) + (1 - w) * self.cdfB(x), p, 50.0)
+        """The rent figure for the use: the listing route. None when the use has no listings."""
+        return self.qA(p) if self.A else None
 
     def supportable(self, p):
-        """max(0, min(listing rent, affordable rent)); A and B independent within one building."""
-        if self.A and not self.B:
-            return self.qA(p)
-        if self.B and not self.A:
-            return max(0.0, self.qB(p))
-        F = lambda x: 1 - (1 - self.cdfA(x)) * (1 - self.cdfB(x))
-        if F(0.0) >= p:
-            return 0.0
-        return bisect(F, p, 50.0)
+        """The figure the explorer adds up and ranks with. Since v1.1 it is the listing route for every use."""
+        return self.typical(p)
 
-    def can_pay(self, n=400):
-        """P(affordable rent >= listing rent) = E over listing rents m of P(B >= m)."""
+    def afford(self, ps):
+        """Affordability as a check, not a rent: in the low, mid and high sales scenarios (ps), does what a
+        business of this kind could afford cover the mid asking rent? None when either side is missing."""
         if not (self.A and self.B):
             return None
-        return sum(1 - self.cdfB(self.qA((j + 0.5) / n)) for j in range(n)) / n
+        ask = self.qA(0.5)
+        can = [self.qB(p) for p in ps]
+        covers = [c >= ask for c in can]
+        return dict(ask=r2(ask), can=[r2(max(0.0, c)) for c in can], covers=covers, passes=covers[1], gap=r4(can[1] / ask - 1))
 
 
 # ---------------------------------------------------------------- affordability route inputs
+# The three sales figures of a use are scenarios, not percentiles of a sample: they come from trade surveys, a
+# webinar deck and Census receipts divided by an assumed floor area (review D3). They are labelled low, mid and high.
+SCEN = {'p10': 'Low', 'p50': 'Mid', 'p90': 'High'}
+
+
 def route_b_params(inp, sigma_default=None):
     cfg = inp.cfg['route_b']
     loc = inp.cfg['local_demand']
@@ -393,7 +393,7 @@ def route_b_params(inp, sigma_default=None):
             k = inp.cpi_factor(pt['year'])
             p50 = pt['v'] * k * lf
             slo = shi = sig
-            trail.append(dict(point='P50', v=pt['v'], year=pt['year'], cpi=k, local=lf, out=p50, rows=pt['rows'], how=pt['how']))
+            trail.append(dict(point='Mid', v=pt['v'], year=pt['year'], cpi=k, local=lf, out=p50, rows=pt['rows'], how=pt['how']))
             spread = 'borrowed'
         else:
             pts = {}
@@ -401,7 +401,7 @@ def route_b_params(inp, sigma_default=None):
                 pt = s[key]
                 k = inp.cpi_factor(pt['year'])
                 pts[key] = pt['v'] * k * lf
-                trail.append(dict(point=key.upper(), v=pt['v'], year=pt['year'], cpi=k, local=lf, out=pts[key], rows=pt['rows'], how=pt['how']))
+                trail.append(dict(point=SCEN[key], v=pt['v'], year=pt['year'], cpi=k, local=lf, out=pts[key], rows=pt['rows'], how=pt['how']))
             p50 = pts['p50']
             slo = (math.log(p50) - math.log(pts['p10'])) / z
             shi = (math.log(pts['p90']) - math.log(p50)) / z
@@ -438,7 +438,6 @@ def build(cfg=None):
     c = ho['widen']
     z = inp.z
     B, sig = route_b_params(inp)
-    k3 = inp.cfg['combine']['prior_rows']
     per, med, other = parcel_tax(inp)
     eti_med = med + other
 
@@ -456,25 +455,20 @@ def build(cfg=None):
     A_w = A_at(m)
     nrows = {f: sum(1 for d in rows if d['fmt'] == BORROW_A.get(f, f)) for f in fmts}
 
-    def wA_of(f):
-        if A_w.get(f) is None:
-            return 0.0
-        if not (B.get(f) or {}).get('applies'):
-            return 1.0
-        return nrows[f] / (nrows[f] + k3)
-
     def dist(f, A=None, eti=None, mult=1.0):
         Bp = B.get(f) if (B.get(f) or {}).get('applies') else None
-        return Dist(A if A is not None else A_w[f], Bp, eti_med if eti is None else eti, wA_of(f), mult)
+        return Dist(A if A is not None else A_w[f], Bp, eti_med if eti is None else eti, mult)
+
+    PS = (inp.alpha / 2, 0.5, 1 - inp.alpha / 2)   # the low, mid and high case
 
     def qs(fn):
-        return [r2(fn(p)) for p in (inp.alpha / 2, 0.5, 1 - inp.alpha / 2)]
+        return [r2(fn(p)) for p in PS]
 
     formats = {}
     for f in fmts:
         d = dist(f)
         Bp = B.get(f) or {}
-        rec = dict(n_listings=nrows[f], wA=r4(wA_of(f)),
+        rec = dict(n_listings=nrows[f],
                    A=None if d.A is None else dict(loc=r4(A_w[f][0]), sd=r4(A_w[f][1]), q=qs(d.qA)),
                    B=None if d.B is None else dict(mu=r4(Bp['mu']), slo=r4(Bp['slo']), shi=r4(Bp['shi']), share=Bp['share'],
                                                    share_low=Bp.get('share_low'), share_high=Bp.get('share_high'), share_rows=Bp['share_rows'],
@@ -482,16 +476,16 @@ def build(cfg=None):
                                                    sales_q=qs(d.qS), q=qs(lambda p: max(0.0, d.qB(p))),
                                                    trail=[dict(t, cpi=r4(t['cpi']), out=r2(t['out'])) for t in Bp['trail']]),
                    B_na=None if Bp.get('applies', False) else Bp.get('why'),
-                   typical=qs(d.typical) if (d.A or d.B) else None,
-                   supportable=qs(d.supportable) if (d.A or d.B) else None,
-                   can_pay=r4(d.can_pay()),
+                   typical=qs(d.typical) if d.A else None,
+                   supportable=qs(d.supportable) if d.A else None,
+                   afford=d.afford(PS),
                    borrowed_from=BORROW_A.get(f) or Bp.get('borrowed_from'),
                    multiplier=None if BORROW_A.get(f, f) not in m['feff'] else dict(
                        raw=r4(math.exp(m['fraw'][BORROW_A.get(f, f)])), shrunk=r4(math.exp(m['feff'][BORROW_A.get(f, f)])),
                        keep=r4(m['fshr'][BORROW_A.get(f, f)])))
         flags = []
         if nrows[f] == 0 and f not in BORROW_A:
-            flags.append('no listings: the range comes from the affordability route only' if d.B else 'no listings and no sales benchmark')
+            flags.append('no listings, so no rent figure: the sales figure is shown for reference and the use is not ranked by money' if d.B else 'no listings and no sales benchmark')
         elif nrows[f] < 3:
             flags.append(f'only {nrows[f]} listing{"s" if nrows[f] != 1 else ""}: the multiplier is mostly pulled back to 1')
         if rec['borrowed_from']:
@@ -504,10 +498,14 @@ def build(cfg=None):
             rec['implied_sales'] = r2(impl)
             if not (lo_s <= impl <= hi_s):
                 flags.append(f'the listing median implies ${impl:,.0f}/sq ft of sales, outside the benchmark range')
-        # enough evidence to rank this use by money: a sales route, or at least three listings
-        rec['rankable'] = bool(d.B) or nrows[f] >= 3
-        if not rec['rankable']:
-            flags.append('not enough evidence to rank it by money (no sales benchmark and fewer than 3 listings)')
+        if rec['afford'] and not rec['afford']['passes']:
+            flags.append('affordability check not passed: in the mid sales scenario a business of this kind does not cover the mid asking rent')
+        if d.A and not d.B:
+            flags.append('affordability not checked: no sales figure for this use')
+        # enough evidence to rank this use by money: at least three listings (its own, or the ones it borrows)
+        rec['rankable'] = bool(d.A) and nrows[f] >= 3
+        if d.A and not rec['rankable']:
+            flags.append('not ranked by money: fewer than 3 listings')
         rec['flags'] = flags
         formats[f] = rec
     for f, why in inp.cfg['not_estimated'].items():
@@ -536,7 +534,9 @@ def build(cfg=None):
         for f in ('cafe', 'shop', 'fitness', 'bike', 'venue'):
             Ao = pa.get('A', {}).get(f)
             d = dist(f, A=tuple(Ao) if Ao else None, eti=eti)
-            examples.append(dict(address=a, fmt=f, typical=qs(d.typical), supportable=qs(d.supportable), can_pay=r4(d.can_pay())))
+            af = d.afford(PS)
+            examples.append(dict(address=a, fmt=f, typical=qs(d.typical) if d.A else None, supportable=qs(d.supportable) if d.A else None,
+                                 afford=None if af is None else af['covers']))
 
     # the trail behind the Waverly mean
     wts = row_weights(m, rows)
@@ -626,25 +626,21 @@ def build(cfg=None):
         sens.append(dict(what='Lease-basis loads (modified gross / gross)', setting=f'${alt["modified gross"]:.0f} / ${alt["gross"]:.0f}',
                          result=f'Waverly shop listing median ${waverly_shop_p50(rent_rows(inp, loads=lo2)):.2f}'))
     sens.append(dict(what='Drop the one in-place lease (R-004, 3217)', setting='dropped', result=f'Waverly shop listing median ${waverly_shop_p50(rent_rows(inp, drop={"R-004"})):.2f}'))
-    for kk in (1, 3, 10):
-        w = nrows['cafe'] / (nrows['cafe'] + kk)
-        d = Dist(A_w['cafe'], B['cafe'], eti_med, w)
-        sens.append(dict(what='Weight on listings, n/(n+k), cafe', setting=f'k = {kk} (weight {w:.2f})', result='typical rent P10/P50/P90 ' + ' / '.join(f'${d.typical(p):.2f}' for p in (0.1, 0.5, 0.9))))
     for sg in (0.3, 0.6):
         Bs, _ = route_b_params(inp, sigma_default=sg)
-        d = Dist(None, Bs['bike'], eti_med, 0.0)
-        sens.append(dict(what='Borrowed sales spread (bike)', setting=f'sigma = {sg}', result='affordable rent P10/P50/P90 ' + ' / '.join(f'${max(0, d.qB(p)):.2f}' for p in (0.1, 0.5, 0.9))))
-    d = Dist(None, B['bike'], eti_med, 0.0)
-    sens.append(dict(what='Borrowed sales spread (bike)', setting=f'sigma = {sig:.3f} (default, from cafe)', result='affordable rent P10/P50/P90 ' + ' / '.join(f'${max(0, d.qB(p)):.2f}' for p in (0.1, 0.5, 0.9))))
+        d = Dist(None, Bs['bike'], eti_med)
+        sens.append(dict(what='Borrowed sales spread (bike)', setting=f'sigma = {sg}', result='affordable rent low/mid/high ' + ' / '.join(f'${max(0, d.qB(p)):.2f}' for p in (0.1, 0.5, 0.9))))
+    d = Dist(None, B['bike'], eti_med)
+    sens.append(dict(what='Borrowed sales spread (bike)', setting=f'sigma = {sig:.3f} (default, from cafe)', result='affordable rent low/mid/high ' + ' / '.join(f'${max(0, d.qB(p)):.2f}' for p in (0.1, 0.5, 0.9))))
     for f in ('cafe', 'shop', 'services', 'fitness'):
         b = B[f]
         for lab in ('share_low', 'share_high'):
             if b.get(lab):
-                d = Dist(None, dict(b, share=b[lab]), eti_med, 0.0)
-                sens.append(dict(what=f'Share of sales spent on rent ({f})', setting=f'{b[lab]:.1%}', result=f'affordable rent median ${max(0, d.qB(0.5)):.2f}'))
+                d = Dist(None, dict(b, share=b[lab]), eti_med)
+                sens.append(dict(what=f'Share of sales spent on rent ({f})', setting=f'{b[lab]:.1%}', result=f'affordable rent, mid scenario ${max(0, d.qB(0.5)):.2f}'))
 
     out = dict(
-        version='comps engine v1',
+        version='comps engine v1.1',
         built_from=dict(rents=len(read_csv('rents.csv')), rows_used=len(rows), sources=ho['sources'], corridors=len(m['n']),
                         benchmarks=len(read_csv('benchmarks.csv')), operators=len(read_csv('operators.csv'))),
         interval=dict(alpha=inp.alpha, z=r4(z), widen=r4(c)),
@@ -653,7 +649,7 @@ def build(cfg=None):
                    city_means={k: r2(math.exp(v)) for k, v in m['mu'].items()},
                    waverly=dict(n=m['n']['waverly'], raw=r2(math.exp(m['raw']['waverly'])), pooled=r2(math.exp(m['post']['waverly'])),
                                 B=r4(m['B']['waverly']), own_share=r4(1 - m['B']['waverly'])),
-                   waverly_trail=trail, sigma_default=r4(sig), prior_rows=k3, eti_median=r4(eti_med), tax_median=r4(med),
+                   waverly_trail=trail, sigma_default=r4(sig), eti_median=r4(eti_med), tax_median=r4(med),
                    pass_through_other=other, baltimore_p90=r2(q_emp([d['nnn'] for d in rows if d['city'] == 'baltimore'], 1 - inp.alpha / 2))),
         formats=formats,
         parcels=parcels,

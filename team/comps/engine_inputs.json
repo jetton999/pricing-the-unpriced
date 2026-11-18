@@ -24,7 +24,7 @@
   "corridors": {
     "about": "Rows are pooled by corridor. The first rule whose text appears in the row's corridor field wins. district_id links to the case library (library.json) where the street is a documented case.",
     "rules": [
-      ["waverly", "waverly"], ["charles village", "charles_village"], ["harford rd, 3500", "charles_village"],
+      ["harford rd, 3500", "charles_village"], ["waverly", "waverly"], ["charles village", "charles_village"],
       ["station north", "midtown"], ["mount vernon", "midtown"], ["greenmount ave, 1800", "midtown"],
       ["hampden", "hampden"], ["hamilton", "hamilton"], ["highlandtown", "eastern"], ["eastern ave", "eastern"],
       ["pigtown", "pigtown"], ["wicomico", "pigtown"], ["fells point", "fells"], ["butcher", "fells"],
@@ -56,10 +56,6 @@
     "about": "Used only to list the nearest listings for a format (distance counts a different family as 0.5).",
     "food": ["cafe", "counter", "foodmaker", "tavern"], "retail": ["shop", "showroom", "bike"], "services": ["services"],
     "assembly": ["fitness", "studio", "venue"], "work": ["office", "workshop", "community"]
-  },
-  "combine": {
-    "prior_rows": 3,
-    "about": "The listing route gets weight n/(n+3), n = the format's number of listings; the affordability route gets the rest. The 3 is team judgement: the affordability route counts as three listings' worth of evidence. The engine reruns with 1 and 10."
   },
   "sigma_default": {
     "about": "When a format's sales benchmark is a single figure, its spread is borrowed from the cafe benchmark (P10 to P90 in logs, divided by 2 × 1.2816). Team judgement; the engine reruns with 0.3 and 0.6.",
