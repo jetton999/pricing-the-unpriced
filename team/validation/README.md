@@ -86,8 +86,13 @@ the ones in use; it shows only that their records look alike.
 
 The back-test asks whether a use on record predicts the use today. This test asks about what the page puts in front
 of a reader, as the sponsor's review asked (finding C2). The plan is `PLAN_retest_candidates.md`. It was committed
-and pushed on its own before any code for the test existed, so its rows, measures and seed could not be chosen after
-seeing a result. It was not lodged with anyone outside the team, so it is a dated plan and not a pre-registration.
+and pushed on its own before any code for the test existed, so the rows, the measures and the comparison that
+decides were fixed before any result was seen.
+
+Said accurately: the plan, the code and the first result all come from one working session on the evening of
+29 November 2026, with AI assistance, and the plan was pushed less than an hour before the first result. It was not
+lodged with anyone outside the team. It is a dated plan and not a pre-registration. The seed of the resampling is
+not in the plan; it is the date of the run.
 
 **How.** For each of the <!--=retest.storefronts-->37<!--/--> storefronts in use (one business in two street numbers counted once), the page hides
 everything it knows about today on that storefront's block side, uses history up to 1960 only, and ranks the uses as
