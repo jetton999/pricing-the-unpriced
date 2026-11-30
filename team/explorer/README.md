@@ -33,7 +33,7 @@ the CSV.
 | Money | **What a space rents for.** The rent level on Waverly's corridor from listed rents, and each empty storefront's rent at its estimated ground floor. The figure is for the space and is the same whatever the use.<br>**Use by use.** The listed rent for each use and a sales check: at typical sales, does a business of this kind cover that rent (covers, does not cover, or too close to call). The check is a flag. It never changes a rent figure and nothing is ranked by it.<br>**Folded.** The full table, the trail from each figure to its source rows, other corridors, the held-out check and what moves the numbers.<br>**Why no dollar figure rests on history.** The rule agreed with the sponsor and the test result. |
 | Who it is for | Seven customer groups: who they are, what they need from a building, what stops them, the programmes that help, and the empty storefronts that fit each group. |
 | Comps | **Three levels.** Buildings like this one (<!--=library.reuse_buildings-->32<!--/--> reuse cases), streets like Greenmount (<!--=library.corridors-->22<!--/--> corridors) and neighbourhoods like Waverly (<!--=library.benchmark_neighbourhoods-->8<!--/--> benchmark neighbourhoods), each with sources. |
-| Evidence and method | **Weights.** One pie that always adds to 100%, and five presets. **How much of each score is the building.** A table of the ranking with the six weights agreed on 9 November, with the heritage weight at zero, with only the firmest records, with today's tenant counted as history, and with the whole building as the size.<br>**Back-test.** The corrected result, kind of use by kind of use, with one parcel left out at a time, and on blocks the model had not seen.<br>**Also:** the extractor check, the rules with their citation, the community and neighbour layers, retail in seven trades, and the known limits. |
+| Evidence and method | **Weights.** One pie that always adds to 100%, and five presets. **How much of each score is the building.** A table of the ranking with the six weights agreed on 9 November, with the heritage weight at zero, with only the firmest records, with today's tenant counted as history, and with the whole building as the size.<br>**Do the candidates include the use that is really there?** The test of the candidates on block sides held out: six rankings on three measures, the comparison with a ranking that has no history and with a plain guess, each with an interval, and the table storefront by storefront.<br>**Back-test.** The corrected result, kind of use by kind of use, with one parcel left out at a time, and on blocks the model had not seen.<br>**Also:** the extractor check, the rules with their citation, the community and neighbour layers, retail in seven trades, and the known limits. |
 | Roadmap | The road to the final deliverable, with what is done and what is not. |
 
 ## The score in one paragraph
@@ -75,6 +75,7 @@ python3 team/explorer/build_explorer.py      # standard library only; writes ind
 python3 team/explorer/page_numbers.py        # needs Playwright for Python; reads the numbers off the built page
 python3 team/numbers_of_record.py            # writes team/NUMBERS.md and fills the figures quoted in the documents
 python3 -m unittest team/explorer/test_explorer_data.py team/explorer/test_page_rules.py team/explorer/test_page_browser.py
+python3 -m unittest team/validation/test_retest_candidates.py    # the test of the candidates, rebuilt outside the page
 ```
 
 | File | What |
@@ -132,8 +133,10 @@ The page lists them under "Evidence and method", and `MODEL_CARD.md` explains th
   (<!--=evidence.share_placed_by_the_next_parcel|pct-->21%<!--/-->) were placed by the next street number, and the extractor has
   found <!--=evidence.extractor_against_hand_timelines.independent.recall-->28<!--/-->% of the reference uses from sources that
   were not used to build the references.
-- **The score has not been tested as a whole.** The back-test asks whether history predicts use. It does not test
-  the candidates the score puts first.
+- **The test of the candidates does not favour them.** On block sides held out (<!--=retest.run_on-->29 November 2026<!--/-->), the test
+  <!--=retest.the_test-->does not show that history improves the candidates<!--/-->: the use today is among the three candidates at <!--=retest.shown.score-->20<!--/--> of
+  <!--=retest.storefronts-->37<!--/--> storefronts in use with history and at <!--=retest.shown.nohist-->17<!--/--> without, and a plain guess
+  hits at <!--=retest.shown.street-->27<!--/-->. See `team/validation/README.md`.
 - **Ground floors are estimates** from building outlines, because the export records whole buildings only. The size
   input and the rent both read them.
 - **The default weights have still to be confirmed by the sponsor.** Community and precedents are switched off, not

@@ -528,6 +528,7 @@ details.vacbox > summary .small { font-weight: 400; }
       <div class="wbox" id="bt"></div>
     </div>
     <div class="wbox" id="abl"></div>
+    <div class="wbox" id="rtest"></div>
     <details><summary>The rules: what C-1 zoning (the neighbourhood business zone) and the urban renewal plan allow, format by format</summary><div class="tbl" id="rules" style="margin-top:10px"></div></details>
     <details><summary>Community: what residents objected to and asked for</summary><div class="tbl" id="commtab" style="margin-top:10px"></div></details>
     <details><summary>Neighbours: which uses help or hurt each other next door</summary><div class="tbl" id="adjtab" style="margin-top:10px"></div></details>
@@ -971,6 +972,81 @@ details.vacbox > summary .small { font-weight: 400; }
     });
     const b0 = Object.entries(res[0].v.base0).filter(([id]) => FM[id] && !FM[id].av && !blockedBy(FM[id]) && !(gfOnly && FM[id].cat === 'residential')).sort((a, b) => b[1] - a[1]);
     return { res, shops: shops.length, empty: empty.length, blank: b0 };
+  }
+
+  // ---------------- the test of the candidates themselves (team/validation/PLAN_retest_candidates.md, written first)
+  // For a storefront in use, do the candidates the page would show include the kind of use that is really there, and
+  // do they more often with the history input than without it? One block side is held out at a time: every parcel
+  // on it is treated as of unknown use today, so its businesses leave the counts behind the room input and are unknown
+  // as neighbours. History is cut at a year, so that no record can describe the business that is there now.
+  // Always from the tenant list and the default settings, whatever the reader has marked or moved.
+  const WSAY = (w => `heritage ${w.h}, room on the block ${w.s}, size ${w.f}, neighbours ${w.a}`)(WPRE.building.w);      // the weights the plan fixed for the row under test
+  const RT_ROWS = [
+    ['score', 'The score, history up to 1960', `${WSAY}: the row under test`, 'h60', null],
+    ['nohist', 'The same score with no history', 'heritage weight at zero: room on the block, size and neighbours alone', 'h60', () => { WT.h = 0; }],
+    ['street', 'What is common on the street', 'kinds of use ordered by how many storefronts in use have them on the other block sides', null, null],
+    ['nov9', 'The score with the weights agreed on 9 November', 'history up to 1960; community and precedents back in at 10% each', 'h60', () => { Object.assign(WT, WPRE.team.w); }],
+    ['h40', 'The score, history up to 1940', 'the same weights as the first row', 'h40', null],
+    ['all', 'The score, every history record', 'as the page uses them. An upper bound only: a recent record can describe the business that is there today', 'h', null]];
+  const RT_DRAWS = 10000, RT_SEED = 20261129;
+  let RTC = null;
+  function retest() {
+    if (RTC) return RTC;
+    const keep = { WT: Object.assign({}, WT), h: P.map(p => p.h), gf: gfOnly, fb: useFb };
+    gfOnly = true; useFb = false; SIZE_WHOLE = false;
+    P.forEach(p => Object.assign(p, p._0));                                   // the tenant list, without the reader's marks
+    const tested = P.filter(p => isShop(p) && p._0.availability === 'occupied' && (p._0.now || []).length && !(p.same_as && PI0[p.same_as] && PI0[p.same_as]._0.occ));
+    const sides = SIDE_ORDER.filter(sd => tested.some(p => p.side === sd));
+    const kindsOf = rs => { const out = []; rs.forEach(r => { if (!out.includes(r.f.cat)) out.push(r.f.cat); }); return out; };
+    const ranks = {};                                                        // row -> storefront -> the kinds of use in the order the ranking reaches them
+    RT_ROWS.forEach(([id, , , hkey, change]) => {
+      ranks[id] = {};
+      Object.assign(WT, WPRE.building.w); if (change) change();
+      if (hkey) P.forEach((p, i) => { p.h = hkey === 'h' ? keep.h[i] : (p[hkey] || {}); });
+      street(); for (const k in SIMS) delete SIMS[k];
+      sides.forEach(sd => {
+        P.forEach(p => { if (p.side === sd) { p.occ = false; p.now = []; p.status = 'unknown'; } });      // nothing about today on this block side
+        if (id === 'street') {
+          const cnt = {}; tested.forEach(p => { if (p.side !== sd) p._0.now.forEach(c => { cnt[c] = (cnt[c] || 0) + 1; }); });
+          const kinds = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (a < b ? -1 : 1));
+          tested.forEach(p => { if (p.side === sd) ranks[id][p.id] = { kinds, shown: kinds.slice(0, 3) }; });
+        } else {
+          const C = baseCounts();
+          if (C.side[sd] && Object.keys(C.side[sd]).length) throw new Error('re-test: uses today on the held-out block side reached the counts');
+          tested.forEach(p => { if (p.side === sd) { const rs = scoreAll(p, C).filter(r => r.ok && !r.f.av); ranks[id][p.id] = { kinds: kindsOf(rs), shown: kindsOf(rs.slice(0, 3)) }; } });
+        }
+        P.forEach(p => { if (p.side === sd) Object.assign(p, p._0); });
+      });
+    });
+    Object.assign(WT, keep.WT); P.forEach((p, i) => { p.h = keep.h[i]; }); gfOnly = keep.gf; useFb = keep.fb;
+    street(); for (const k in SIMS) delete SIMS[k]; applyVacancy();
+    // per storefront: is the use today the top kind, is it among the three candidates shown, and one over its position
+    const per = tested.map(p => {
+      const today = p._0.now, o = { id: p.id, address: p.address, side: p.side, today, r: {} };
+      RT_ROWS.forEach(([id]) => {
+        const x = ranks[id][p.id], pos = Math.min(...today.map(c => { const i = x.kinds.indexOf(c); return i < 0 ? Infinity : i + 1; }));
+        o.r[id] = { top: today.includes(x.kinds[0]) ? 1 : 0, shown: x.shown.some(c => today.includes(c)) ? 1 : 0, pos: isFinite(pos) ? pos : 0, rr: isFinite(pos) ? 1 / pos : 0 };
+      });
+      return o;
+    });
+    const n = per.length, mean = (xs, f) => xs.reduce((a, x) => a + f(x), 0) / Math.max(1, xs.length);
+    const rows = RT_ROWS.map(([id, name, what]) => ({ id, name, what, top: per.reduce((a, x) => a + x.r[id].top, 0), shown: per.reduce((a, x) => a + x.r[id].shown, 0), rr: mean(per, x => x.r[id].rr) }));
+    // the difference between two rows on one measure, with an interval from resampling whole block sides
+    const bySide = sides.map(sd => per.filter(x => x.side === sd));
+    const R = rngOf(RT_SEED), picks = Array.from({ length: RT_DRAWS }, () => sides.map(() => Math.floor(R() * sides.length)));
+    const diff = (a, b, m) => {
+      const d = xs => mean(xs, x => x.r[a][m] - x.r[b][m]);
+      const boot = picks.map(pk => d(pk.flatMap(i => bySide[i]))).sort((x, y) => x - y);
+      const loo = sides.map(sd => d(per.filter(x => x.side !== sd)));
+      return { d: d(per), lo: boot[Math.floor(0.025 * RT_DRAWS)], hi: boot[Math.ceil(0.975 * RT_DRAWS) - 1], loo: [Math.min(...loo), Math.max(...loo)],
+        only_first: per.filter(x => x.r[a][m] > x.r[b][m]).length, only_second: per.filter(x => x.r[a][m] < x.r[b][m]).length };
+    };
+    const against = b => ({ shown: diff('score', b, 'shown'), top: diff('score', b, 'top'), rr: diff('score', b, 'rr') });
+    const kinds = [...new Set(per.flatMap(x => x.today))].sort((a, b) => per.filter(x => x.today.includes(b)).length - per.filter(x => x.today.includes(a)).length || (a < b ? -1 : 1));
+    const byKind = kinds.map(c => { const xs = per.filter(x => x.today.includes(c)); return { kind: c, n: xs.length, shown: Object.fromEntries(['score', 'nohist', 'street'].map(id => [id, xs.reduce((a, x) => a + x.r[id].shown, 0)])) }; });
+    const dec = against('nohist').shown;
+    return (RTC = { n, sides: sides.length, per_side: bySide.map(xs => xs.length), rows, against: { nohist: against('nohist'), street: against('street') }, by_kind: byKind, per,
+      verdict: dec.lo > 0 ? 'above' : dec.hi < 0 ? 'below' : 'includes zero', draws: RT_DRAWS, seed: RT_SEED });
   }
 
   // ---------------- comps engine v2 (team/comps): the rent level of a space, and a sales check for each use
@@ -1510,6 +1586,32 @@ details.vacbox > summary .small { font-weight: 400; }
       ${A.res.map(x => `<tr${x.id === 'default' ? ' class="cur"' : ''}><th scope="row">${esc(x.name)}<div class="small" style="font-weight:400">${esc(x.what)}</div></th><td class="num">${x.cafe} of ${A.shops}</td><td class="num">${x.cafeE}</td><td class="num">${x.id === 'default' ? '—' : x.diff}</td><td class="num">${x.id === 'default' ? '—' : x.diffE}</td><td class="num">${x.flat}</td></tr>`).join('')}
       </tbody></table></div>
       <p class="small" style="margin:0"><b>Evidence behind the top candidates</b> (default ranking, ${A.shops} storefronts): ${a0.grades.two} rest on two independent kinds of source at the address, ${a0.grades.one} on one kind, ${a0.grades.placed} on records placed by inference, and ${a0.grades.none} have no record of the use at the address. <b>Why community and precedents carry no weight by default:</b> residents asked for sit-down restaurants and cafes, so the community input is at its maximum for a cafe at every building; ${(L.buildings || []).filter(b => caseFormats(b).includes('cafe')).length} of the ${(L.buildings || []).length} reuse cases in the hand-picked library include a cafe or restaurant (${(L.buildings || []).filter(b => caseFormats(b).includes('showroom')).length} include a showroom), so the precedent input favours a cafe at every building. With both in, a cafe is the top candidate on ${a9.cafe} of the ${A.shops} storefronts; without them, on ${a0.cafe}. The sponsor's review of 17 November 2026 asked that the two inputs be rebalanced or dropped until they are sourced building by building. The default follows that since ${DEFAULT_SINCE}; the sponsor has still to confirm it, and the weights agreed on ${AGREED.on} stay as a preset. Objections residents have voiced still keep a use off the list of candidates.</p>`;
+    // the test of the candidates themselves
+    {
+      const T = retest(), row = id => T.rows.find(x => x.id === id), of = k => `${k} of ${T.n} (${pct0(k / T.n)})`;
+      const pts = x => { const v = Math.round(x * 100); return v === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(v); }, ptsR = x => `${pts(x.d)} points (95% interval ${pts(x.lo)} to ${pts(x.hi)}; ${pts(x.loo[0])} to ${pts(x.loo[1])} with one block side left out)`;
+      const D = T.against.nohist, S = T.against.street, sc = row('score'), nh = row('nohist'), st = row('street'), rk = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+      const says = { above: 'On held-out block sides the candidates include the use that is there today more often with history than without.',
+        'includes zero': 'The test does not show that history improves the candidates. Read them as a list with evidence grades, not as a recommendation.',
+        below: 'On this measure history made the candidates worse.' }[T.verdict];
+      document.getElementById('rtest').innerHTML = `<h3>Do the candidates include the use that is really there?</h3>
+        <p style="margin:0;font-size:13px;color:var(--ink-2)">The back-test above asks whether a use on record predicts the use today. This test asks about what the page shows. For each of the ${T.n} storefronts in use (one business in two street numbers counted once), the page hides everything it knows about today on that storefront's block side, uses history up to 1960 only, and ranks the uses as it would for an empty storefront. Then the ranking is compared with the use that is really there. The plan was written and pushed before the code, in the same working session: a dated plan, not a pre-registration (team/validation/PLAN_retest_candidates.md).</p>
+        <div><span class="big">${sc.shown} of ${T.n}</span> <span class="small">with history, against ${nh.shown} of ${T.n} without: storefronts whose use today is among the three candidates the panel would show</span></div>
+        <p style="margin:0;font-size:13px"><b>${esc(says)}</b> <span style="color:var(--ink-2)">The difference is ${ptsR(D.shown)}. With history only, ${D.shown.only_first} storefront${D.shown.only_first === 1 ? '' : 's'} hit${D.shown.only_first === 1 ? 's' : ''} where the ranking without history misses; ${D.shown.only_second} the other way round. The interval comes from resampling the ${T.sides} block sides, which are few, so it is rough.</span></p>
+        <div class="tblx"><table class="btt blk"><thead><tr><th>Ranking</th><th>Use today is among the three shown</th><th>Use today is the top candidate</th><th>Rank measure, 0 to 1</th></tr></thead><tbody>
+        ${T.rows.map(x => `<tr${x.id === 'score' ? ' class="cur"' : ''}><th scope="row">${esc(x.name)}<div class="small" style="font-weight:400">${esc(x.what)}</div></th><td class="num">${of(x.shown)}</td><td class="num">${of(x.top)}</td><td class="num">${x.rr.toFixed(2)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="small" style="margin:0"><b>Against what is common on the street.</b> ${S.shown.hi < 0 ? 'On the first measure a plain guess does better than the score.' : S.shown.lo > 0 ? 'On the first measure the score does better than a plain guess.' : 'On the first measure the score is not clearly better or worse than a plain guess.'} Naming the three most common kinds of use on the other block sides hits at ${st.shown} of ${T.n}, and the most common kind alone at ${st.top}. Against it the score is ${ptsR(S.shown)} on the three shown, ${ptsR(S.top)} on the top candidate, and ${rk(S.rr.d)} (${rk(S.rr.lo)} to ${rk(S.rr.hi)}) on the rank measure. That guess names three different kinds, while three candidates can share one. The rank measure is one divided by the position of today's use in the ranking, averaged.</p>
+        <p class="small" style="margin:0"><b>The same comparison on the other two measures, with history against without.</b> Top candidate: ${ptsR(D.top)}. Rank measure: ${rk(D.rr.d)} (${rk(D.rr.lo)} to ${rk(D.rr.hi)}).</p>
+        <p class="small" style="margin:0"><b>What the test rewards, and what it cannot cover.</b> The use today is what survived, and retail goods is on ${(T.by_kind.find(k => k.kind === 'retail goods') || { n: 0 }).n} of the ${T.n} storefronts. The room-on-the-block input lowers the score of a kind of use that is already common, on purpose, so a ranking can miss the use today for a reason the score intends. Only storefronts in use can be tested; the candidates are for the ${P.filter(p => isShop(p) && p._0.availability === 'available now').length} that are empty. The history records carry the placement and coding errors listed under the known limits.</p>
+        <details><summary class="small">By kind of use today, and storefront by storefront</summary>
+          <table class="btt" style="margin-top:6px"><thead><tr><th>Kind of use today</th><th>Storefronts</th><th>Among the three shown, with history</th><th>Without history</th><th>Common on the street</th></tr></thead><tbody>
+          ${T.by_kind.map(k => `<tr><td>${esc(k.kind)}</td><td class="num">${k.n}</td><td class="num">${k.shown.score}</td><td class="num">${k.shown.nohist}</td><td class="num">${k.shown.street}</td></tr>`).join('')}</tbody></table>
+          <p class="small" style="margin:6px 0">A storefront with two kinds of use today is counted under both. The table below gives the position of the use today in each ranking (1 is first; a dash means it never appears), and whether it is among the three shown. The position counts kinds of use, and the three candidates shown can be of one kind, so a use can be second in that order and still not be among the three. The table lists no other use for any building in use.</p>
+          <div class="tblx"><table class="btt"><thead><tr><th>No.</th><th>Use today</th><th>Position with history</th><th>Among the three shown</th><th>Position without history</th><th>Among the three shown</th><th>Position by what is common</th></tr></thead><tbody>
+          ${T.per.slice().sort((a, b) => a.address - b.address).map(x => `<tr><td class="num">${esc(x.address)}</td><td>${esc(x.today.join(' ; '))}</td><td class="num">${x.r.score.pos || '—'}</td><td>${x.r.score.shown ? 'yes' : 'no'}</td><td class="num">${x.r.nohist.pos || '—'}</td><td>${x.r.nohist.shown ? 'yes' : 'no'}</td><td class="num">${x.r.street.pos || '—'}</td></tr>`).join('')}</tbody></table></div>
+        </details>`;
+    }
     // rules table
     const ZS = { P: 'permitted', CB: 'conditional (zoning board)', CO: 'conditional (ordinance)', NP: 'not permitted' };
     document.getElementById('rules').innerHTML = `<table><thead><tr><th>Format</th><th>Heritage from</th><th>Zoning row (Table 10-301)</th><th>C-1</th><th>Urban renewal plan</th><th>Community</th><th>Usual size, sq ft</th></tr></thead><tbody>${FMT.map(f => `<tr><td>${esc(f.name)}</td><td>${f.her.map(([c, k]) => esc(c) + (k < 1 ? ' ×' + k : '')).join(', ')}</td><td>${esc(f.z)}</td><td>${ZS[f.zs]}</td><td>${f.urp ? 'barred (no new ones since 1995)' : 'allowed; design rules apply'}</td><td>${f.av ? 'pushed back: ' + esc(f.av.grade || 'excluded') : REQ[f.id] ? 'asked for' : '—'}</td><td class="num">${fmt(f.size[0])}-${f.size[1] >= 100000 ? 'any' : fmt(f.size[1])}</td></tr>`).join('')}</tbody></table>
@@ -1532,7 +1634,7 @@ details.vacbox > summary .small { font-weight: 400; }
       `Which storefronts are empty follows the sponsor's storefront audit of November 2026: ${FN.vacant} of ${FN.storefronts} storefronts, with ${FN.houses} houses left out. The list moved twice in two days and may move again. It can be changed on the Block plan page, and a storefront counted as empty there is planned whatever the record says.`,
       `Of the ${nOcc} storefronts counted as in use, ${nSnip} rest on a search listing for the name of the business. The sponsor's audit covers whether they are empty; nobody has yet confirmed what trades there, and that is what the saturation and neighbour inputs read.`,
       'History records can sit on the wrong building. About one record in five was placed by the next street number down, and the sponsor\'s review found coding errors in a sample of the sponsor\'s narrative records. Each candidate shows how many of its records name the address itself; the extractor fixes are with the team.',
-      'The score has not been tested as a whole. The back-test asks whether history predicts use; it does not test the recommendation the score makes. That test, on block sides held out, against a ranking with no history, is next.',
+      (T => { const g = id => T.rows.find(x => x.id === id).shown; return `The candidates have been tested once, on block sides held out, and ${{ above: 'they include the use that is there today more often with history than without', 'includes zero': 'the test does not show that history improves them', below: 'on that test history made them worse' }[T.verdict]}: the use today is among the three candidates at ${g('score')} of the ${T.n} storefronts in use with history and at ${g('nohist')} without. Naming the three most common kinds of use on the other block sides hits at ${g('street')}. Only storefronts in use can be tested, on ${T.sides} block sides, so the result is rough; the table is above, under "Do the candidates include the use that is really there?".`; })(retest()),
       'No demand data yet (households, spending, foot traffic). Planned for spring.',
       `Rent rests on listed rents: ${CO ? CO.built_from.asking : '57'} asking rents and ${CO ? CO.built_from.in_place : '3'} rents in place, none a newly signed lease, and ${CO ? CO.model.waverly.n : '6'} rows in Waverly. Real rents by phone are planned for spring.`,
       `Ground-floor areas are estimates from building outlines; the export records whole buildings only. ${nMeasure} of the empty storefronts are marked "measure first". The size fit in the score reads the same estimate since 24 November 2026, so a wrong outline moves both.`,
@@ -1936,6 +2038,8 @@ details.vacbox > summary .small { font-weight: 400; }
 
   // ---------------- roadmap: where this ends
   function drawRoad() {
+    const RTSAYS = (T => { const g = id => T.rows.find(x => x.id === id).shown, nums = `${g('score')} of ${T.n} with history, ${g('nohist')} without, ${g('street')} for the three most common kinds of use on the street`;
+      return { n: T.n, short: nums, long: `The test of the candidates on block sides held out ${{ above: 'shows that they include the use that is there today more often with history than without', 'includes zero': 'does not show that history improves them', below: 'shows that history made them worse' }[T.verdict]} (use today among the three shown: ${nums}).` }; })(retest());
     const bt = (D.backtest2 || {}).decision || {}, FN = D.frontage_now || {}, bf = (CO || {}).built_from || {};
     const E = [
       ['done', 'What was it?', 'A sourced use timeline for every parcel.', 'Drafted for the 69 frontage parcels; not yet checked against blind timelines or by a second reader'],
@@ -1943,7 +2047,7 @@ details.vacbox > summary .small { font-weight: 400; }
       ['demo', 'What does the space rent for?', 'A rent range for each space from listed rents, and a check of whether each kind of business could pay it.', `Comps engine v2: ${bf.rows_used || 60} rents (${bf.asking || 57} asking, ${bf.in_place || 3} in place), ${bf.benchmarks || 192} benchmarks. One basis for every figure; no ranking by money`],
       ['demo', 'Does the mix work as a block?', 'A use plan for a block, under a saturation limit.', `A sheet for each of the ${FN.vacant || 24} empty storefronts with its candidate, evidence, rent and risks; a map; a block-by-block check; print and CSV`],
       ['demo', 'Who is it for?', 'The customer groups that would use, lease or buy each building, their obstacles and the programmes that help.', 'Seven groups on the Who it is for page; each plan sheet names the groups its use is for'],
-      ['demo', 'How far can it be trusted?', 'Validation report and a model card that says where not to use it.', `Back-test v2 does not pass the agreed rule (p = ${bt.p_perm != null ? bt.p_perm.toFixed(3) : '0.055'}; ${bt.p_perm_before_leak_fix != null ? bt.p_perm_before_leak_fix.toFixed(3) : '0.023'} before a leak was fixed). What signal there is comes from garages. Nothing has been checked by a second person yet`]];
+      ['demo', 'How far can it be trusted?', 'Validation report and a model card that says where not to use it.', `Back-test v2 does not pass the agreed rule (p = ${bt.p_perm != null ? bt.p_perm.toFixed(3) : '0.055'}; ${bt.p_perm_before_leak_fix != null ? bt.p_perm_before_leak_fix.toFixed(3) : '0.023'} before a leak was fixed). What signal there is comes from garages. ${RTSAYS.long} Nothing has been checked by a second person yet`]];
     document.getElementById('endstate').innerHTML = `<p class="lede" style="font-size:14px">The final deliverable answers five questions for any address on the corridor, with every answer traced to a source. It ships as a pilot in the sponsor's Property Dossier tool, with the code and tests, a validation report, a model card and the final report.</p>
       <div class="end" style="margin-top:12px">${E.map(([s, q, d, n]) => `<div class="endc"><span class="st ${s}">${s === 'done' ? 'drafted' : s === 'demo' ? 'working draft' : 'next'}</span><div class="q">${esc(q)}</div><div>${esc(d)}</div><div class="small">${esc(n)}</div></div>`).join('')}</div>`;
     const M = [
@@ -1952,18 +2056,18 @@ details.vacbox > summary .small { font-weight: 400; }
       ['past', '21 Nov 2026', 'Review fixes', 'Leak fixed and both results reported; the 24 empty storefronts of the sponsor\'s audit; candidates with their evidence and no rent on buildings in use; one rent basis; statements about the sponsor removed'],
       ['now', '24 Nov 2026', 'Now', 'Community and precedents carry no weight by default, for the sponsor to confirm; the size input reads the ground floor; the history input counts independent kinds of source; the sales check says where it rests on an assumed floor area'],
       ['', '23-29 Nov 2026', 'Verify', 'Two people code 200 history records and the 52 "use today" rows and report agreement; one reviewed address table; four blind timelines by someone outside the team; ground-floor areas; every "Checked by" line signed'],
-      ['', '30 Nov-6 Dec 2026', 'Re-test', 'Test the recommendation itself on block sides held out, against a ranking with no history, with intervals; bring the literature review up to a systematized review'],
+      ['', '30 Nov-6 Dec 2026', 'Re-test', `${RTSAYS.long} The test was run on 29 November against a ranking with no history, with intervals; the tables are on the Evidence page. Still to do: bring the literature review up to a systematized review`],
       ['', '7-16 Dec 2026', 'Present', 'One building end to end, with the honest headline; a progress report that sets the spring plan'],
       ['', 'Spring 2027', 'Spring', 'A walked vacancy survey; real rents by phone; a test plan lodged with the faculty advisor before any data is coded; demand data'],
       ['', 'May 2027', 'Final', 'Pilot in the Property Dossier; model card and guardrails; data contract; report, community brief, CUSP showcase']];
     document.getElementById('miles').innerHTML = M.map(([c, d, t, x]) => `<div class="mile ${c}"><span class="d">${esc(d)}</span><span class="t">${esc(t)}</span><span>${esc(x)}</span></div>`).join('');
     const R = [
       ['Use-history timelines', 'demo', `${P.length} frontage parcels, ${(D.source_kinds || []).length} kinds of source. About one record in five is placed by a neighbouring street number`, 'A reviewed address table; narrative records coded from a reviewed label file; blind timelines', 'Whole corridor, with its gap map'],
-      ['Candidate uses', 'demo', 'Score v0.5: heritage, room on the block, size and neighbours; community and precedents carry no weight by default (the six weights agreed on 9 Nov 2026 are a preset). Each candidate shows its evidence and its lift over a building with no record; a table shows what moves the ranking', 'Confirm the new default with the sponsor; test the ranking on held-out block sides', 'Generator v1 with documented weights'],
+      ['Candidate uses', 'demo', `Score v0.5: heritage, room on the block, size and neighbours; community and precedents carry no weight by default (the six weights agreed on 9 Nov 2026 are a preset). Each candidate shows its evidence and its lift over a building with no record; a table shows what moves the ranking. ${RTSAYS.long}`, 'Confirm the new default with the sponsor; decide with the sponsor what follows from the test of the candidates', 'Generator v1 with documented weights'],
       ['Customer matching', 'demo', 'Seven customer groups with ranked obstacles and programmes', 'Interviews with 5-10 businesses per group; an intake form for both sides', 'Matching with tracked 12, 24 and 36-month survival against the BLS benchmark (about 68% at 3 years)'],
       ['Comps engine', 'demo', 'Engine v2: one rent basis for every use, a sales check as a flag, held-out check, other cities side by side', 'Ten to fifteen signed-lease rents by phone, logged; a person re-reads the rents in place; a spot-check log', 'Comps library, engine and model card'],
       ['Block plan', 'demo', 'One sheet per empty storefront (candidate, evidence, rent for the space, risks), a map and a block-by-block check with a rent-pressure watch', 'Measured ground floors; owners who opt in', 'A plan for a named group of buildings'],
-      ['Validation', 'demo', `Back-test v2 on 52 Greenmount parcels outside the frontage: does not pass the agreed rule (p = ${bt.p_perm != null ? bt.p_perm.toFixed(3) : '0.055'}); results by kind of use, leave-one-parcel-out range and an interval for the held-out gain reported`, 'Two-coder check of the outcome rows; four blind timelines; a test of the recommendation itself', 'Validation report'],
+      ['Validation', 'demo', `Back-test v2 on 52 Greenmount parcels outside the frontage: does not pass the agreed rule (p = ${bt.p_perm != null ? bt.p_perm.toFixed(3) : '0.055'}); results by kind of use, leave-one-parcel-out range and an interval for the held-out gain reported. The candidates themselves tested on ${RTSAYS.n} storefronts in use, one block side held out at a time: ${RTSAYS.short}`, 'Two-coder check of the outcome rows; four blind timelines', 'Validation report'],
       ['Pilot and handoff', 'demo', 'This page, and one generated file of headline numbers that the documents quote (team/NUMBERS.md)', 'Every document checked against that file; the hand-off format', 'Property Dossier pilot, model card, data contract, report']];
     document.getElementById('comp').innerHTML = `<table><thead><tr><th>Part (Idea 1)</th><th>Now</th><th>Next</th><th>Final, May 2027</th></tr></thead><tbody>${R.map(([a, s, b, c, d]) => `<tr><td><b>${esc(a)}</b><br><span class="st ${s}">${s === 'done' ? 'done' : s === 'demo' ? 'working draft' : 'next'}</span></td><td>${esc(b)}</td><td>${esc(c)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`;
   }
@@ -2494,6 +2598,13 @@ details.vacbox > summary .small { font-weight: 400; }
         const rng = f => { const v = rs.map(f); return [Math.round(100 * Math.min(...v)), Math.round(100 * Math.max(...v))]; };
         return [id, { heritage: rng(r => r.h), room: rng(r => r.s.v), size: rng(r => r.fi), community: rng(r => r.cm.v), neighbours: rng(r => r.nb.v), precedents: rng(r => r.pr.v),
           at_a_building_with_no_record: { heritage: Math.round(100 * b0.h), room: Math.round(100 * b0.s.v), size: Math.round(100 * b0.fi), community: Math.round(100 * b0.cm.v), neighbours: Math.round(100 * b0.nb.v), precedents: Math.round(100 * b0.pr.v) } }]; })),
+      // the test of the candidates themselves: every row and measure of the plan, and the storefront-by-storefront results
+      retest: (T => { const r4 = x => Math.round(x * 10000) / 10000, dd = x => ({ difference: r4(x.d), interval_95: [r4(x.lo), r4(x.hi)], with_one_block_side_left_out: [r4(x.loo[0]), r4(x.loo[1])], only_the_first_hits: x.only_first, only_the_second_hits: x.only_second });
+        const ag = a => ({ shown: dd(a.shown), top: dd(a.top), rank: dd(a.rr) });
+        return { storefronts: T.n, block_sides: T.sides, storefronts_per_block_side: T.per_side, draws: T.draws, seed: T.seed, verdict: T.verdict,
+          rows: T.rows.map(x => ({ id: x.id, name: x.name, shown: x.shown, top: x.top, rank: r4(x.rr) })),
+          score_against_no_history: ag(T.against.nohist), score_against_common_on_the_street: ag(T.against.street), by_kind_of_use_today: T.by_kind,
+          per_storefront: T.per.map(x => ({ address: x.address, side: x.side, today: x.today, position: Object.fromEntries(Object.entries(x.r).map(([k, v]) => [k, v.pos])), shown: Object.fromEntries(Object.entries(x.r).map(([k, v]) => [k, v.shown])) })) }; })(retest()),
       comps_probe: (c => c ? { compared: c.compared, within_half_a_percent_of_the_engine: c.worst_rel_err < 0.005 } : null)(window.__compsProbe()) };
     Object.assign(WT, keep); rescore();
     return out;

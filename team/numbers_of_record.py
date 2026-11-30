@@ -34,7 +34,8 @@ csv.field_size_limit(sys.maxsize)
 # every test file in team/, to be run from the repo root
 TESTS = ['team/extractor/test_extract.py', 'team/comps/test_comps_engine.py', 'team/validation/test_backtest.py',
          'team/validation/blind_timelines/test_blind_kit.py', 'team/explorer/test_explorer_data.py', 'team/explorer/test_page_rules.py',
-         'team/explorer/test_page_browser.py', 'team/validation/two_coder/test_two_coder.py', 'team/test_numbers_of_record.py']
+         'team/explorer/test_page_browser.py', 'team/validation/two_coder/test_two_coder.py', 'team/validation/test_retest_candidates.py',
+         'team/test_numbers_of_record.py']
 
 # documents whose quoted figures this script fills in
 DOCS = ['team/explorer/README.md', 'team/explorer/MODEL_CARD.md', 'team/explorer/DISPLACEMENT.md', 'team/comps/README.md',
@@ -49,6 +50,7 @@ FORMATS = {
     'f4': lambda v: f'{v:.4f}',
     's4': lambda v: f'{v:+.4f}',          # a signed difference
     's2': lambda v: f'{v:+.2f}',
+    'pts': lambda v: '0' if round(v * 100) == 0 else f'{v * 100:+.0f}',     # a difference between two shares, in percentage points
     'pct': lambda v: f'{v:.0%}',          # a share held as 0.21
     'usd': lambda v: f'${v:,.0f}',
     'usd2': lambda v: f'${v:,.2f}',
@@ -169,6 +171,26 @@ def build():
 
     plan = collections.OrderedDict(pn['plan'])
 
+    # the test of the candidates themselves (team/validation/PLAN_retest_candidates.md), computed by the page
+    rt = pn['retest']
+    rtr = {x['id']: x for x in rt['rows']}
+    retest = collections.OrderedDict(
+        plan='team/validation/PLAN_retest_candidates.md', storefronts=rt['storefronts'], block_sides=rt['block_sides'],
+        shown={i: x['shown'] for i, x in rtr.items()}, top={i: x['top'] for i, x in rtr.items()}, rank={i: x['rank'] for i, x in rtr.items()},
+        share_shown={i: x['shown'] / rt['storefronts'] for i, x in rtr.items()},
+        row_names={i: x['name'] for i, x in rtr.items()},
+        score_against_no_history=rt['score_against_no_history'], score_against_common_on_the_street=rt['score_against_common_on_the_street'],
+        the_interval_of_the_deciding_comparison=rt['verdict'],
+        shows_that_history_improves_the_candidates=rt['verdict'] == 'above',
+        # the two sentences the documents quote, so that their words follow the result
+        the_test={'above': 'shows that history improves the candidates', 'includes zero': 'does not show that history improves the candidates',
+                  'below': 'shows that history made the candidates worse'}[rt['verdict']],
+        a_plain_guess_against_the_score=(lambda lo, hi: 'does better than' if hi < 0 else 'does worse than' if lo > 0 else 'is not clearly better or worse than')(
+            *rt['score_against_common_on_the_street']['shown']['interval_95']),
+        run_on='29 November 2026',
+        by_kind_of_use_today={x['kind']: dict(storefronts=x['n'], **x['shown']) for x in rt['by_kind_of_use_today']},
+        draws=rt['draws'], seed=rt['seed'])
+
     m, bf, h = co['model'], co['built_from'], co['holdout']
     sizes = {x['id']: x for x in jload('team', 'explorer', 'typical_sqft.json')['formats']}      # the sourced usual size of each use
     comps = collections.OrderedDict(
@@ -272,7 +294,7 @@ def build():
                                       neighbourhood_displacement=dict(collections.Counter(r['displacement_rating'] for r in D['nbhd']['rows'])),
                                       neighbourhoods_rated_high=[r['name'].split(' (')[0].split(' / ')[0] for r in D['nbhd']['rows'] if r['displacement_rating'] == 'high'],
                                       customer_groups=len(lib['segments']), cases_with_a_cafe=sum(1 for b in lib['buildings'] if set(b.get('new_formats') or []) & {'cafe', 'foodhall'}))
-    return collections.OrderedDict(about='Written by team/numbers_of_record.py. Do not edit by hand.', frontage=frontage, evidence=evidence, score=score, plan=plan,
+    return collections.OrderedDict(about='Written by team/numbers_of_record.py. Do not edit by hand.', frontage=frontage, evidence=evidence, score=score, retest=retest, plan=plan,
                                    comps=comps, backtest=backtest, human_checks=checks, library=library, other_documents=claims)
 
 
@@ -282,6 +304,7 @@ def usd(x):
 
 def markdown(n):
     f, e, s, pl, c, b, k = n['frontage'], n['evidence'], n['score'], n['plan'], n['comps'], n['backtest'], n['human_checks']
+    t = n['retest']
     v = e['extractor_against_hand_timelines']
     pv = lambda x: f'{x:.3f}'
     L = ['# Numbers of record', '',
@@ -362,6 +385,23 @@ def markdown(n):
              f"{x['estimator']}: {x['error_of_the_middle_figure_in_logs']:.3f}, {x['interval_score']:.1f}" for x in c['estimators_tried']) + ' | the same |',
          f"| Library rows checked against their source by a person | {c['library_rows_checked_by_a_person']} of {c['library_rows']} | `verified_by` in `team/comps/library/` |",
          '',
+         '## The test of the candidates themselves', '',
+         f"For each of the {t['storefronts']} storefronts in use, everything the page knows about today on its block side is hidden, history is cut at 1960, "
+         f"and the uses are ranked as for an empty storefront. Is the use that is really there among the three candidates the panel would show? "
+         f"**The test {t['the_test']}.** "
+         f"The plan was written and pushed before the code: `{t['plan']}`. Computed by the built page; `team/validation/test_retest_candidates.py` rebuilds the intervals.", '',
+         '| Ranking | Use today among the three shown | Use today is the top candidate | Rank measure, 0 to 1 |', '|---|---|---|---|',
+         *[f"| {t['row_names'][i]} | {t['shown'][i]} of {t['storefronts']} | {t['top'][i]} of {t['storefronts']} | {t['rank'][i]:.2f} |" for i in t['row_names']],
+         '',
+         '| Comparison | Among the three shown | Top candidate | Rank measure |', '|---|---|---|---|',
+         *[f"| {lab} | " + ' | '.join(
+             (f"{FORMATS['pts'](x['difference'])} points ({FORMATS['pts'](x['interval_95'][0])} to {FORMATS['pts'](x['interval_95'][1])})" if m != 'rank'
+              else f"{x['difference']:+.2f} ({x['interval_95'][0]:+.2f} to {x['interval_95'][1]:+.2f})")
+             for m, x in ((m, t[key][m]) for m in ('shown', 'top', 'rank'))) + ' |'
+           for lab, key in (('The score against the same score with no history (the first cell decides)', 'score_against_no_history'),
+                            ('The score against what is common on the street', 'score_against_common_on_the_street'))],
+         '',
+         f"Intervals are 95%, from resampling the {t['block_sides']} block sides {t['draws']:,} times. Only storefronts in use can be tested; the candidates are for the {f['empty']} that are empty.", '',
          '## The back-test', '',
          f"Does a use on record before 1960 predict the use today, on {b['parcels']} Greenmount parcels outside the frontage? "
          f"**The test {'passes' if b['passes_the_agreed_rule'] else 'does not pass'} the rule agreed with the sponsor on 9 November 2026.** From `team/validation/out/backtest_v2.json`.", '',
