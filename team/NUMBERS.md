@@ -86,6 +86,26 @@ The rent is for the space, from listed rents on this corridor, and is the same w
 | Estimators tried on the same held-out rents: error of the middle figure in logs, then the score of the range (lower is better on both) | as built: 0.437, 30.1; each use's multiplier estimated against its corridor's level: 0.457, 33.3; multipliers not shrunk (raw averages): 0.435, 30.7; a multiplier only from two listings up: 0.506, 32.7; a multiplier only from three listings up: 0.552, 36.9; no multipliers by use: 0.572, 38.4 | the same |
 | Library rows checked against their source by a person | 0 of 318 | `verified_by` in `team/comps/library/` |
 
+## The test of the candidates themselves
+
+For each of the 37 storefronts in use, everything the page knows about today on its block side is hidden, history is cut at 1960, and the uses are ranked as for an empty storefront. Is the use that is really there among the three candidates the panel would show? **The test does not show that history improves the candidates.** The plan was written and pushed before the code: `team/validation/PLAN_retest_candidates.md`. Computed by the built page; `team/validation/test_retest_candidates.py` rebuilds the intervals.
+
+| Ranking | Use today among the three shown | Use today is the top candidate | Rank measure, 0 to 1 |
+|---|---|---|---|
+| The score, history up to 1960 | 20 of 37 | 11 of 37 | 0.55 |
+| The same score with no history | 17 of 37 | 7 of 37 | 0.45 |
+| What is common on the street | 27 of 37 | 19 of 37 | 0.65 |
+| The score with the weights agreed on 9 November | 21 of 37 | 10 of 37 | 0.53 |
+| The score, history up to 1940 | 20 of 37 | 12 of 37 | 0.55 |
+| The score, every history record | 20 of 37 | 11 of 37 | 0.56 |
+
+| Comparison | Among the three shown | Top candidate | Rank measure |
+|---|---|---|---|
+| The score against the same score with no history (the first cell decides) | +8 points (-16 to +24) | +11 points (0 to +28) | +0.10 (-0.00 to +0.20) |
+| The score against what is common on the street | -19 points (-31 to -8) | -22 points (-48 to -2) | -0.10 (-0.29 to +0.03) |
+
+Intervals are 95%, from resampling the 7 block sides 10,000 times. Only storefronts in use can be tested; the candidates are for the 24 that are empty.
+
 ## The back-test
 
 Does a use on record before 1960 predict the use today, on 52 Greenmount parcels outside the frontage? **The test does not pass the rule agreed with the sponsor on 9 November 2026.** From `team/validation/out/backtest_v2.json`.
@@ -146,5 +166,5 @@ python3 team/validation/backtest.py          # about a minute
 python3 team/explorer/build_explorer.py
 python3 team/explorer/page_numbers.py        # needs Playwright for Python; reads the numbers off the built page
 python3 team/numbers_of_record.py
-python3 -m unittest team/extractor/test_extract.py team/comps/test_comps_engine.py team/validation/test_backtest.py team/validation/blind_timelines/test_blind_kit.py team/explorer/test_explorer_data.py team/explorer/test_page_rules.py team/explorer/test_page_browser.py team/validation/two_coder/test_two_coder.py team/test_numbers_of_record.py
+python3 -m unittest team/extractor/test_extract.py team/comps/test_comps_engine.py team/validation/test_backtest.py team/validation/blind_timelines/test_blind_kit.py team/explorer/test_explorer_data.py team/explorer/test_page_rules.py team/explorer/test_page_browser.py team/validation/two_coder/test_two_coder.py team/validation/test_retest_candidates.py team/test_numbers_of_record.py
 ```

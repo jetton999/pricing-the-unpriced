@@ -342,6 +342,1051 @@
    }
   }
  ],
+ "retest": {
+  "block_sides": 7,
+  "by_kind_of_use_today": [
+   {
+    "kind": "retail goods",
+    "n": 19,
+    "shown": {
+     "nohist": 7,
+     "score": 11,
+     "street": 19
+    }
+   },
+   {
+    "kind": "food & drink",
+    "n": 8,
+    "shown": {
+     "nohist": 8,
+     "score": 8,
+     "street": 8
+    }
+   },
+   {
+    "kind": "office",
+    "n": 5,
+    "shown": {
+     "nohist": 0,
+     "score": 1,
+     "street": 0
+    }
+   },
+   {
+    "kind": "personal services",
+    "n": 5,
+    "shown": {
+     "nohist": 5,
+     "score": 3,
+     "street": 3
+    }
+   },
+   {
+    "kind": "institutional & religious",
+    "n": 3,
+    "shown": {
+     "nohist": 0,
+     "score": 0,
+     "street": 0
+    }
+   }
+  ],
+  "draws": 10000,
+  "per_storefront": [
+   {
+    "address": "2900",
+    "position": {
+     "all": 2,
+     "h40": 1,
+     "nohist": 2,
+     "nov9": 1,
+     "score": 2,
+     "street": 2
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "65",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "2938",
+    "position": {
+     "all": 7,
+     "h40": 7,
+     "nohist": 7,
+     "nov9": 7,
+     "score": 7,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "65",
+    "today": [
+     "institutional & religious"
+    ]
+   },
+   {
+    "address": "3000",
+    "position": {
+     "all": 2,
+     "h40": 1,
+     "nohist": 4,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "67",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3009",
+    "position": {
+     "all": 5,
+     "h40": 7,
+     "nohist": 7,
+     "nov9": 5,
+     "score": 7,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "68",
+    "today": [
+     "institutional & religious"
+    ]
+   },
+   {
+    "address": "3021",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 3,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "68",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3028",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 5,
+     "score": 3,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "67",
+    "today": [
+     "office"
+    ]
+   },
+   {
+    "address": "3031",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 2,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "68",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3034",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 6,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 0,
+     "street": 1
+    },
+    "side": "67",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3040",
+    "position": {
+     "all": 4,
+     "h40": 4,
+     "nohist": 4,
+     "nov9": 4,
+     "score": 4,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "67",
+    "today": [
+     "office"
+    ]
+   },
+   {
+    "address": "3046",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 5,
+     "score": 3,
+     "street": 3
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 1,
+     "street": 1
+    },
+    "side": "67",
+    "today": [
+     "personal services"
+    ]
+   },
+   {
+    "address": "3048",
+    "position": {
+     "all": 2,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "67",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3100",
+    "position": {
+     "all": 1,
+     "h40": 4,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 2,
+     "street": 3
+    },
+    "shown": {
+     "all": 1,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3106",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 4,
+     "nov9": 2,
+     "score": 1,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3112",
+    "position": {
+     "all": 1,
+     "h40": 2,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "personal services",
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3113",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 3,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "70",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3114",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 5,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3118",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 4,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 0,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3123",
+    "position": {
+     "all": 5,
+     "h40": 7,
+     "nohist": 7,
+     "nov9": 7,
+     "score": 7,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "70",
+    "today": [
+     "institutional & religious"
+    ]
+   },
+   {
+    "address": "3126",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 3
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3127",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 2,
+     "nov9": 3,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "70",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3128",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 3
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3130",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 3
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "69",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3201",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 4,
+     "nov9": 3,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "72",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3203",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 3,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "72",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3204",
+    "position": {
+     "all": 2,
+     "h40": 3,
+     "nohist": 3,
+     "nov9": 2,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3208",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 2,
+     "nov9": 1,
+     "score": 1,
+     "street": 2
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3210",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 3,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3212",
+    "position": {
+     "all": 2,
+     "h40": 2,
+     "nohist": 3,
+     "nov9": 2,
+     "score": 2,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3213",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 5,
+     "nov9": 2,
+     "score": 3,
+     "street": 1
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 1
+    },
+    "side": "72",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3216",
+    "position": {
+     "all": 4,
+     "h40": 5,
+     "nohist": 4,
+     "nov9": 5,
+     "score": 4,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "71",
+    "today": [
+     "office"
+    ]
+   },
+   {
+    "address": "3217",
+    "position": {
+     "all": 3,
+     "h40": 3,
+     "nohist": 2,
+     "nov9": 3,
+     "score": 3,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "72",
+    "today": [
+     "personal services"
+    ]
+   },
+   {
+    "address": "3218",
+    "position": {
+     "all": 4,
+     "h40": 5,
+     "nohist": 4,
+     "nov9": 5,
+     "score": 4,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 0,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "71",
+    "today": [
+     "office"
+    ]
+   },
+   {
+    "address": "3220",
+    "position": {
+     "all": 2,
+     "h40": 1,
+     "nohist": 3,
+     "nov9": 3,
+     "score": 1,
+     "street": 5
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 0,
+     "nov9": 1,
+     "score": 1,
+     "street": 0
+    },
+    "side": "71",
+    "today": [
+     "office"
+    ]
+   },
+   {
+    "address": "3221",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 2
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "72",
+    "today": [
+     "food & drink"
+    ]
+   },
+   {
+    "address": "3222",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 2,
+     "nov9": 2,
+     "score": 1,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "retail goods"
+    ]
+   },
+   {
+    "address": "3223",
+    "position": {
+     "all": 6,
+     "h40": 5,
+     "nohist": 2,
+     "nov9": 6,
+     "score": 6,
+     "street": 5
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "72",
+    "today": [
+     "personal services"
+    ]
+   },
+   {
+    "address": "3226",
+    "position": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "shown": {
+     "all": 1,
+     "h40": 1,
+     "nohist": 1,
+     "nov9": 1,
+     "score": 1,
+     "street": 1
+    },
+    "side": "71",
+    "today": [
+     "food & drink",
+     "personal services",
+     "retail goods"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "id": "score",
+    "name": "The score, history up to 1960",
+    "rank": 0.5499,
+    "shown": 20,
+    "top": 11
+   },
+   {
+    "id": "nohist",
+    "name": "The same score with no history",
+    "rank": 0.4481,
+    "shown": 17,
+    "top": 7
+   },
+   {
+    "id": "street",
+    "name": "What is common on the street",
+    "rank": 0.6532,
+    "shown": 27,
+    "top": 19
+   },
+   {
+    "id": "nov9",
+    "name": "The score with the weights agreed on 9 November",
+    "rank": 0.5325,
+    "shown": 21,
+    "top": 10
+   },
+   {
+    "id": "h40",
+    "name": "The score, history up to 1940",
+    "rank": 0.5503,
+    "shown": 20,
+    "top": 12
+   },
+   {
+    "id": "all",
+    "name": "The score, every history record",
+    "rank": 0.5575,
+    "shown": 20,
+    "top": 11
+   }
+  ],
+  "score_against_common_on_the_street": {
+   "rank": {
+    "difference": -0.1033,
+    "interval_95": [
+     -0.2876,
+     0.0292
+    ],
+    "only_the_first_hits": 12,
+    "only_the_second_hits": 18,
+    "with_one_block_side_left_out": [
+     -0.172,
+     -0.0764
+    ]
+   },
+   "shown": {
+    "difference": -0.1892,
+    "interval_95": [
+     -0.3125,
+     -0.0789
+    ],
+    "only_the_first_hits": 1,
+    "only_the_second_hits": 8,
+    "with_one_block_side_left_out": [
+     -0.25,
+     -0.1613
+    ]
+   },
+   "top": {
+    "difference": -0.2162,
+    "interval_95": [
+     -0.4848,
+     -0.0208
+    ],
+    "only_the_first_hits": 6,
+    "only_the_second_hits": 14,
+    "with_one_block_side_left_out": [
+     -0.3103,
+     -0.1613
+    ]
+   }
+  },
+  "score_against_no_history": {
+   "rank": {
+    "difference": 0.1018,
+    "interval_95": [
+     -0.0015,
+     0.196
+    ],
+    "only_the_first_hits": 14,
+    "only_the_second_hits": 4,
+    "with_one_block_side_left_out": [
+     0.0452,
+     0.1306
+    ]
+   },
+   "shown": {
+    "difference": 0.0811,
+    "interval_95": [
+     -0.1613,
+     0.2444
+    ],
+    "only_the_first_hits": 7,
+    "only_the_second_hits": 4,
+    "with_one_block_side_left_out": [
+     0,
+     0.1613
+    ]
+   },
+   "top": {
+    "difference": 0.1081,
+    "interval_95": [
+     0,
+     0.2791
+    ],
+    "only_the_first_hits": 5,
+    "only_the_second_hits": 1,
+    "with_one_block_side_left_out": [
+     0,
+     0.1379
+    ]
+   }
+  },
+  "seed": 20261129,
+  "storefronts": 37,
+  "storefronts_per_block_side": [
+   2,
+   6,
+   3,
+   8,
+   3,
+   9,
+   6
+  ],
+  "verdict": "includes zero"
+ },
  "storefronts": 62,
  "top_candidates": {
   "2900": {

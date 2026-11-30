@@ -13,8 +13,10 @@ described in `team/validation/README.md`. Every number below is filled in from `
   under a cap, with a rent-pressure watch. For the space, a rent range from listed rents.
 - **Who it is for.** Planning conversations, tenant recruiting and owner outreach. It is a pilot for the Property
   Dossier.
-- **Status.** A working draft. No part of it has been checked by a second person, and the score has not been tested
-  as a whole.
+- **Status.** A working draft. No part of it has been checked by a second person. The candidates were tested once,
+  on block sides held out (<!--=retest.run_on-->29 November 2026<!--/-->): the test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->, and a plain guess
+  <!--=retest.a_plain_guess_against_the_score-->does better than<!--/--> the score. Read the candidates as a list with evidence grades, not as
+  a recommendation.
 
 ## What it must not be used for
 
@@ -125,7 +127,7 @@ above is on the Evidence tab. The two inputs come back when they are sourced bui
 | The same with all sources. Not a test: the references were built from the same sponsor records | <!--=evidence.extractor_against_hand_timelines.all_sources.recall-->78<!--/-->% | the same |
 | Does history predict use today? Back-test v2, corrected 17 November 2026, on <!--=backtest.parcels-->52<!--/--> Greenmount parcels outside the frontage, records up to 1960 | **Does not pass the agreed rule.** p = <!--=backtest.p_1960|p-->0.055<!--/--> (<!--=backtest.p_1960_before_leak_fix|p-->0.023<!--/--> before the leak was fixed). On blocks the model had not seen, the forecast error goes from <!--=backtest.held_out_log_loss.0|f4-->0.6070<!--/--> to <!--=backtest.held_out_log_loss.1|f4-->0.6050<!--/-->, a gain that cannot be told from zero, and the ranking measure from <!--=backtest.held_out_auc.0|f3-->0.631<!--/--> to <!--=backtest.held_out_auc.1|f3-->0.632<!--/-->. Ordinary storefront trades alone: p = <!--=backtest.p_1960_storefront_trades_only|p-->0.455<!--/--> | `team/validation` |
 | First back-test (hit or miss, frontage, records up to 1960) | <!--=backtest.first_back_test_1960.hit-->21<!--/--> of <!--=backtest.first_back_test_1960.of-->35<!--/-->, against <!--=backtest.first_back_test_1960.plain_guess-->22<!--/--> for a plain guess | Evidence and method |
-| The score as a whole | Not tested yet. The test planned for 30 November to 6 December holds out block sides and compares the candidates with a ranking that has no history | |
+| Do the candidates include the use that is really there? <!--=retest.storefronts-->37<!--/--> storefronts in use, one block side held out at a time, history up to 1960 (<!--=retest.run_on-->29 November 2026<!--/-->; the plan was pushed before the code, in the same working session) | **The test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->.** The use today is among the three candidates at <!--=retest.shown.score-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> with history and <!--=retest.shown.nohist-->17<!--/--> without: <!--=retest.score_against_no_history.shown.difference|pts-->+8<!--/--> points (95% interval <!--=retest.score_against_no_history.shown.interval_95.0|pts-->-16<!--/--> to <!--=retest.score_against_no_history.shown.interval_95.1|pts-->+24<!--/-->). A plain guess, the three most common kinds of use on the other block sides, hits at <!--=retest.shown.street-->27<!--/-->: the score is <!--=retest.score_against_common_on_the_street.shown.difference|pts-->-19<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.shown.interval_95.0|pts-->-31<!--/--> to <!--=retest.score_against_common_on_the_street.shown.interval_95.1|pts-->-8<!--/-->) against it. With the weights agreed on 9 November: <!--=retest.shown.nov9-->21<!--/--> | Evidence and method; `team/validation/README.md` |
 | Rent ranges on listings the model had not seen | <!--=comps.held_out.inside_widened_range-->48<!--/--> of <!--=comps.held_out.rows-->59<!--/--> inside the widened range | `team/comps` |
 | What a reader sees | A browser test opens every tab and the panel of every building | `test_page_browser.py` |
 | The rules of the page | Tests for the empty list, houses, history without today's tenant, the evidence grades, ground floors and the statements removed after the review | `test_page_rules.py` |
@@ -144,6 +146,11 @@ above is on the Evidence tab. The two inputs come back when they are sourced bui
 - **History and the use today.** On blocks the model had not seen, history adds nothing measurable for ordinary
   storefront trades. What signal there is comes from garages: all <!--=backtest.automotive.of_which_today-->4<!--/--> parcels with
   an automotive record before 1960 are automotive today.
+- **The candidates against a plain guess.** On block sides held out, naming the three most common kinds of use on
+  the street <!--=retest.a_plain_guess_against_the_score-->does better than<!--/--> the score (<!--=retest.shown.street-->27<!--/--> of <!--=retest.storefronts-->37<!--/-->
+  storefronts against <!--=retest.shown.score-->20<!--/-->). Part of the gap is intended: the room-on-the-block input lowers the
+  score of a use that is already common, and the use today is what survived. The test cannot say which reading is
+  right for the empty storefronts, so the page does not call any candidate a recommendation.
 - **Selection.** The back-test can only use storefronts that are in use today
   (<!--=backtest.frontage_storefronts_tested-->38<!--/--> on the frontage). The candidates are for the
   <!--=backtest.frontage_empty_storefronts_not_tested-->24<!--/--> that are empty.

@@ -11,6 +11,8 @@ What it guards (the sponsor's review of 17 November 2026):
     on a block side unless the street already has them;
   - the saved numbers the documents quote (out/page_numbers.json) are what the page gives today;
   - no broken number when a reader marks every storefront empty or in use, and nothing past the edge of a phone screen.
+  - the test of the candidates on the Evidence tab says what was saved, in the words its plan fixed, names no candidate
+    for a building in use, and does not move with what a reader marks.
 """
 import json
 import os
@@ -195,6 +197,69 @@ class TestPage(unittest.TestCase):
                 return [document.documentElement.scrollWidth - W, out.slice(0, 3)]; }""")
             self.assertEqual(out, [0, []], v)
         page.context.close()
+
+    def test_91_the_test_of_the_candidates_is_on_the_evidence_tab_as_saved(self):
+        """The Evidence tab states the result of the test of the candidates with the saved numbers, in the words the
+        plan fixed for that result, and its storefront table names no candidate for a building in use."""
+        with open(os.path.join(HERE, 'out', 'page_numbers.json'), encoding='utf-8') as fh:
+            T = json.load(fh)['retest']
+        rows, n = {r['id']: r for r in T['rows']}, T['storefronts']
+        self.tab('e')
+        card = self.page.inner_text('#rtest')
+        says = {'above': 'more often with history than without', 'includes zero': 'The test does not show that history improves the candidates',
+                'below': 'history made the candidates worse'}[T['verdict']]
+        self.assertIn(says, card)
+        self.assertIn(f"{rows['score']['shown']} of {n}", card)
+        self.assertIn(f"against {rows['nohist']['shown']} of {n} without", card)
+        self.assertIn('PLAN_retest_candidates.md', card)
+        got = self.page.evaluate("""() => [...document.querySelectorAll('#rtest table')].map(t => [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(c => c.textContent.trim())))""")
+        self.assertEqual(len(got), 3)
+        main, kinds, per = got
+        self.assertEqual(len(main), 6)
+        for cells, r in zip(main, T['rows']):                                   # the six rows of the plan, in its order
+            self.assertTrue(cells[0].startswith(r['name']), cells[0])
+            self.assertTrue(cells[1].startswith(f"{r['shown']} of {n} "), cells)
+            self.assertTrue(cells[2].startswith(f"{r['top']} of {n} "), cells)
+            self.assertEqual(cells[3], f"{r['rank']:.2f}")
+        self.assertEqual([c[0] for c in kinds], [k['kind'] for k in T['by_kind_of_use_today']])
+        # storefront by storefront: an address in use, the kinds of use that are there, positions and yes or no; nothing else
+        in_use = {p['address'] for p in self.props if p['availability'] == 'occupied'}
+        today = {x['address']: x for x in T['per_storefront']}
+        self.assertEqual(len(per), n)
+        for c in per:
+            self.assertIn(c[0], in_use)
+            x = today[c[0]]
+            self.assertEqual(c[1], ' ; '.join(x['today']))
+            self.assertEqual(c[2], str(x['position']['score'] or '—'))
+            self.assertEqual(c[3], 'yes' if x['shown']['score'] else 'no')
+            self.assertEqual(c[4], str(x['position']['nohist'] or '—'))
+            self.assertEqual(c[5], 'yes' if x['shown']['nohist'] else 'no')
+            self.assertEqual(c[6], str(x['position']['street'] or '—'))
+            self.assertEqual(len(c), 7)
+        self.assertIsNone(DOLLARS.search(card))
+        # the known limits and the roadmap no longer say the test is still to come
+        self.assertNotIn('has not been tested as a whole', self.page.inner_text('#limits'))
+        self.tab('r')
+        self.assertNotIn('Test the recommendation itself', self.page.inner_text('body'))
+        self.assertIn('The test was run on 29 November', self.page.inner_text('#miles'))
+        self.tab('b')
+
+    def test_92_the_test_of_the_candidates_does_not_move_with_what_a_reader_marks(self):
+        """A reader who has marked every storefront empty, or every one in use, opens the page and sees the same test:
+        it always starts from the tenant list and from the weights its plan fixed."""
+        with open(os.path.join(HERE, 'out', 'page_numbers.json'), encoding='utf-8') as fh:
+            saved = json.load(fh)['retest']
+        shops = [p['id'] for p in self.props if p['availability'] != 'house']
+        for mark in ('empty', 'occupied'):
+            page = self.browser.new_context(viewport={'width': 1440, 'height': 900}).new_page()
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
+            page.add_init_script('localStorage.setItem("gm-empty-v1", %s)' % json.dumps(json.dumps({'set': 'team', 'marks': {i: mark for i in shops}})))
+            page.goto('file://' + os.path.join(HERE, 'index.html'))
+            page.wait_for_function('typeof window.__ptu === "function"')
+            n = page.evaluate('window.__ptu()')
+            self.assertEqual(n['empty'], 62 if mark == 'empty' else 0)          # the marks did take
+            self.assertEqual(n['retest'], saved, mark)
+            page.context.close()
 
 
 if __name__ == '__main__':

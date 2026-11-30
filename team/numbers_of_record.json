@@ -320,6 +320,172 @@
    "of_empty": 4
   }
  },
+ "retest": {
+  "plan": "team/validation/PLAN_retest_candidates.md",
+  "storefronts": 37,
+  "block_sides": 7,
+  "shown": {
+   "score": 20,
+   "nohist": 17,
+   "street": 27,
+   "nov9": 21,
+   "h40": 20,
+   "all": 20
+  },
+  "top": {
+   "score": 11,
+   "nohist": 7,
+   "street": 19,
+   "nov9": 10,
+   "h40": 12,
+   "all": 11
+  },
+  "rank": {
+   "score": 0.5499,
+   "nohist": 0.4481,
+   "street": 0.6532,
+   "nov9": 0.5325,
+   "h40": 0.5503,
+   "all": 0.5575
+  },
+  "share_shown": {
+   "score": 0.5405405405405406,
+   "nohist": 0.4594594594594595,
+   "street": 0.7297297297297297,
+   "nov9": 0.5675675675675675,
+   "h40": 0.5405405405405406,
+   "all": 0.5405405405405406
+  },
+  "row_names": {
+   "score": "The score, history up to 1960",
+   "nohist": "The same score with no history",
+   "street": "What is common on the street",
+   "nov9": "The score with the weights agreed on 9 November",
+   "h40": "The score, history up to 1940",
+   "all": "The score, every history record"
+  },
+  "score_against_no_history": {
+   "rank": {
+    "difference": 0.1018,
+    "interval_95": [
+     -0.0015,
+     0.196
+    ],
+    "only_the_first_hits": 14,
+    "only_the_second_hits": 4,
+    "with_one_block_side_left_out": [
+     0.0452,
+     0.1306
+    ]
+   },
+   "shown": {
+    "difference": 0.0811,
+    "interval_95": [
+     -0.1613,
+     0.2444
+    ],
+    "only_the_first_hits": 7,
+    "only_the_second_hits": 4,
+    "with_one_block_side_left_out": [
+     0,
+     0.1613
+    ]
+   },
+   "top": {
+    "difference": 0.1081,
+    "interval_95": [
+     0,
+     0.2791
+    ],
+    "only_the_first_hits": 5,
+    "only_the_second_hits": 1,
+    "with_one_block_side_left_out": [
+     0,
+     0.1379
+    ]
+   }
+  },
+  "score_against_common_on_the_street": {
+   "rank": {
+    "difference": -0.1033,
+    "interval_95": [
+     -0.2876,
+     0.0292
+    ],
+    "only_the_first_hits": 12,
+    "only_the_second_hits": 18,
+    "with_one_block_side_left_out": [
+     -0.172,
+     -0.0764
+    ]
+   },
+   "shown": {
+    "difference": -0.1892,
+    "interval_95": [
+     -0.3125,
+     -0.0789
+    ],
+    "only_the_first_hits": 1,
+    "only_the_second_hits": 8,
+    "with_one_block_side_left_out": [
+     -0.25,
+     -0.1613
+    ]
+   },
+   "top": {
+    "difference": -0.2162,
+    "interval_95": [
+     -0.4848,
+     -0.0208
+    ],
+    "only_the_first_hits": 6,
+    "only_the_second_hits": 14,
+    "with_one_block_side_left_out": [
+     -0.3103,
+     -0.1613
+    ]
+   }
+  },
+  "the_interval_of_the_deciding_comparison": "includes zero",
+  "shows_that_history_improves_the_candidates": false,
+  "the_test": "does not show that history improves the candidates",
+  "a_plain_guess_against_the_score": "does better than",
+  "run_on": "29 November 2026",
+  "by_kind_of_use_today": {
+   "retail goods": {
+    "storefronts": 19,
+    "nohist": 7,
+    "score": 11,
+    "street": 19
+   },
+   "food & drink": {
+    "storefronts": 8,
+    "nohist": 8,
+    "score": 8,
+    "street": 8
+   },
+   "office": {
+    "storefronts": 5,
+    "nohist": 0,
+    "score": 1,
+    "street": 0
+   },
+   "personal services": {
+    "storefronts": 5,
+    "nohist": 5,
+    "score": 3,
+    "street": 3
+   },
+   "institutional & religious": {
+    "storefronts": 3,
+    "nohist": 0,
+    "score": 0,
+    "street": 0
+   }
+  },
+  "draws": 10000,
+  "seed": 20261129
+ },
  "plan": {
   "cap_broken": [],
   "evidence": {

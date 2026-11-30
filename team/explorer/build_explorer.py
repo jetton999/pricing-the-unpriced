@@ -138,6 +138,12 @@ def proven_from(keep):
 # reading for the comparison the page publishes.
 proven = proven_from(lambda e: not CURRENT(e))
 proven_with_today = proven_from(lambda e: True)
+# History up to a cut-off year, for the test of the candidates (team/validation/PLAN_retest_candidates.md): a record
+# dated after the cut-off could describe the business that is there today. The sponsor's summary rows of the National
+# Register entry file a 2013 use under the build year; they are already left uncoded above, and are named here too.
+CUTS = (1960, 1940)
+proven_to = {cut: proven_from(lambda e, cut=cut: not CURRENT(e) and int(e['year']) <= cut and 'Use as of 2013' not in e['text'])
+             for cut in CUTS}
 
 screen = []
 for pid, p in props.items():
@@ -249,6 +255,7 @@ for s in screen:
     hrow = lambda r: [r['nd'], r['ne'], r['nsrc'], r['first'], r['last'], round(r['bar_share'], 2)]
     h_now = {r['cat']: hrow(r) for r in proven[pid] if r['cat'] != 'vacant'}
     h_old = {r['cat']: hrow(r) for r in proven_with_today[pid] if r['cat'] != 'vacant'}
+    h_to = {cut: {r['cat']: hrow(r) for r in proven_to[cut][pid] if r['cat'] != 'vacant'} for cut in CUTS}
     data['props'].append(dict(
         id=pid, address=s['address'].replace(' Greenmount Ave', ''), side=s['side'], sqft=s['sqft'], zoning=s['zoning'],
         gf=gfl['lo'], gf_hi=gfl['hi'], gf_note=gfl['note'], tour=s['tour'], status=s['status'], tenant=s['tenant'], uses_now=s['uses_now'],
@@ -256,7 +263,7 @@ for s in screen:
         availability=s['availability'], evidence=s['evidence'], decades=s['decades'], proven=s['proven'],
         cand1=s['cand1'], cand1_why=s['cand1_why'], cand2=s['cand2'],
         lat=float(g.get('latitude') or 0), lon=float(g.get('longitude') or 0), ring=ring(pid),
-        h=h_now, h0=h_old if h_old != h_now else None,
+        h=h_now, h0=h_old if h_old != h_now else None, h60=h_to[1960], h40=h_to[1940],
         story=story.get(pid, [0, 0]), now=sorted(c for c in parcel_now[pid] if c != 'vacant'), occ=pid in occupied,
         strip={str(d): c.most_common(1)[0][0] for d, c in strip.items()},
         ev=[dict(y=e['year'], src=SRC.get(e['source'], e['source'].replace('sponsor:', 'sponsor ').replace('_', ' ')),
