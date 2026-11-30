@@ -6,6 +6,11 @@ on held-out blocks the gain from history cannot be told from zero. What signal t
 ordinary storefront trades (food and drink, retail goods, personal services) history adds nothing measurable beyond
 how common each use is on the street: p = <!--=backtest.p_1960_storefront_trades_only|p-->0.455<!--/-->.
 
+**The candidates themselves (<!--=retest.run_on-->29 November 2026<!--/-->).** A second test asks whether the candidates the page shows include
+the use that is really there, on block sides held out. It <!--=retest.the_test-->does not show that history improves the candidates<!--/-->: <!--=retest.shown.score-->20<!--/--> of
+<!--=retest.storefronts-->37<!--/--> storefronts in use with history, <!--=retest.shown.nohist-->17<!--/--> without, and
+<!--=retest.shown.street-->27<!--/--> for a plain guess. The section is below.
+
 Every number in this file is filled in from `team/NUMBERS.md`. The full tables are in `out/backtest_v2.md`, which
 `backtest.py` writes on every run, and `out/backtest_v2.json` holds every run.
 
@@ -77,11 +82,78 @@ history on record before 1960 (<!--=backtest.decades_on_record_empty_against_in_
 <!--=backtest.mix_of_uses_on_record_empty_against_in_use.p|p-->0.177<!--/-->). That does not show the empty storefronts behave like
 the ones in use; it shows only that their records look alike.
 
+## The test of the candidates themselves (<!--=retest.run_on-->29 November 2026<!--/-->)
+
+The back-test asks whether a use on record predicts the use today. This test asks about what the page puts in front
+of a reader, as the sponsor's review asked (finding C2). The plan is `PLAN_retest_candidates.md`. It was committed
+and pushed on its own before any code for the test existed, so its rows, measures and seed could not be chosen after
+seeing a result. It was not lodged with anyone outside the team, so it is a dated plan and not a pre-registration.
+
+**How.** For each of the <!--=retest.storefronts-->37<!--/--> storefronts in use (one business in two street numbers counted once), the page hides
+everything it knows about today on that storefront's block side, uses history up to 1960 only, and ranks the uses as
+it would for an empty storefront. The ranking is then compared with the kind of use that is really there. The
+<!--=retest.block_sides-->7<!--/--> block sides are held out one at a time.
+
+**Result. The test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->.** The use today is among the three candidates the panel would show at
+<!--=retest.shown.score-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> storefronts with history and at <!--=retest.shown.nohist-->17<!--/--> without: a difference of
+<!--=retest.score_against_no_history.shown.difference|pts-->+8<!--/--> points (95% interval <!--=retest.score_against_no_history.shown.interval_95.0|pts-->-16<!--/--> to <!--=retest.score_against_no_history.shown.interval_95.1|pts-->+24<!--/-->). The interval <!--=retest.the_interval_of_the_deciding_comparison-->includes zero<!--/-->. On the same measure a
+plain guess, the three most common kinds of use on the other block sides, <!--=retest.a_plain_guess_against_the_score-->does better than<!--/-->
+the score: <!--=retest.shown.street-->27<!--/--> of <!--=retest.storefronts-->37<!--/-->, which puts the score at <!--=retest.score_against_common_on_the_street.shown.difference|pts-->-19<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.shown.interval_95.0|pts-->-31<!--/--> to <!--=retest.score_against_common_on_the_street.shown.interval_95.1|pts-->-8<!--/-->) against it.
+
+| Ranking | Use today is among the three shown | Use today is the top candidate | Rank measure, 0 to 1 |
+|---|---|---|---|
+| <!--=retest.row_names.score-->The score, history up to 1960<!--/--> (the row under test) | <!--=retest.shown.score-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.score-->11<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.score|f2-->0.55<!--/--> |
+| <!--=retest.row_names.nohist-->The same score with no history<!--/--> | <!--=retest.shown.nohist-->17<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.nohist-->7<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.nohist|f2-->0.45<!--/--> |
+| <!--=retest.row_names.street-->What is common on the street<!--/--> | <!--=retest.shown.street-->27<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.street-->19<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.street|f2-->0.65<!--/--> |
+| <!--=retest.row_names.nov9-->The score with the weights agreed on 9 November<!--/--> | <!--=retest.shown.nov9-->21<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.nov9-->10<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.nov9|f2-->0.53<!--/--> |
+| <!--=retest.row_names.h40-->The score, history up to 1940<!--/--> | <!--=retest.shown.h40-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.h40-->12<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.h40|f2-->0.55<!--/--> |
+| <!--=retest.row_names.all-->The score, every history record<!--/--> (an upper bound: a recent record can describe today's business) | <!--=retest.shown.all-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.top.all-->11<!--/--> of <!--=retest.storefronts-->37<!--/--> | <!--=retest.rank.all|f2-->0.56<!--/--> |
+
+| Comparison | Among the three shown (decides) | Top candidate | Rank measure |
+|---|---|---|---|
+| The score against the same score with no history | <!--=retest.score_against_no_history.shown.difference|pts-->+8<!--/--> points (95% interval <!--=retest.score_against_no_history.shown.interval_95.0|pts-->-16<!--/--> to <!--=retest.score_against_no_history.shown.interval_95.1|pts-->+24<!--/-->) | <!--=retest.score_against_no_history.top.difference|pts-->+11<!--/--> points (95% interval <!--=retest.score_against_no_history.top.interval_95.0|pts-->0<!--/--> to <!--=retest.score_against_no_history.top.interval_95.1|pts-->+28<!--/-->) | <!--=retest.score_against_no_history.rank.difference|s2-->+0.10<!--/--> (95% interval <!--=retest.score_against_no_history.rank.interval_95.0|s2-->-0.00<!--/--> to <!--=retest.score_against_no_history.rank.interval_95.1|s2-->+0.20<!--/-->) |
+| The score against what is common on the street | <!--=retest.score_against_common_on_the_street.shown.difference|pts-->-19<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.shown.interval_95.0|pts-->-31<!--/--> to <!--=retest.score_against_common_on_the_street.shown.interval_95.1|pts-->-8<!--/-->) | <!--=retest.score_against_common_on_the_street.top.difference|pts-->-22<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.top.interval_95.0|pts-->-48<!--/--> to <!--=retest.score_against_common_on_the_street.top.interval_95.1|pts-->-2<!--/-->) | <!--=retest.score_against_common_on_the_street.rank.difference|s2-->-0.10<!--/--> (95% interval <!--=retest.score_against_common_on_the_street.rank.interval_95.0|s2-->-0.29<!--/--> to <!--=retest.score_against_common_on_the_street.rank.interval_95.1|s2-->+0.03<!--/-->) |
+
+How to read it:
+
+- **The deciding comparison was fixed in the plan:** the first measure, the first row against the second. With
+  history only, <!--=retest.score_against_no_history.shown.only_the_first_hits-->7<!--/--> storefronts hit where the ranking without history misses, and
+  <!--=retest.score_against_no_history.shown.only_the_second_hits-->4<!--/--> the other way round. With each block side left out in turn the difference runs
+  from <!--=retest.score_against_no_history.shown.with_one_block_side_left_out.0|pts-->0<!--/--> to <!--=retest.score_against_no_history.shown.with_one_block_side_left_out.1|pts-->+16<!--/--> points.
+- **The intervals are rough.** They come from resampling the <!--=retest.block_sides-->7<!--/--> block sides
+  <!--=retest.draws-->10,000<!--/--> times with a fixed seed, and <!--=retest.block_sides-->7<!--/--> groups are few.
+- **The test rewards what is common.** The use today is what survived, and retail goods is on
+  <!--=retest.by_kind_of_use_today.retail goods.storefronts-->19<!--/--> of the <!--=retest.storefronts-->37<!--/--> storefronts. The room-on-the-block input lowers
+  the score of a kind of use that is already common, on purpose, so the score can miss the use today for a reason it
+  intends. The plan said so in advance. It does not make the result a pass.
+- **By kind of use today** (among the three shown: with history, without, by what is common): retail goods
+  <!--=retest.by_kind_of_use_today.retail goods.score-->11<!--/-->, <!--=retest.by_kind_of_use_today.retail goods.nohist-->7<!--/--> and
+  <!--=retest.by_kind_of_use_today.retail goods.street-->19<!--/--> of <!--=retest.by_kind_of_use_today.retail goods.storefronts-->19<!--/-->; food and drink
+  <!--=retest.by_kind_of_use_today.food & drink.score-->8<!--/-->, <!--=retest.by_kind_of_use_today.food & drink.nohist-->8<!--/--> and
+  <!--=retest.by_kind_of_use_today.food & drink.street-->8<!--/--> of <!--=retest.by_kind_of_use_today.food & drink.storefronts-->8<!--/-->; office
+  <!--=retest.by_kind_of_use_today.office.score-->1<!--/-->, <!--=retest.by_kind_of_use_today.office.nohist-->0<!--/--> and
+  <!--=retest.by_kind_of_use_today.office.street-->0<!--/--> of <!--=retest.by_kind_of_use_today.office.storefronts-->5<!--/-->; personal services
+  <!--=retest.by_kind_of_use_today.personal services.score-->3<!--/-->, <!--=retest.by_kind_of_use_today.personal services.nohist-->5<!--/--> and
+  <!--=retest.by_kind_of_use_today.personal services.street-->3<!--/--> of <!--=retest.by_kind_of_use_today.personal services.storefronts-->5<!--/-->;
+  an institution
+  <!--=retest.by_kind_of_use_today.institutional & religious.score-->0<!--/-->, <!--=retest.by_kind_of_use_today.institutional & religious.nohist-->0<!--/--> and
+  <!--=retest.by_kind_of_use_today.institutional & religious.street-->0<!--/--> of <!--=retest.by_kind_of_use_today.institutional & religious.storefronts-->3<!--/-->. A storefront with two kinds of use is counted under both.
+  Descriptive only; the groups are small.
+- **It covers storefronts in use only.** The candidates are for the <!--=frontage.empty-->24<!--/--> that are empty, which
+  cannot be tested this way.
+
+The page computes the test, because the score lives in its script; `page_numbers.py` saves what it reports, and the
+storefront-by-storefront table is on the Evidence tab and in `team/explorer/out/page_numbers.json`. The table gives
+the position of the use that is there and names no other use for a building in use. `test_retest_candidates.py`
+rebuilds, with separate code, which storefronts are tested, the history cut at each year, the whole "common on the
+street" row, every total and every interval.
+
 ## What is not tested yet
 
-- **The score itself.** This test asks whether history predicts use. It does not test the candidates the explorer
-  puts first, which also depend on five other inputs. The next test holds out block sides and compares the
-  candidates with a ranking that has no history, with intervals (planned for 30 November to 6 December 2026).
+- **The candidates for the empty storefronts.** The test above can only use storefronts with a business today.
+  Whether a candidate would last at an empty storefront is not something these data can show.
+- **The other inputs one by one.** The test compares the score with and without history. It does not test the room
+  on the block, size or neighbour inputs separately.
 - **The first back-test** (hit or miss, frontage, records up to 1960) scored
   <!--=backtest.first_back_test_1960.hit-->21<!--/--> of <!--=backtest.first_back_test_1960.of-->35<!--/-->, against
   <!--=backtest.first_back_test_1960.plain_guess-->22<!--/--> for a plain guess. It does not beat the guess.
@@ -133,4 +205,5 @@ before any data is coded.
 ```bash
 python3 team/validation/backtest.py              # about a minute; writes out/backtest_v2.json and out/backtest_v2.md
 python3 -m unittest team/validation/test_backtest.py
+python3 -m unittest team/validation/test_retest_candidates.py    # after build_explorer.py and page_numbers.py
 ```
