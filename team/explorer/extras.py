@@ -73,6 +73,9 @@ def storefront(repo, props):
         elif p['status'] == 'vacant' and s['status'] == 'residential':   # a vacant house is not an empty storefront
             p['availability'] = 'house'
             houses += 1
+        elif p['status'] in ('vacant', 'unknown') and s['status'] == 'vacant_lot':   # a lot with no building is not a storefront either
+            p['availability'] = 'house'
+            p['nonshop'] = 'lot'
         elif p['status'] == 'occupied' and p['uses_now'] == 'residential' and s['status'] == 'residential':
             p['availability'] = 'house'                                  # a house someone lives in is not a storefront in use
             houses += 1
@@ -228,10 +231,14 @@ def apply(repo, data, private=None):
     revivals(repo, props)
     data['retail'] = retail(repo, props, private.get('brands'))
     data['sizes'] = sizes(private.get('sizes'))
+    for p in props:
+        if p['availability'] == 'house':
+            p.setdefault('nonshop', 'house')        # 'house' or 'lot': neither is a storefront, so neither is planned
     shops = [p for p in props if p['availability'] != 'house']
     as_of = max((t['accessed_on'] for t in _csv(os.path.join(repo, 'team', 'tenants', 'current_tenants_2026-10.csv')) if t['accessed_on']), default='')
     data['frontage_now'] = dict(vacant=sum(1 for p in shops if p['availability'] == 'available now'), storefronts=len(shops),
-                                houses=len(props) - len(shops), as_of=as_of)
+                                houses=sum(1 for p in props if p.get('nonshop') == 'house'),
+                                lots=sum(1 for p in props if p.get('nonshop') == 'lot'), as_of=as_of)
     data['nbhd'] = neighbourhoods(repo, {p['id'] for p in props}, data['sizes']['formats']['shop']['typical'], data['frontage_now'])
     photos(repo, props)
     data['legacy_stats'] = legacy(repo, props)

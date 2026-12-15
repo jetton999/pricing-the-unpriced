@@ -100,11 +100,21 @@ property_id,address,start_year,end_year,use_category,subcategories,occupant,stat
 715,3000 Greenmount Ave,1960,1960,institutional & religious,,Wolfe's Florist,stated,single record,1,sponsor 1,incident 11523
 715,3000 Greenmount Ave,2011,2011,institutional & religious,,,stated,single record,1,nr_inventory 1,"NR nomination B-5229 p. 29 (use at fieldwork, c. 2011)"
 715,3000 Greenmount Ave,2026,2026,retail goods,,Urban Reads Bookstore,stated,single record,1,current_2026 1,Book Signing with Antonia Hylton - Urban Reads Bookstore (event page)
+716,3001 Greenmount Ave,1907,1921,production & light industry,,,stated,repeated (2+ records),10,polk_directory 10,Polk 1907: 1001 York rd (now 3001 Greenmount) | Polk 1908: 1001 York rd (now 3001 Greenmount) | Polk 1912: 1001 York rd (now 3001 Greenmount) | Polk 1913: 1001 York rd (now 3001 Greenmount) | Polk 1914: 3001 Greenmount av | Polk 1914: 3003 Greenmount av | Polk 1915: 3003 Greenmount av | Polk 1918: 3001 Greenmount av | ...
+716,3001 Greenmount Ave,1922,1928,office,,,stated,documented (2+ source types),7,polk_directory 5; sponsor 1; sanborn 1,Polk 1922: 3001 Greenmount av | Polk 1922: 3001 Greenmount av | Polk 1922: 3001 Greenmount av | Polk 1923: 3001 Greenmount av | Polk 1923: 3001 Greenmount av | incident 10290 | Sanborn 1928 sheet 735
+716,3001 Greenmount Ave,1925,1925,automotive,,,stated,single record,1,permit_card 1,BRG48-53 image 677-0685 line 1
+716,3001 Greenmount Ave,1953,1953,office,,,stated,single record,1,sanborn 1,Sanborn 1953 sheet 735
+717,3005 Greenmount Ave,1912,1920,production & light industry,,,stated,repeated (2+ records),2,sponsor 2,incident 41307 | incident 10291
+717,3005 Greenmount Ave,1912,1912,food & drink,food retail,,stated,single record,1,sponsor 1,incident 41301
+717,3005 Greenmount Ave,1912,1920,retail goods,store building (generic),,stated,repeated (2+ records),3,sponsor 3,incident 41302 | incident 41303 | incident 41308
+717,3005 Greenmount Ave,1925,1928,residential,private garage,,stated,documented (2+ source types),3,permit_card 2; sanborn 1,BRG48-53 image 677-0686 line 1 | BRG48-53 image 677-0687 line 2 | Sanborn 1928 sheet 735
+717,3005 Greenmount Ave,1953,1958,residential,private garage,,stated,documented (2+ source types),2,sanborn 1; permit_card 1,Sanborn 1953 sheet 735 | BRG48-53 image 677-0686 line 4
+717,3005 Greenmount Ave,1958,1958,automotive,,,stated,repeated (2+ records),2,permit_card 2,BRG48-53 image 677-0686 line 3 | BRG48-53 image 677-0687 line 4
+717,3005 Greenmount Ave,2011,2011,personal services,,,stated,single record,1,nr_inventory 1,"NR nomination B-5229 p. 26 (use at fieldwork, c. 2011)"
+717,3005 Greenmount Ave,2026,2026,personal services,,Sudsville Laundry,stated,single record,1,current_2026 1,"Sponsor's storefront assessment, 7 October 2026 (storefront_assessments.csv)"
 718,3009 Greenmount Ave,1914,1914,institutional & religious,,,stated,single record,1,polk_directory 1,Polk 1914: 3009 Greenmount av
-718,3009 Greenmount Ave,1925,1925,residential,private garage,,inferred,single record,1,permit_card 1,BRG48-53 image 677-0687 line 2
 718,3009 Greenmount Ave,1948,1954,entertainment & assembly,recreation,,stated,repeated (2+ records),6,permit_card 6,BRG48-53 image 677-0688 line 3 | BRG48-53 image 677-0688 line 4 | BRG48-53 image 677-0688 line 5 | BRG48-53 image 677-0688 line 8 | BRG48-53 image 677-0688 line 10 | BRG48-53 image 677-0688 line 12
 718,3009 Greenmount Ave,1951,1951,institutional & religious,,,stated,single record,1,permit_card 1,BRG48-53 image 677-0688 line 6
-718,3009 Greenmount Ave,1958,1958,automotive,,,inferred,single record,1,permit_card 1,BRG48-53 image 677-0687 line 4
 718,3009 Greenmount Ave,2011,2011,institutional & religious,,,stated,single record,1,nr_inventory 1,"NR nomination B-5229 p. 26 (use at fieldwork, c. 2011)"
 718,3009 Greenmount Ave,2026,2026,institutional & religious,,The Bit Center (BIT Community Center Inc.) / The Forge,stated,single record,1,current_2026 1,About Us - The Bit Center
 719,3010 Greenmount Ave,1872,1872,food & drink,food retail,,stated,single record,1,sponsor 1,incident 41869

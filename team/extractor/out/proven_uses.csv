@@ -43,10 +43,17 @@ property_id,address,use_category,first_year,last_year,n_spans,n_records,decades,
 715,3000 Greenmount Ave,institutional & religious,1913,2011,3,3,1910 1960 2010,3,proven
 715,3000 Greenmount Ave,office,1954,1960,1,3,1950 1960,2,proven
 715,3000 Greenmount Ave,food & drink,1955,1955,1,1,1950,1,single mention
+716,3001 Greenmount Ave,production & light industry,1907,1921,1,10,1900 1910 1920,3,proven
+716,3001 Greenmount Ave,office,1922,1953,2,8,1920 1950,2,proven
+716,3001 Greenmount Ave,automotive,1925,1925,1,1,1920,1,single mention
+717,3005 Greenmount Ave,production & light industry,1912,1920,1,2,1910 1920,2,proven
+717,3005 Greenmount Ave,retail goods,1912,1920,1,3,1910 1920,2,proven
+717,3005 Greenmount Ave,residential,1925,1958,2,5,1920 1950,2,proven
+717,3005 Greenmount Ave,personal services,2011,2026,2,2,2010 2020,2,proven
+717,3005 Greenmount Ave,food & drink,1912,1912,1,1,1910,1,single mention
+717,3005 Greenmount Ave,automotive,1958,1958,1,2,1950,1,single mention
 718,3009 Greenmount Ave,institutional & religious,1914,2026,4,4,1910 1950 2010 2020,4,proven
 718,3009 Greenmount Ave,entertainment & assembly,1948,1954,1,6,1940 1950,2,proven
-718,3009 Greenmount Ave,residential,1925,1925,1,1,1920,1,single mention
-718,3009 Greenmount Ave,automotive,1958,1958,1,1,1950,1,single mention
 719,3010 Greenmount Ave,food & drink,1872,2011,4,15,1870 1880 1890 1900 1910 1920 2010,7,proven
 719,3010 Greenmount Ave,retail goods,1887,1977,5,7,1880 1900 1920 1950 1970,5,proven
 719,3010 Greenmount Ave,residential,1915,1953,3,7,1910 1920 1950,3,proven
