@@ -16,6 +16,7 @@ property_id,address,block_side_id,placed_by,zoning_code,year_built,structure_sqf
 760,3213 Greenmount Ave,72,coordinates,C-1,1920,4368,,true,"LEE, JUNE K",,,35,10,18,7,2,1920,2026,0,5,,
 732,3040 Greenmount Ave,67,coordinates,C-1,1920,8350,,true,O & O REALTY INC,700000,2024-10-15,38,9,28,1,2,1897,1962,0,3,,
 738,3111 Greenmount Ave,70,coordinates,C-1,1920,1656,,false,"KIM, KWANG WON",160000,2011-09-22,58,9,40,9,3,1904,1972,0,0,,yes
+717,3005 Greenmount Ave,68,added by the sponsor (7 Dec 2026),C-1,1958,5304,,true,JHQ PROPERTIES LLC,117000,1997-01-09,24,7,15,2,0,1912,1920,0,9,,
 723,3021 Greenmount Ave,68,coordinates,C-1,1920,1725,false,false,LANDMARK HOLDINGS MD LLC,140000,2024-12-07,17,7,9,1,1,1880,2013,0,4,,
 745,3122 Greenmount Ave,69,coordinates,C-1,1880,8880,false,false,"ZABLAH, JIHAD M",264000,2013-01-08,24,7,16,1,2,1912,1965,0,9,,
 762,3217 Greenmount Ave,72,coordinates,C-1,1920,3130,,true,"ALSHOUBI, ABDALHAI",567500,2026-04-09,17,7,8,2,3,1901,1968,0,1,,yes
@@ -67,6 +68,7 @@ property_id,address,block_side_id,placed_by,zoning_code,year_built,structure_sqf
 707,2944 Greenmount Ave,65,coordinates,C-1,1920,1369,false,false,"FEDD, JOHN",20000,1985-02-07,6,1,4,1,0,1914,1914,0,0,,
 708,2946 Greenmount Ave,65,coordinates,C-1,1920,952,false,false,ADUKE INVESTMENT LLC,43500,2026-03-05,5,1,3,1,0,1914,1914,0,0,,
 709,2948 Greenmount Ave,65,coordinates,C-1,1920,952,,false,"WOOD, JARED",205000,2025-08-19,6,1,4,1,0,1914,1914,0,0,,
+716,3001 Greenmount Ave,68,added by the sponsor (7 Dec 2026),C-1,0,1846,,false,JHQ PROPERTIES LLC,48000,1997-01-09,15,1,13,1,0,1928,1928,0,2,,
 733,3046 Greenmount Ave,67,coordinates,C-1,1920,840,,true,"OSTRAW, LOUIS",115000,2005-06-30,21,1,19,1,1,1910,1910,0,0,,
 741,3114 Greenmount Ave,69,coordinates,C-1,1930,1904,,false,R.H. FAMILY LLC,250000,2023-01-19,22,1,14,7,0,1901,1901,0,1,,
 744,3120 Greenmount Ave,69,coordinates,C-1,1920,2480,false,true,JMSRC LLC,275000,2024-12-18,15,1,13,1,0,1920,1920,0,4,,

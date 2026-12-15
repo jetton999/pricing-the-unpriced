@@ -41,7 +41,7 @@ Three more checks apply to Greenmount itself:
 - **Rent-pressure watch.** For any block plan, the page lists the block sides where the plan fills three or more
   storefronts at once, with the businesses already trading there, long-standing ones first. Filling several empty
   storefronts on one block side is when owners are most likely to raise rents at renewal. The plan on the page today
-  puts <!--=plan.pressure.block_sides-->4<!--/--> block sides and <!--=plan.pressure.businesses-->11<!--/--> businesses on the watch,
+  puts <!--=plan.pressure.block_sides-->4<!--/--> block sides and <!--=plan.pressure.businesses-->12<!--/--> businesses on the watch,
   <!--=plan.pressure.long_standing-->1<!--/--> of them long-standing. The rule it replaces compared rents use by use and could not
   fire (sponsor's review, 17 November 2026).
 - **Buildings in use.** They are never planned, and the page makes no recommendation and shows no rent for them.
@@ -77,7 +77,7 @@ The low-rated places kept their rating with ownership and lease terms.
 | Median sale price of homes | $84,950 (2010) | $210,000 (2023) | BNIA Vital Signs |
 | Median gross rent, census tracts 903, 904 and 905 | $713 to $804 (2006-10) | $951 to $1,190 (2019-23) | ACS table B25064 |
 | Median household income | $34,787 (2010) | $55,871 (2023) | BNIA Vital Signs |
-| Empty storefronts on this frontage | | <!--=frontage.empty-->24<!--/--> of <!--=frontage.storefronts-->62<!--/--> (November 2026) | the tenant list, which follows the sponsor's storefront audit |
+| Empty storefronts on this frontage | | <!--=frontage.empty-->24<!--/--> of <!--=frontage.storefronts-->63<!--/--> (November 2026) | the tenant list, which follows the sponsor's storefront audit |
 | Businesses at the same address for <!--=frontage.long_standing_means_years-->15<!--/--> years or more | | <!--=frontage.long_standing_businesses-->4<!--/--> | explorer, long-standing layer |
 
 The rating today is moderate. Prices and rents are rising, the Black share fell 2.9 points, and the published business

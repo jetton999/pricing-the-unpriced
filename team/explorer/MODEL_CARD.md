@@ -15,7 +15,7 @@ described in `team/validation/README.md`. Every number below is filled in from `
   Dossier.
 - **Status.** A working draft. No part of it has been checked by a second person. The candidates were tested once,
   on block sides held out (<!--=retest.run_on-->29 November 2026<!--/-->): the test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->, and a plain guess
-  <!--=retest.a_plain_guess_against_the_score-->does better than<!--/--> the score. Read the candidates as a list with evidence grades, not as
+  <!--=retest.a_plain_guess_against_the_score-->is not clearly better or worse than<!--/--> the score. Read the candidates as a list with evidence grades, not as
   a recommendation.
 
 ## What it must not be used for
@@ -31,7 +31,7 @@ described in `team/validation/README.md`. Every number below is filled in from `
 ## How it works
 
 1. **Which storefronts are empty.** The tenant list, which follows the sponsor's storefront audit of November 2026:
-   <!--=frontage.empty-->24<!--/--> of <!--=frontage.storefronts-->62<!--/--> storefronts. <!--=frontage.houses-->7<!--/--> houses with no shop front are left
+   <!--=frontage.empty-->24<!--/--> of <!--=frontage.storefronts-->63<!--/--> storefronts. <!--=frontage.houses-->7<!--/--> houses with no shop front are left
    out. A business in two street numbers counts once.
 2. **Rules first.** C-1 zoning (the city's neighbourhood business zone, Baltimore code Table 10-301) and the Waverly
    Business Area Urban Renewal Plan remove uses that are not allowed and mark the ones that need an approval.
@@ -86,31 +86,31 @@ page on every run.
 
 | Ranking | Storefronts where a cafe or restaurant is the top candidate | Top candidate differs from the default ranking |
 |---|---|---|
-| Default since <!--=score.default_since-->24 November 2026<!--/-->: community and precedents at no weight | <!--=score.top_candidate_is_a_cafe.of_storefronts-->29<!--/--> of <!--=frontage.storefronts-->62<!--/--> (<!--=score.top_candidate_is_a_cafe.of_empty-->7<!--/--> of the <!--=frontage.empty-->24<!--/--> empty) | |
-| The six weights agreed on 9 November 2026 | <!--=score.with_the_weights_agreed_9_nov.cafe_top-->42<!--/--> (<!--=score.with_the_weights_agreed_9_nov.cafe_top_empty-->11<!--/--> of the empty) | <!--=score.with_the_weights_agreed_9_nov.top_candidate_changes-->19<!--/--> (<!--=score.with_the_weights_agreed_9_nov.of_empty-->10<!--/--> of the empty) |
-| Heritage weight at zero | <!--=score.if_heritage_weight_is_zero.cafe_top-->13<!--/--> | <!--=score.if_heritage_weight_is_zero.top_candidate_changes-->46<!--/--> (<!--=score.if_heritage_weight_is_zero.of_empty-->15<!--/--> of the empty) |
-| Firmest records only | <!--=score.firmest_records_only.cafe_top-->35<!--/--> | <!--=score.firmest_records_only.top_candidate_changes-->13<!--/--> (<!--=score.firmest_records_only.of_empty-->7<!--/--> of the empty) |
+| Default since <!--=score.default_since-->24 November 2026<!--/-->: community and precedents at no weight | <!--=score.top_candidate_is_a_cafe.of_storefronts-->29<!--/--> of <!--=frontage.storefronts-->63<!--/--> (<!--=score.top_candidate_is_a_cafe.of_empty-->7<!--/--> of the <!--=frontage.empty-->24<!--/--> empty) | |
+| The six weights agreed on 9 November 2026 | <!--=score.with_the_weights_agreed_9_nov.cafe_top-->44<!--/--> (<!--=score.with_the_weights_agreed_9_nov.cafe_top_empty-->12<!--/--> of the empty) | <!--=score.with_the_weights_agreed_9_nov.top_candidate_changes-->21<!--/--> (<!--=score.with_the_weights_agreed_9_nov.of_empty-->11<!--/--> of the empty) |
+| Heritage weight at zero | <!--=score.if_heritage_weight_is_zero.cafe_top-->13<!--/--> | <!--=score.if_heritage_weight_is_zero.top_candidate_changes-->47<!--/--> (<!--=score.if_heritage_weight_is_zero.of_empty-->15<!--/--> of the empty) |
+| Firmest records only | <!--=score.firmest_records_only.cafe_top-->35<!--/--> | <!--=score.firmest_records_only.top_candidate_changes-->14<!--/--> (<!--=score.firmest_records_only.of_empty-->7<!--/--> of the empty) |
 | Today's tenant counted as history (the page until 21 November) | <!--=score.with_todays_tenant_as_history.cafe_top-->28<!--/--> | <!--=score.with_todays_tenant_as_history.top_candidate_changes-->4<!--/--> (<!--=score.with_todays_tenant_as_history.of_empty-->0<!--/--> of the empty) |
-| Size read from the whole building (the page until 24 November) | <!--=score.with_the_whole_building_as_the_size.cafe_top-->32<!--/--> | <!--=score.with_the_whole_building_as_the_size.top_candidate_changes-->7<!--/--> (<!--=score.with_the_whole_building_as_the_size.of_empty-->4<!--/--> of the empty) |
+| Size read from the whole building (the page until 24 November) | <!--=score.with_the_whole_building_as_the_size.cafe_top-->33<!--/--> | <!--=score.with_the_whole_building_as_the_size.top_candidate_changes-->6<!--/--> (<!--=score.with_the_whole_building_as_the_size.of_empty-->4<!--/--> of the empty) |
 
 **Why the two inputs carry no weight.** Neither comes from the building. Community is one number per use, the same at
 every storefront (<!--=score.inputs_by_use.cafe.community.0-->100<!--/--> of 100 for a cafe). Precedents differ from building to
 building, but through a library the team picked by hand, in which <!--=library.cases_with_a_cafe-->20<!--/--> of
 <!--=library.reuse_buildings-->32<!--/--> cases include a cafe or restaurant. With both at 10% a cafe started
-<!--=score.cafe_head_start_over_a_shop_with_no_record.agreed_9_nov-->15<!--/--> points ahead of a shop at a building with no record at
+<!--=score.cafe_head_start_over_a_shop_with_no_record.agreed_9_nov-->14<!--/--> points ahead of a shop at a building with no record at
 all; with the default it starts <!--=score.cafe_head_start_over_a_shop_with_no_record.default-->6<!--/--> ahead
 (<!--=score.a_building_with_no_record_scores.cafe-->54<!--/--> against <!--=score.a_building_with_no_record_scores.shop-->48<!--/--> of 100), from the
 street's record and the room on the block. Top candidates with no record of the use at the address fall from
-<!--=score.with_the_weights_agreed_9_nov.top_candidates_with_no_record_of_the_use-->14<!--/--> to <!--=score.evidence_behind_top_candidates.none-->9<!--/-->, and those that score no
+<!--=score.with_the_weights_agreed_9_nov.top_candidates_with_no_record_of_the_use-->15<!--/--> to <!--=score.evidence_behind_top_candidates.none-->9<!--/-->, and those that score no
 higher than at a building with no record from <!--=score.with_the_weights_agreed_9_nov.top_candidates_no_higher_than_no_record-->5<!--/--> to
 <!--=score.top_candidate_no_higher_than_no_record-->0<!--/-->.
 
 **What the default does not fix.** A cafe is still the top candidate on about half of the storefronts, and with the
-heritage weight at zero the top candidate changes on <!--=score.if_heritage_weight_is_zero.top_candidate_changes-->46<!--/--> of
-<!--=frontage.storefronts-->62<!--/-->, so the ranking now rests on the history input, which the back-test has not shown to predict
-use today (see "How it was checked"). Of the <!--=frontage.storefronts-->62<!--/--> top candidates,
+heritage weight at zero the top candidate changes on <!--=score.if_heritage_weight_is_zero.top_candidate_changes-->47<!--/--> of
+<!--=frontage.storefronts-->63<!--/-->, so the ranking now rests on the history input, which the back-test has not shown to predict
+use today (see "How it was checked"). Of the <!--=frontage.storefronts-->63<!--/--> top candidates,
 <!--=score.evidence_behind_top_candidates.two-->43<!--/--> rest on two kinds of source at the address,
-<!--=score.evidence_behind_top_candidates.one-->8<!--/--> on one kind, <!--=score.evidence_behind_top_candidates.placed-->2<!--/--> on inference only and
+<!--=score.evidence_behind_top_candidates.one-->8<!--/--> on one kind, <!--=score.evidence_behind_top_candidates.placed-->3<!--/--> on inference only and
 <!--=score.evidence_behind_top_candidates.none-->9<!--/--> have no record of the use there.
 
 **To be confirmed by the sponsor.** The six weights were agreed with the sponsor by email on 9 November 2026. The
@@ -125,9 +125,9 @@ above is on the Evidence tab. The two inputs come back when they are sourced bui
 |---|---|---|
 | Extractor against four hand-built timelines, using only sources that were not used to build them | finds <!--=evidence.extractor_against_hand_timelines.independent.recall-->28<!--/-->% of the reference uses (<!--=evidence.extractor_against_hand_timelines.independent.found-->9<!--/--> of <!--=evidence.extractor_against_hand_timelines.independent.rows-->32<!--/-->); the research plan's target is 90% | `team/extractor/out/validation.md` |
 | The same with all sources. Not a test: the references were built from the same sponsor records | <!--=evidence.extractor_against_hand_timelines.all_sources.recall-->78<!--/-->% | the same |
-| Does history predict use today? Back-test v2, corrected 17 November 2026, on <!--=backtest.parcels-->52<!--/--> Greenmount parcels outside the frontage, records up to 1960 | **Does not pass the agreed rule.** p = <!--=backtest.p_1960|p-->0.055<!--/--> (<!--=backtest.p_1960_before_leak_fix|p-->0.023<!--/--> before the leak was fixed). On blocks the model had not seen, the forecast error goes from <!--=backtest.held_out_log_loss.0|f4-->0.6070<!--/--> to <!--=backtest.held_out_log_loss.1|f4-->0.6050<!--/-->, a gain that cannot be told from zero, and the ranking measure from <!--=backtest.held_out_auc.0|f3-->0.631<!--/--> to <!--=backtest.held_out_auc.1|f3-->0.632<!--/-->. Ordinary storefront trades alone: p = <!--=backtest.p_1960_storefront_trades_only|p-->0.455<!--/--> | `team/validation` |
-| First back-test (hit or miss, frontage, records up to 1960) | <!--=backtest.first_back_test_1960.hit-->21<!--/--> of <!--=backtest.first_back_test_1960.of-->35<!--/-->, against <!--=backtest.first_back_test_1960.plain_guess-->22<!--/--> for a plain guess | Evidence and method |
-| Do the candidates include the use that is really there? <!--=retest.storefronts-->37<!--/--> storefronts in use, one block side held out at a time, history up to 1960 (<!--=retest.run_on-->29 November 2026<!--/-->; the plan was pushed before the code, in the same working session) | **The test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->.** The use today is among the three candidates at <!--=retest.shown.score-->20<!--/--> of <!--=retest.storefronts-->37<!--/--> with history and <!--=retest.shown.nohist-->17<!--/--> without: <!--=retest.score_against_no_history.shown.difference|pts-->+8<!--/--> points (95% interval <!--=retest.score_against_no_history.shown.interval_95.0|pts-->-16<!--/--> to <!--=retest.score_against_no_history.shown.interval_95.1|pts-->+24<!--/-->). A plain guess, the three most common kinds of use on the other block sides, hits at <!--=retest.shown.street-->27<!--/-->: the score is <!--=retest.score_against_common_on_the_street.shown.difference|pts-->-19<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.shown.interval_95.0|pts-->-31<!--/--> to <!--=retest.score_against_common_on_the_street.shown.interval_95.1|pts-->-8<!--/-->) against it. With the weights agreed on 9 November: <!--=retest.shown.nov9-->21<!--/--> | Evidence and method; `team/validation/README.md` |
+| Does history predict use today? Back-test v2, corrected 17 November 2026, on <!--=backtest.parcels-->52<!--/--> Greenmount parcels outside the frontage, records up to 1960 | **Does not pass the agreed rule.** p = <!--=backtest.p_1960|p-->0.055<!--/--> (<!--=backtest.p_1960_before_leak_fix|p-->0.023<!--/--> before the leak was fixed). On blocks the model had not seen, the forecast error goes from <!--=backtest.held_out_log_loss.0|f4-->0.6076<!--/--> to <!--=backtest.held_out_log_loss.1|f4-->0.6059<!--/-->, a gain that cannot be told from zero, and the ranking measure from <!--=backtest.held_out_auc.0|f3-->0.618<!--/--> to <!--=backtest.held_out_auc.1|f3-->0.624<!--/-->. Ordinary storefront trades alone: p = <!--=backtest.p_1960_storefront_trades_only|p-->0.455<!--/--> | `team/validation` |
+| First back-test (hit or miss, frontage, records up to 1960) | <!--=backtest.first_back_test_1960.hit-->21<!--/--> of <!--=backtest.first_back_test_1960.of-->36<!--/-->, against <!--=backtest.first_back_test_1960.plain_guess-->22<!--/--> for a plain guess | Evidence and method |
+| Do the candidates include the use that is really there? <!--=retest.storefronts-->38<!--/--> storefronts in use, one block side held out at a time, history up to 1960 (<!--=retest.run_on-->29 November 2026<!--/-->; the plan was pushed before the code, in the same working session) | **The test <!--=retest.the_test-->does not show that history improves the candidates<!--/-->.** The use today is among the three candidates at <!--=retest.shown.score-->20<!--/--> of <!--=retest.storefronts-->38<!--/--> with history and <!--=retest.shown.nohist-->20<!--/--> without: <!--=retest.score_against_no_history.shown.difference|pts-->0<!--/--> points (95% interval <!--=retest.score_against_no_history.shown.interval_95.0|pts-->-23<!--/--> to <!--=retest.score_against_no_history.shown.interval_95.1|pts-->+16<!--/-->). A plain guess, the three most common kinds of use on the other block sides, hits at <!--=retest.shown.street-->23<!--/-->: the score is <!--=retest.score_against_common_on_the_street.shown.difference|pts-->-8<!--/--> points (95% interval <!--=retest.score_against_common_on_the_street.shown.interval_95.0|pts-->-30<!--/--> to <!--=retest.score_against_common_on_the_street.shown.interval_95.1|pts-->+14<!--/-->) against it. With the weights agreed on 9 November: <!--=retest.shown.nov9-->21<!--/--> | Evidence and method; `team/validation/README.md` |
 | Rent ranges on listings the model had not seen | <!--=comps.held_out.inside_widened_range-->48<!--/--> of <!--=comps.held_out.rows-->59<!--/--> inside the widened range | `team/comps` |
 | What a reader sees | A browser test opens every tab and the panel of every building | `test_page_browser.py` |
 | The rules of the page | Tests for the empty list, houses, history without today's tenant, the evidence grades, ground floors and the statements removed after the review | `test_page_rules.py` |
@@ -137,24 +137,24 @@ above is on the Evidence tab. The two inputs come back when they are sourced bui
 
 ## Where it fails or is weak
 
-- **Records on the wrong building.** <!--=evidence.placed_by_the_next_parcel-->691<!--/--> history rows
+- **Records on the wrong building.** <!--=evidence.placed_by_the_next_parcel-->696<!--/--> history rows
   (<!--=evidence.share_placed_by_the_next_parcel|pct-->21%<!--/-->) were placed by the next street number down or up, and the
   sponsor's review found coding errors in a sample of the sponsor's narrative records. The evidence grade shows which
   candidates depend on such rows; the fixes to the extractor are open.
-- **"On record" is easy to earn.** Of <!--=evidence.uses_on_record_parcel_by_kind-->229<!--/--> uses on record (parcel by kind,
-  housing left out), <!--=evidence.of_which_two_kinds_of_source_at_the_address-->89<!--/--> meet the strict definition in point 5.
+- **"On record" is easy to earn.** Of <!--=evidence.uses_on_record_parcel_by_kind-->235<!--/--> uses on record (parcel by kind,
+  housing left out), <!--=evidence.of_which_two_kinds_of_source_at_the_address-->90<!--/--> meet the strict definition in point 5.
 - **History and the use today.** On blocks the model had not seen, history adds nothing measurable for ordinary
   storefront trades. What signal there is comes from garages: all <!--=backtest.automotive.of_which_today-->4<!--/--> parcels with
   an automotive record before 1960 are automotive today.
 - **The candidates against a plain guess.** On block sides held out, naming the three most common kinds of use on
-  the street <!--=retest.a_plain_guess_against_the_score-->does better than<!--/--> the score (<!--=retest.shown.street-->27<!--/--> of <!--=retest.storefronts-->37<!--/-->
+  the street <!--=retest.a_plain_guess_against_the_score-->is not clearly better or worse than<!--/--> the score (<!--=retest.shown.street-->23<!--/--> of <!--=retest.storefronts-->38<!--/-->
   storefronts against <!--=retest.shown.score-->20<!--/-->). Part of the gap is intended: the room-on-the-block input lowers the
   score of a use that is already common, and the use today is what survived. The test cannot say which reading is
   right for the empty storefronts, so the page does not call any candidate a recommendation.
 - **Selection.** The back-test can only use storefronts that are in use today
-  (<!--=backtest.frontage_storefronts_tested-->38<!--/--> on the frontage). The candidates are for the
-  <!--=backtest.frontage_empty_storefronts_not_tested-->24<!--/--> that are empty.
-- **Who trades where.** Of the <!--=frontage.in_use-->38<!--/--> storefronts in use,
+  (<!--=backtest.frontage_storefronts_tested-->39<!--/--> on the frontage). The candidates are for the
+  <!--=backtest.frontage_empty_storefronts_not_tested-->25<!--/--> that are empty.
+- **Who trades where.** Of the <!--=frontage.in_use-->39<!--/--> storefronts in use,
   <!--=frontage.in_use_named_from_a_search_listing_only-->15<!--/--> rest on a search listing for the name of the business. The
   room-on-the-block and neighbour inputs read those names.
 - **Weights are a judgement.** A close call (labelled on the page) can flip under other weights. The default set has

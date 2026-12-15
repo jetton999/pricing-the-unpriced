@@ -120,7 +120,8 @@ def build():
     in_use = [p for p in shops if p['availability'] == 'occupied']
     assert len(shops) == pn['storefronts'] and empty == pn['empty_addresses'], 'page_numbers.json is from another build: rerun page_numbers.py'
     frontage = collections.OrderedDict(
-        parcels=len(P), storefronts=len(shops), houses=len(P) - len(shops), empty=len(empty), in_use=len(in_use), empty_addresses=empty,
+        parcels=len(P), storefronts=len(shops), houses=sum(1 for p in P if p.get('nonshop') == 'house'),
+        vacant_lots=sum(1 for p in P if p.get('nonshop') == 'lot'), empty=len(empty), in_use=len(in_use), empty_addresses=empty,
         empty_follows="the sponsor's storefront audit of November 2026 (24 storefronts as of 17 November)",
         in_use_by_basis=dict(collections.Counter(p['basis']['src'] or 'none' for p in in_use).most_common()),
         in_use_checked_by_a_person=sum(1 for p in in_use if p['basis']['person']),
@@ -318,6 +319,7 @@ def markdown(n):
          f"| Parcels on the frontage, E 29th to E 33rd St | {f['parcels']} | `team/explorer/index.html` (built from `team/week1/out` and `team/evidence/blocklot_gaps.csv`) |",
          f"| Storefronts | {f['storefronts']} | the same; a house with no shop front is not a storefront |",
          f"| Houses | {f['houses']} | sponsor's storefront assessments (`residential`) |",
+         f"| Vacant lots (no building; 3001, added by the sponsor on 7 December 2026) | {f['vacant_lots']} | sponsor's storefront assessments (`vacant_lot`) |",
          f"| **Empty storefronts** | **{f['empty']}** | `team/tenants/current_tenants_2026-10.csv`, which follows {f['empty_follows']} |",
          f"| Storefronts in use | {f['in_use']} | the same |",
          f"| Businesses counted (one business in two street numbers counts once: {', '.join(f['one_business_in_two_numbers']) or 'none'}) | {f['businesses_counted']} | the same |",

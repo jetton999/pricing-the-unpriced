@@ -32,7 +32,7 @@
   "3224"
  ],
  "houses": 7,
- "in_use": 38,
+ "in_use": 39,
  "inputs_by_use": {
   "cafe": {
    "at_a_building_with_no_record": {
@@ -108,7 +108,7 @@
     "heritage": 24,
     "neighbours": 50,
     "precedents": 0,
-    "room": 87,
+    "room": 88,
     "size": 50
    },
    "community": [
@@ -128,8 +128,8 @@
     66
    ],
    "room": [
-    37,
-    87
+    38,
+    88
    ],
    "size": [
     27,
@@ -142,7 +142,7 @@
     "heritage": 24,
     "neighbours": 50,
     "precedents": 0,
-    "room": 87,
+    "room": 88,
     "size": 50
    },
    "community": [
@@ -162,8 +162,8 @@
     0
    ],
    "room": [
-    37,
-    87
+    38,
+    88
    ],
    "size": [
     0,
@@ -171,6 +171,7 @@
    ]
   }
  },
+ "lots": 1,
  "no_record_baseline": {
   "bike": 42,
   "cafe": 54,
@@ -178,7 +179,7 @@
   "counter": 40,
   "fitness": 45,
   "foodmaker": 51,
-  "office": 45,
+  "office": 46,
   "services": 48,
   "shop": 48,
   "showroom": 48,
@@ -186,7 +187,7 @@
   "venue": 33,
   "workshop": 44
  },
- "parcels": 69,
+ "parcels": 71,
  "plan": {
   "cap_broken": [],
   "evidence": {
@@ -194,14 +195,14 @@
    "one": 4,
    "two": 15
   },
-  "fit_mean": 74,
+  "fit_mean": 73,
   "ground_floor_sq_ft": 57133,
   "ground_floor_sq_ft_at_most": 70926,
   "lift_mean": 25,
   "no_area": 0,
   "pressure": {
    "block_sides": 4,
-   "businesses": 11,
+   "businesses": 12,
    "long_standing": 1
   },
   "sheets": 24,
@@ -229,7 +230,7 @@
    "evidence": {
     "none": 9,
     "one": 8,
-    "placed": 2,
+    "placed": 3,
     "two": 43
    },
    "food_top": 29,
@@ -242,37 +243,37 @@
    }
   },
   {
-   "cafe_top": 42,
-   "cafe_top_empty": 11,
-   "differs": 19,
-   "differs_empty": 10,
+   "cafe_top": 44,
+   "cafe_top_empty": 12,
+   "differs": 21,
+   "differs_empty": 11,
    "evidence": {
-    "none": 14,
-    "one": 5,
+    "none": 15,
+    "one": 6,
     "placed": 1,
-    "two": 42
+    "two": 41
    },
-   "food_top": 43,
+   "food_top": 45,
    "id": "nov9",
    "name": "With the weights agreed on 9 November",
    "no_lift": 5,
    "no_record": {
     "cafe": 63,
-    "shop": 48
+    "shop": 49
    }
   },
   {
    "cafe_top": 13,
    "cafe_top_empty": 6,
-   "differs": 46,
+   "differs": 47,
    "differs_empty": 15,
    "evidence": {
     "none": 32,
     "one": 14,
-    "placed": 1,
+    "placed": 2,
     "two": 15
    },
-   "food_top": 17,
+   "food_top": 18,
    "id": "noher",
    "name": "Heritage weight at zero",
    "no_lift": 0,
@@ -284,18 +285,18 @@
   {
    "cafe_top": 35,
    "cafe_top_empty": 7,
-   "differs": 13,
+   "differs": 14,
    "differs_empty": 7,
    "evidence": {
-    "none": 18,
+    "none": 19,
     "one": 0,
     "placed": 0,
     "two": 44
    },
-   "food_top": 36,
+   "food_top": 37,
    "id": "strict",
    "name": "History from the firmest records only",
-   "no_lift": 3,
+   "no_lift": 2,
    "no_record": {
     "cafe": 54,
     "shop": 46
@@ -309,7 +310,7 @@
    "evidence": {
     "none": 8,
     "one": 9,
-    "placed": 2,
+    "placed": 3,
     "two": 43
    },
    "food_top": 28,
@@ -322,17 +323,17 @@
    }
   },
   {
-   "cafe_top": 32,
+   "cafe_top": 33,
    "cafe_top_empty": 9,
-   "differs": 7,
+   "differs": 6,
    "differs_empty": 4,
    "evidence": {
-    "none": 8,
-    "one": 8,
-    "placed": 2,
+    "none": 9,
+    "one": 7,
+    "placed": 3,
     "two": 44
    },
-   "food_top": 32,
+   "food_top": 33,
    "id": "whole",
    "name": "With the whole building's floor area as the size",
    "no_lift": 1,
@@ -349,7 +350,7 @@
     "kind": "retail goods",
     "n": 19,
     "shown": {
-     "nohist": 7,
+     "nohist": 9,
      "score": 11,
      "street": 19
     }
@@ -360,7 +361,16 @@
     "shown": {
      "nohist": 8,
      "score": 8,
-     "street": 8
+     "street": 4
+    }
+   },
+   {
+    "kind": "personal services",
+    "n": 6,
+    "shown": {
+     "nohist": 6,
+     "score": 3,
+     "street": 3
     }
    },
    {
@@ -370,15 +380,6 @@
      "nohist": 0,
      "score": 1,
      "street": 0
-    }
-   },
-   {
-    "kind": "personal services",
-    "n": 5,
-    "shown": {
-     "nohist": 5,
-     "score": 3,
-     "street": 3
     }
    },
    {
@@ -442,17 +443,17 @@
    {
     "address": "3000",
     "position": {
-     "all": 2,
+     "all": 1,
      "h40": 1,
-     "nohist": 4,
+     "nohist": 2,
      "nov9": 2,
-     "score": 2,
+     "score": 1,
      "street": 1
     },
     "shown": {
      "all": 1,
      "h40": 1,
-     "nohist": 0,
+     "nohist": 1,
      "nov9": 1,
      "score": 1,
      "street": 1
@@ -460,6 +461,29 @@
     "side": "67",
     "today": [
      "retail goods"
+    ]
+   },
+   {
+    "address": "3005",
+    "position": {
+     "all": 5,
+     "h40": 4,
+     "nohist": 2,
+     "nov9": 5,
+     "score": 4,
+     "street": 4
+    },
+    "shown": {
+     "all": 0,
+     "h40": 0,
+     "nohist": 1,
+     "nov9": 0,
+     "score": 0,
+     "street": 0
+    },
+    "side": "68",
+    "today": [
+     "personal services"
     ]
    },
    {
@@ -490,7 +514,7 @@
     "position": {
      "all": 3,
      "h40": 3,
-     "nohist": 3,
+     "nohist": 4,
      "nov9": 3,
      "score": 3,
      "street": 1
@@ -498,7 +522,7 @@
     "shown": {
      "all": 0,
      "h40": 0,
-     "nohist": 1,
+     "nohist": 0,
      "nov9": 0,
      "score": 0,
      "street": 1
@@ -654,7 +678,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 2,
-     "street": 3
+     "street": 4
     },
     "shown": {
      "all": 1,
@@ -662,7 +686,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 1
+     "street": 0
     },
     "side": "69",
     "today": [
@@ -674,7 +698,7 @@
     "position": {
      "all": 1,
      "h40": 1,
-     "nohist": 4,
+     "nohist": 5,
      "nov9": 2,
      "score": 1,
      "street": 1
@@ -729,7 +753,7 @@
     "shown": {
      "all": 0,
      "h40": 1,
-     "nohist": 0,
+     "nohist": 1,
      "nov9": 1,
      "score": 1,
      "street": 1
@@ -816,7 +840,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 3
+     "street": 4
     },
     "shown": {
      "all": 1,
@@ -824,7 +848,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 1
+     "street": 0
     },
     "side": "69",
     "today": [
@@ -836,7 +860,7 @@
     "position": {
      "all": 3,
      "h40": 3,
-     "nohist": 2,
+     "nohist": 1,
      "nov9": 3,
      "score": 3,
      "street": 1
@@ -862,7 +886,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 3
+     "street": 4
     },
     "shown": {
      "all": 1,
@@ -870,7 +894,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 1
+     "street": 0
     },
     "side": "69",
     "today": [
@@ -885,7 +909,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 3
+     "street": 4
     },
     "shown": {
      "all": 1,
@@ -893,7 +917,7 @@
      "nohist": 1,
      "nov9": 1,
      "score": 1,
-     "street": 1
+     "street": 0
     },
     "side": "69",
     "today": [
@@ -905,7 +929,7 @@
     "position": {
      "all": 3,
      "h40": 3,
-     "nohist": 4,
+     "nohist": 5,
      "nov9": 3,
      "score": 3,
      "street": 1
@@ -1005,7 +1029,7 @@
     "shown": {
      "all": 1,
      "h40": 1,
-     "nohist": 0,
+     "nohist": 1,
      "nov9": 1,
      "score": 1,
      "street": 1
@@ -1092,7 +1116,7 @@
      "nohist": 2,
      "nov9": 3,
      "score": 3,
-     "street": 5
+     "street": 4
     },
     "shown": {
      "all": 0,
@@ -1207,7 +1231,7 @@
      "nohist": 2,
      "nov9": 6,
      "score": 6,
-     "street": 5
+     "street": 4
     },
     "shown": {
      "all": 0,
@@ -1252,134 +1276,134 @@
    {
     "id": "score",
     "name": "The score, history up to 1960",
-    "rank": 0.5499,
+    "rank": 0.5551,
     "shown": 20,
-    "top": 11
+    "top": 12
    },
    {
     "id": "nohist",
     "name": "The same score with no history",
-    "rank": 0.4481,
-    "shown": 17,
-    "top": 7
+    "rank": 0.4643,
+    "shown": 20,
+    "top": 8
    },
    {
     "id": "street",
     "name": "What is common on the street",
-    "rank": 0.6532,
-    "shown": 27,
+    "rank": 0.6364,
+    "shown": 23,
     "top": 19
    },
    {
     "id": "nov9",
     "name": "The score with the weights agreed on 9 November",
-    "rank": 0.5325,
+    "rank": 0.5237,
     "shown": 21,
     "top": 10
    },
    {
     "id": "h40",
     "name": "The score, history up to 1940",
-    "rank": 0.5503,
+    "rank": 0.5424,
     "shown": 20,
     "top": 12
    },
    {
     "id": "all",
     "name": "The score, every history record",
-    "rank": 0.5575,
+    "rank": 0.5612,
     "shown": 20,
-    "top": 11
+    "top": 12
    }
   ],
   "score_against_common_on_the_street": {
    "rank": {
-    "difference": -0.1033,
+    "difference": -0.0813,
     "interval_95": [
-     -0.2876,
-     0.0292
+     -0.2509,
+     0.0544
     ],
     "only_the_first_hits": 12,
-    "only_the_second_hits": 18,
+    "only_the_second_hits": 17,
     "with_one_block_side_left_out": [
-     -0.172,
-     -0.0764
+     -0.1529,
+     -0.0496
     ]
    },
    "shown": {
-    "difference": -0.1892,
+    "difference": -0.0789,
     "interval_95": [
-     -0.3125,
-     -0.0789
+     -0.3,
+     0.1395
     ],
-    "only_the_first_hits": 1,
+    "only_the_first_hits": 5,
     "only_the_second_hits": 8,
     "with_one_block_side_left_out": [
-     -0.25,
-     -0.1613
+     -0.2,
+     -0.0312
     ]
    },
    "top": {
-    "difference": -0.2162,
+    "difference": -0.1842,
     "interval_95": [
-     -0.4848,
-     -0.0208
+     -0.4118,
+     -0.0192
     ],
     "only_the_first_hits": 6,
-    "only_the_second_hits": 14,
+    "only_the_second_hits": 13,
     "with_one_block_side_left_out": [
-     -0.3103,
-     -0.1613
+     -0.2667,
+     -0.1429
     ]
    }
   },
   "score_against_no_history": {
    "rank": {
-    "difference": 0.1018,
+    "difference": 0.0908,
     "interval_95": [
-     -0.0015,
-     0.196
+     -0.0344,
+     0.1899
     ],
-    "only_the_first_hits": 14,
-    "only_the_second_hits": 4,
+    "only_the_first_hits": 15,
+    "only_the_second_hits": 5,
     "with_one_block_side_left_out": [
-     0.0452,
-     0.1306
+     0.0328,
+     0.1151
     ]
    },
    "shown": {
-    "difference": 0.0811,
+    "difference": 0,
     "interval_95": [
-     -0.1613,
-     0.2444
+     -0.2258,
+     0.1633
     ],
-    "only_the_first_hits": 7,
+    "only_the_first_hits": 4,
     "only_the_second_hits": 4,
     "with_one_block_side_left_out": [
-     0,
-     0.1613
+     -0.069,
+     0.0625
     ]
    },
    "top": {
-    "difference": 0.1081,
+    "difference": 0.1053,
     "interval_95": [
-     0,
-     0.2791
+     -0.0714,
+     0.2778
     ],
-    "only_the_first_hits": 5,
-    "only_the_second_hits": 1,
+    "only_the_first_hits": 6,
+    "only_the_second_hits": 2,
     "with_one_block_side_left_out": [
      0,
-     0.1379
+     0.1429
     ]
    }
   },
   "seed": 20261129,
-  "storefronts": 37,
+  "storefronts": 38,
   "storefronts_per_block_side": [
    2,
    6,
-   3,
+   4,
    8,
    3,
    9,
@@ -1387,7 +1411,7 @@
   ],
   "verdict": "includes zero"
  },
- "storefronts": 62,
+ "storefronts": 63,
  "top_candidates": {
   "2900": {
    "counted_as": "in use",
@@ -1432,7 +1456,7 @@
   "2938": {
    "counted_as": "in use",
    "evidence": "none",
-   "lift": 4,
+   "lift": 3,
    "score": 52,
    "size": 100,
    "use": "shop"
@@ -1464,16 +1488,24 @@
   "3000": {
    "counted_as": "in use",
    "evidence": "none",
-   "lift": 2,
-   "score": 56,
+   "lift": 5,
+   "score": 59,
    "size": 85,
    "use": "cafe"
+  },
+  "3005": {
+   "counted_as": "in use",
+   "evidence": "placed",
+   "lift": 23,
+   "score": 67,
+   "size": 90,
+   "use": "workshop"
   },
   "3009": {
    "counted_as": "in use",
    "evidence": "one",
-   "lift": 16,
-   "score": 59,
+   "lift": 17,
+   "score": 61,
    "size": 80,
    "use": "studio"
   },
@@ -1488,23 +1520,23 @@
   "3011": {
    "counted_as": "empty",
    "evidence": "two",
-   "lift": 35,
-   "score": 83,
+   "lift": 30,
+   "score": 78,
    "size": 83,
    "use": "services"
   },
   "3015": {
    "counted_as": "empty",
    "evidence": "two",
-   "lift": 39,
-   "score": 87,
+   "lift": 34,
+   "score": 82,
    "size": 84,
    "use": "services"
   },
   "3019": {
    "counted_as": "empty",
    "evidence": "one",
-   "lift": 25,
+   "lift": 24,
    "score": 70,
    "size": 100,
    "use": "office"
@@ -1632,7 +1664,7 @@
   "3111": {
    "counted_as": "empty",
    "evidence": "two",
-   "lift": 47,
+   "lift": 46,
    "score": 92,
    "size": 100,
    "use": "office"
@@ -1665,7 +1697,7 @@
    "counted_as": "empty",
    "evidence": "two",
    "lift": 33,
-   "score": 81,
+   "score": 82,
    "size": 100,
    "use": "showroom"
   },
@@ -1680,7 +1712,7 @@
   "3120": {
    "counted_as": "empty",
    "evidence": "two",
-   "lift": 15,
+   "lift": 14,
    "score": 60,
    "size": 100,
    "use": "office"

@@ -81,7 +81,15 @@ def split_address(address):
     return (int(m.group(1)), m.group(2)) if m else (None, None)
 
 
+# Parcels the sponsor added to the study area by name, whatever the traced outline says (Jeff Jetton's email of
+# 7 December 2026: "Yes, add 3001 and 3005, and rerun the numbers file"). 3001 is the lot beside the laundromat;
+# 3005 is the laundromat. The outline left both out because it follows only the west side below E 30th St.
+ADDED_BY_SPONSOR = {"716": "3001 Greenmount Ave", "717": "3005 Greenmount Ave"}
+
+
 def in_focus(prop):
+    if prop["id"] in ADDED_BY_SPONSOR:
+        return True, "added by the sponsor (7 Dec 2026)"
     if prop["latitude"]:
         return inside(float(prop["longitude"]), float(prop["latitude"])), "coordinates"
     return _by_address(*split_address(prop["address"])), "address"
