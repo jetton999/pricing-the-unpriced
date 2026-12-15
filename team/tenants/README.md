@@ -6,10 +6,10 @@ to the optimiser. One row per `property_id`; a building with several storefronts
 separated by " ; ".
 
 **Where it stands** (filled in from `team/NUMBERS.md`). Ten of the 79 records are merged into a neighbouring parcel,
-which leaves <!--=frontage.parcels-->69<!--/--> parcels: <!--=frontage.storefronts-->62<!--/--> storefronts, of which <!--=frontage.empty-->24<!--/--> are empty
-and <!--=frontage.in_use-->38<!--/--> in use, and <!--=frontage.houses-->7<!--/--> houses with no shop front. A person has entered or checked
-<!--=human_checks.tenant_rows_entered_or_checked_by_a_person-->23<!--/--> of the <!--=human_checks.tenant_rows-->79<!--/--> rows (the Street View
-check); the rest were entered with AI assistance. Of the <!--=frontage.in_use-->38<!--/--> storefronts in use,
+which leaves <!--=frontage.parcels-->71<!--/--> parcels: <!--=frontage.storefronts-->63<!--/--> storefronts, of which <!--=frontage.empty-->24<!--/--> are empty
+and <!--=frontage.in_use-->39<!--/--> in use, and <!--=frontage.houses-->7<!--/--> houses with no shop front. A person has entered or checked
+<!--=human_checks.tenant_rows_entered_or_checked_by_a_person-->23<!--/--> of the <!--=human_checks.tenant_rows-->81<!--/--> rows (the Street View
+check); the rest were entered with AI assistance. Of the <!--=frontage.in_use-->39<!--/--> storefronts in use,
 <!--=frontage.in_use_named_from_a_search_listing_only-->15<!--/--> rest on a search listing for the name of the business: the
 sponsor's audit settles whether they are empty, and nobody has yet confirmed what trades there.
 
@@ -35,6 +35,11 @@ marked `needs_street_view_check = walk`; the sponsor's audit below settled four 
 
 ## Sponsor's storefront audit (November 2026)
 
+On 15 December 2026 two parcels joined the study area at the sponsor's request of 7 December: 3001 and 3005 Greenmount.
+`add_3001_3005_2026-12.py` adds their rows from the sponsor's storefront assessment of 7 October 2026. 3001 is a
+parking lot: its status is `lot`, which keeps it out of every count of storefronts. 3005 is a laundromat listed open;
+nobody on the team has seen either address yet.
+
 On 16 November 2026 the sponsor checked the list of empty storefronts against its own audit (records, September
 2026 Street View, walks on 30 October and 3 November). `apply_sponsor_audit_2026-11.py` writes the differences
 into this file: 13 addresses become empty (2920, 2930, 3010, 3011, 3015, 3019, 3029, 3038, 3111, 3120, 3122,
@@ -46,7 +51,7 @@ empty on the audit and the explorer plans 24. The list has moved twice in two da
 ## What is still open
 
 - 5 rows are still `unknown` and marked `walk`: 2902, 3013, 3032, 3103 and 3124. Each is an export record that the
-  sponsor lists as merged into a neighbouring parcel, so none of the <!--=frontage.parcels-->69<!--/--> parcels is `unknown`. A
+  sponsor lists as merged into a neighbouring parcel, so none of the <!--=frontage.parcels-->71<!--/--> parcels is `unknown`. A
   visit would settle whether a separate storefront exists at each.
 - A second person has not checked any row. The sponsor's review of 17 November 2026 found that a search listing
   alone does not show a business is open; the rows that rest on one are listed by `source_type = search snippet`.

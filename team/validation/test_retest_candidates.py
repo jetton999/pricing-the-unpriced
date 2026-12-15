@@ -74,9 +74,9 @@ class TestRetest(unittest.TestCase):
 
     def test_every_storefront_in_use_is_tested_once(self):
         want = self.in_use_once()
-        self.assertEqual(len(want), 37)
+        self.assertEqual(len(want), 38)           # 37 until 3005 Greenmount joined the study area on 15 December 2026
         self.assertEqual(sorted(x['address'] for x in self.per), sorted(p['address'] for p in want))
-        self.assertEqual(self.T['storefronts'], 37)
+        self.assertEqual(self.T['storefronts'], 38)
         self.assertNotIn('3133', [x['address'] for x in self.per])            # the same store as 3127
         for x in self.per:
             p = next(q for q in want if q['address'] == x['address'])
@@ -160,8 +160,9 @@ class TestRetest(unittest.TestCase):
                 got = self.T[key][m]
                 self.assertAlmostEqual(got['difference'], d(self.per), places=4, msg=(base, m))
                 loo = [d([x for x in self.per if x['side'] != s]) for s in sides]
-                self.assertAlmostEqual(got['with_one_block_side_left_out'][0], min(loo), places=4, msg=(base, m))
-                self.assertAlmostEqual(got['with_one_block_side_left_out'][1], max(loo), places=4, msg=(base, m))
+                # the page saves four decimals, so a value that falls on a half step (-0.03125) may sit 0.00005 away
+                self.assertAlmostEqual(got['with_one_block_side_left_out'][0], min(loo), delta=5.1e-5, msg=(base, m))
+                self.assertAlmostEqual(got['with_one_block_side_left_out'][1], max(loo), delta=5.1e-5, msg=(base, m))
                 self.assertEqual(got['only_the_first_hits'], sum(f(x, 'score') > f(x, base) for x in self.per), (base, m))
                 self.assertEqual(got['only_the_second_hits'], sum(f(x, 'score') < f(x, base) for x in self.per), (base, m))
                 boot = sorted(d([x for i in pk for x in by_side[i]]) for pk in picks)

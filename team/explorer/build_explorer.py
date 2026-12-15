@@ -87,7 +87,7 @@ def now_basis(t):
              'sponsor photo': "the sponsor's walk photos, 3 November 2026", 'search snippet': 'a search listing only',
              'map listing': 'a map listing', 'business website': "the business's website", 'news': 'a news article',
              'licence data': 'licence records', 'listing': 'a property listing', 'directory': 'a directory',
-             'team check': "the team's check"}.get(st, st or 'no source')
+             'team check': "the team's check", 'sponsor assessment': "the sponsor's storefront assessment, October 2026"}.get(st, st or 'no source')
     return dict(src=st, label=label, person=person)
 
 NOT_CAND = {'residential', 'institutional & religious', 'vacant'}
@@ -151,7 +151,8 @@ for pid, p in props.items():
     sqft = int(float(p['structure_sqft'])) if p['structure_sqft'] else None
     side = p['block_side_id']
     status = t['status']
-    avail = 'available now' if status in ('vacant', 'for lease') else ('possibly available' if status == 'unknown' else 'occupied')
+    avail = ('available now' if status in ('vacant', 'for lease') else 'possibly available' if status == 'unknown'
+             else 'lot' if status == 'lot' else 'occupied')    # a lot with no building is not a storefront
     cands = []
     for r in proven[pid]:
         if r['cat'] in NOT_CAND or not r['strong']:
@@ -506,13 +507,14 @@ extras.apply(REPO, data, {'brands': os.environ.get('PTU_PRIVATE_BRANDS'), 'sizes
 # The mix today is a share of the storefronts in use, as the 1920-23 mix is a share of the buildings with a listed
 # business: a lived-in house is not in either base. (Until 21 November 2026 the houses were in today's base, which
 # made every storefront use look a little rarer today than it is.) One business in two street numbers counts once.
-_now_base = sum(1 for q in data['props'] if q['occ'] and q['availability'] != 'house' and not q['same_as'])
+_now_base = sum(1 for q in data['props'] if q['occ'] and q['availability'] not in ('house', 'lot') and not q['same_as'])
 for _m in data['mix']:
     _m['now_base'] = _now_base
 _fn = data['frontage_now']
 data['lib']['waverly']['vacancy_note'] = (LIB['waverly']['vacancy_note'].rstrip() + f" On this frontage, E 29th to E 33rd St, {_fn['vacant']} of "
                                           f"{_fn['storefronts']} storefronts are empty on the tenant list, which follows the sponsor's storefront "
-                                          f"audit of November 2026 ({_fn['houses']} of the {len(data['props'])} parcels are houses).")
+                                          f"audit of November 2026 ({_fn['houses']} of the {len(data['props'])} parcels are houses"
+                                          + (f" and {_fn['lots']} is a lot with no building)." if _fn['lots'] == 1 else f" and {_fn['lots']} are lots with no building)." if _fn['lots'] else ').'))
 page = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 blob = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 assert page.count('__DATA__') == 1

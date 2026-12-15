@@ -69,8 +69,9 @@ class TestData(unittest.TestCase):
             else:
                 self.assertTrue(r['reason'].startswith('left out'))
 
-    def test_frontage_is_the_same_69(self):
-        self.assertEqual(B.frontage()['n_unoccupied'] + len(B.frontage()['parcels']), 69)
+    def test_frontage_is_the_same_71(self):
+        # 69 until 15 December 2026, when 3001 and 3005 joined the study area
+        self.assertEqual(B.frontage()['n_unoccupied'] + len(B.frontage()['parcels']), 71)
 
 
     def test_no_row_that_states_a_later_use_counts_as_history(self):
@@ -126,7 +127,7 @@ class TestNewReports(unittest.TestCase):
     def test_selection_check_counts_every_storefront_once(self):
         s = B.selection_check(1960, n=200)
         self.assertEqual(s['in_use'], len(B.frontage()['parcels']))
-        self.assertEqual(s['empty'] + s['in_use'] + 7, 69)          # 7 houses on the frontage are neither
+        self.assertEqual(s['empty'] + s['in_use'] + 7 + 1, 71)      # 7 houses and 1 lot with no building are neither
         self.assertAlmostEqual(sum(s['mix_of_uses_on_record']['empty'].values()), 1.0, delta=0.01)
         self.assertTrue(0 <= s['mix_of_uses_on_record']['distance'] <= 2)
 
@@ -152,7 +153,7 @@ class TestResults(unittest.TestCase):
         r = self.r
         fr = B.frontage()
         self.assertEqual(r['frontage'][0]['parcels'], len(fr['parcels']))
-        self.assertEqual(r['frontage_parcels_tested'] + r['frontage_parcels_not_tested'], 69)
+        self.assertEqual(r['frontage_parcels_tested'] + r['frontage_parcels_not_tested'], 71)
         self.assertEqual(r['other_blocks'][0]['parcels'], len(B.other_blocks()['parcels']))
         a = B.analyse(B.other_blocks(), 1960, perms=200)
         for k in ('rows', 'present', 'beta', 'auc_base', 'auc_history', 'parcels_with_history', 'per_category', 'by_history'):

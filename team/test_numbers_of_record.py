@@ -50,7 +50,7 @@ class TestNumbersOfRecord(unittest.TestCase):
 
     def test_the_headline_numbers_agree_with_each_other(self):
         f, p, b, k = self.n['frontage'], self.n['plan'], self.n['backtest'], self.n['human_checks']
-        self.assertEqual(f['parcels'], f['storefronts'] + f['houses'])
+        self.assertEqual(f['parcels'], f['storefronts'] + f['houses'] + f['lots'])
         self.assertEqual(f['storefronts'], f['empty'] + f['in_use'])
         self.assertEqual(len(f['empty_addresses']), f['empty'])
         self.assertEqual(p['sheets'], f['empty'], 'one sheet per empty storefront')

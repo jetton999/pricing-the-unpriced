@@ -218,7 +218,7 @@ class TestNeighbourhoods(unittest.TestCase):
         All of Greenmount: the sponsor's October assessments, the only count of every block."""
         import csv
         page = _page_data()
-        shops = [p for p in page['props'] if p['availability'] != 'house']
+        shops = [p for p in page['props'] if p['availability'] not in ('house', 'lot')]
         vac = sum(p['availability'] == 'available now' for p in shops)
         v = self.d['rows'][0]['retail_vacancy'][0]
         self.assertEqual(v['count_note'], f"{vac} of {len(shops)} storefront parcels vacant")

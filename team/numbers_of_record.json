@@ -1,11 +1,12 @@
 {
  "about": "Written by team/numbers_of_record.py. Do not edit by hand.",
  "frontage": {
-  "parcels": 69,
-  "storefronts": 62,
+  "parcels": 71,
+  "storefronts": 63,
   "houses": 7,
+  "lots": 1,
   "empty": 24,
-  "in_use": 38,
+  "in_use": 39,
   "empty_addresses": [
    "2920",
    "2930",
@@ -42,6 +43,7 @@
    "licence data": 3,
    "sponsor photo": 2,
    "sponsor audit": 1,
+   "sponsor assessment": 1,
    "directory": 1,
    "listing": 1
   },
@@ -50,40 +52,40 @@
   "one_business_in_two_numbers": [
    "3133"
   ],
-  "businesses_counted": 37,
+  "businesses_counted": 38,
   "with_a_3d_tour": 7,
   "long_standing_businesses": 4,
   "long_standing_means_years": 15,
   "oldest_long_standing_since": 1977
  },
  "evidence": {
-  "rows": 3331,
-  "history_rows": 3252,
-  "tenant_check_rows": 79,
+  "rows": 3403,
+  "history_rows": 3322,
+  "tenant_check_rows": 81,
   "by_source": {
-   "polk_directory": 1664,
-   "permit_card": 615,
-   "sponsor": 501,
-   "sanborn": 274,
-   "nr_inventory": 187,
-   "current_2026": 79,
-   "dhcd_1970s": 11
+   "polk_directory": 1704,
+   "permit_card": 628,
+   "sponsor": 509,
+   "sanborn": 278,
+   "nr_inventory": 190,
+   "current_2026": 81,
+   "dhcd_1970s": 13
   },
-  "sponsor_rows": 501,
-  "coded_with_a_use": 1433,
-  "address_inferred": 753,
-  "placed_by_the_next_parcel": 691,
-  "share_placed_by_the_next_parcel": 0.212,
-  "spans": 619,
-  "parcel_use_rows": 303,
+  "sponsor_rows": 509,
+  "coded_with_a_use": 1461,
+  "address_inferred": 758,
+  "placed_by_the_next_parcel": 696,
+  "share_placed_by_the_next_parcel": 0.21,
+  "spans": 629,
+  "parcel_use_rows": 310,
   "parcel_use_rows_by_grade": {
-   "proven": 208,
-   "single mention": 95
+   "proven": 214,
+   "single mention": 96
   },
-  "unassigned_source_lines": 512,
-  "uses_on_record_parcel_by_kind": 229,
-  "of_which_two_kinds_of_source_at_the_address": 89,
-  "parcels_where_todays_tenant_used_to_count_as_history": 44,
+  "unassigned_source_lines": 453,
+  "uses_on_record_parcel_by_kind": 235,
+  "of_which_two_kinds_of_source_at_the_address": 90,
+  "parcels_where_todays_tenant_used_to_count_as_history": 45,
   "extractor_against_hand_timelines": {
    "independent": {
     "rows": 32,
@@ -128,7 +130,7 @@
    "counter": 40,
    "fitness": 45,
    "foodmaker": 51,
-   "office": 45,
+   "office": 46,
    "services": 48,
    "shop": 48,
    "showroom": 48,
@@ -138,7 +140,7 @@
   },
   "cafe_head_start_over_a_shop_with_no_record": {
    "default": 6,
-   "agreed_9_nov": 15,
+   "agreed_9_nov": 14,
    "cafe_agreed_9_nov": 63
   },
   "inputs_by_use": {
@@ -216,7 +218,7 @@
      "heritage": 24,
      "neighbours": 50,
      "precedents": 0,
-     "room": 87,
+     "room": 88,
      "size": 50
     },
     "community": [
@@ -236,8 +238,8 @@
      66
     ],
     "room": [
-     37,
-     87
+     38,
+     88
     ],
     "size": [
      27,
@@ -250,7 +252,7 @@
      "heritage": 24,
      "neighbours": 50,
      "precedents": 0,
-     "room": 87,
+     "room": 88,
      "size": 50
     },
     "community": [
@@ -270,8 +272,8 @@
      0
     ],
     "room": [
-     37,
-     87
+     38,
+     88
     ],
     "size": [
      0,
@@ -282,31 +284,31 @@
   "top_candidate_is_a_cafe": {
    "of_storefronts": 29,
    "of_empty": 7,
-   "storefronts": 62
+   "storefronts": 63
   },
   "top_candidate_no_higher_than_no_record": 0,
   "evidence_behind_top_candidates": {
    "none": 9,
    "one": 8,
-   "placed": 2,
+   "placed": 3,
    "two": 43
   },
   "if_heritage_weight_is_zero": {
    "cafe_top": 13,
-   "top_candidate_changes": 46,
+   "top_candidate_changes": 47,
    "of_empty": 15
   },
   "with_the_weights_agreed_9_nov": {
-   "cafe_top": 42,
-   "cafe_top_empty": 11,
-   "top_candidate_changes": 19,
-   "of_empty": 10,
-   "top_candidates_with_no_record_of_the_use": 14,
+   "cafe_top": 44,
+   "cafe_top_empty": 12,
+   "top_candidate_changes": 21,
+   "of_empty": 11,
+   "top_candidates_with_no_record_of_the_use": 15,
    "top_candidates_no_higher_than_no_record": 5
   },
   "firmest_records_only": {
    "cafe_top": 35,
-   "top_candidate_changes": 13,
+   "top_candidate_changes": 14,
    "of_empty": 7
   },
   "with_todays_tenant_as_history": {
@@ -315,46 +317,46 @@
    "of_empty": 0
   },
   "with_the_whole_building_as_the_size": {
-   "cafe_top": 32,
-   "top_candidate_changes": 7,
+   "cafe_top": 33,
+   "top_candidate_changes": 6,
    "of_empty": 4
   }
  },
  "retest": {
   "plan": "team/validation/PLAN_retest_candidates.md",
-  "storefronts": 37,
+  "storefronts": 38,
   "block_sides": 7,
   "shown": {
    "score": 20,
-   "nohist": 17,
-   "street": 27,
+   "nohist": 20,
+   "street": 23,
    "nov9": 21,
    "h40": 20,
    "all": 20
   },
   "top": {
-   "score": 11,
-   "nohist": 7,
+   "score": 12,
+   "nohist": 8,
    "street": 19,
    "nov9": 10,
    "h40": 12,
-   "all": 11
+   "all": 12
   },
   "rank": {
-   "score": 0.5499,
-   "nohist": 0.4481,
-   "street": 0.6532,
-   "nov9": 0.5325,
-   "h40": 0.5503,
-   "all": 0.5575
+   "score": 0.5551,
+   "nohist": 0.4643,
+   "street": 0.6364,
+   "nov9": 0.5237,
+   "h40": 0.5424,
+   "all": 0.5612
   },
   "share_shown": {
-   "score": 0.5405405405405406,
-   "nohist": 0.4594594594594595,
-   "street": 0.7297297297297297,
-   "nov9": 0.5675675675675675,
-   "h40": 0.5405405405405406,
-   "all": 0.5405405405405406
+   "score": 0.5263157894736842,
+   "nohist": 0.5263157894736842,
+   "street": 0.6052631578947368,
+   "nov9": 0.5526315789473685,
+   "h40": 0.5263157894736842,
+   "all": 0.5263157894736842
   },
   "row_names": {
    "score": "The score, history up to 1960",
@@ -366,95 +368,95 @@
   },
   "score_against_no_history": {
    "rank": {
-    "difference": 0.1018,
+    "difference": 0.0908,
     "interval_95": [
-     -0.0015,
-     0.196
+     -0.0344,
+     0.1899
     ],
-    "only_the_first_hits": 14,
-    "only_the_second_hits": 4,
+    "only_the_first_hits": 15,
+    "only_the_second_hits": 5,
     "with_one_block_side_left_out": [
-     0.0452,
-     0.1306
+     0.0328,
+     0.1151
     ]
    },
    "shown": {
-    "difference": 0.0811,
+    "difference": 0,
     "interval_95": [
-     -0.1613,
-     0.2444
+     -0.2258,
+     0.1633
     ],
-    "only_the_first_hits": 7,
+    "only_the_first_hits": 4,
     "only_the_second_hits": 4,
     "with_one_block_side_left_out": [
-     0,
-     0.1613
+     -0.069,
+     0.0625
     ]
    },
    "top": {
-    "difference": 0.1081,
+    "difference": 0.1053,
     "interval_95": [
-     0,
-     0.2791
+     -0.0714,
+     0.2778
     ],
-    "only_the_first_hits": 5,
-    "only_the_second_hits": 1,
+    "only_the_first_hits": 6,
+    "only_the_second_hits": 2,
     "with_one_block_side_left_out": [
      0,
-     0.1379
+     0.1429
     ]
    }
   },
   "score_against_common_on_the_street": {
    "rank": {
-    "difference": -0.1033,
+    "difference": -0.0813,
     "interval_95": [
-     -0.2876,
-     0.0292
+     -0.2509,
+     0.0544
     ],
     "only_the_first_hits": 12,
-    "only_the_second_hits": 18,
+    "only_the_second_hits": 17,
     "with_one_block_side_left_out": [
-     -0.172,
-     -0.0764
+     -0.1529,
+     -0.0496
     ]
    },
    "shown": {
-    "difference": -0.1892,
+    "difference": -0.0789,
     "interval_95": [
-     -0.3125,
-     -0.0789
+     -0.3,
+     0.1395
     ],
-    "only_the_first_hits": 1,
+    "only_the_first_hits": 5,
     "only_the_second_hits": 8,
     "with_one_block_side_left_out": [
-     -0.25,
-     -0.1613
+     -0.2,
+     -0.0312
     ]
    },
    "top": {
-    "difference": -0.2162,
+    "difference": -0.1842,
     "interval_95": [
-     -0.4848,
-     -0.0208
+     -0.4118,
+     -0.0192
     ],
     "only_the_first_hits": 6,
-    "only_the_second_hits": 14,
+    "only_the_second_hits": 13,
     "with_one_block_side_left_out": [
-     -0.3103,
-     -0.1613
+     -0.2667,
+     -0.1429
     ]
    }
   },
   "the_interval_of_the_deciding_comparison": "includes zero",
   "shows_that_history_improves_the_candidates": false,
   "the_test": "does not show that history improves the candidates",
-  "a_plain_guess_against_the_score": "does better than",
-  "run_on": "29 November 2026",
+  "a_plain_guess_against_the_score": "is not clearly better or worse than",
+  "run_on": "29 November 2026; rerun on 15 December 2026 with 3001 and 3005 Greenmount in the study area",
   "by_kind_of_use_today": {
    "retail goods": {
     "storefronts": 19,
-    "nohist": 7,
+    "nohist": 9,
     "score": 11,
     "street": 19
    },
@@ -462,19 +464,19 @@
     "storefronts": 8,
     "nohist": 8,
     "score": 8,
-    "street": 8
+    "street": 4
+   },
+   "personal services": {
+    "storefronts": 6,
+    "nohist": 6,
+    "score": 3,
+    "street": 3
    },
    "office": {
     "storefronts": 5,
     "nohist": 0,
     "score": 1,
     "street": 0
-   },
-   "personal services": {
-    "storefronts": 5,
-    "nohist": 5,
-    "score": 3,
-    "street": 3
    },
    "institutional & religious": {
     "storefronts": 3,
@@ -493,14 +495,14 @@
    "one": 4,
    "two": 15
   },
-  "fit_mean": 74,
+  "fit_mean": 73,
   "ground_floor_sq_ft": 57133,
   "ground_floor_sq_ft_at_most": 70926,
   "lift_mean": 25,
   "no_area": 0,
   "pressure": {
    "block_sides": 4,
-   "businesses": 11,
+   "businesses": 12,
    "long_standing": 1
   },
   "sheets": 24,
@@ -760,44 +762,44 @@
   },
   "p_1960_with_a_control_for_how_much_is_on_record": 0.1139,
   "mix_of_uses_on_record_empty_against_in_use": {
-   "distance": 0.438,
-   "p": 0.1766
+   "distance": 0.425,
+   "p": 0.2141
   },
-  "decades_on_record_p": 0.9861,
+  "decades_on_record_p": 0.9863,
   "held_out_log_loss": [
-   0.607,
-   0.605
+   0.6076,
+   0.6059
   ],
   "held_out_auc": [
-   0.631,
-   0.632
+   0.618,
+   0.624
   ],
-  "held_out_gain_per_row": 0.002,
+  "held_out_gain_per_row": 0.0016,
   "held_out_gain_ci95": [
-   -0.0043,
-   0.0088
+   -0.0045,
+   0.0082
   ],
   "gain_distinguishable_from_zero": false,
   "in_sample_auc": [
    0.707,
    0.724
   ],
-  "frontage_storefronts_tested": 38,
+  "frontage_storefronts_tested": 39,
   "frontage_empty_storefronts_not_tested": 24,
   "decades_on_record_empty_against_in_use": [
    6.75,
-   6.79
+   6.69
   ],
   "outcome_rows": 52,
   "outcome_rows_checked_by_a_person": 0,
   "first_back_test_1960": {
    "hit": 21,
    "plain_guess": 22,
-   "of": 35
+   "of": 36
   }
  },
  "human_checks": {
-  "tenant_rows": 79,
+  "tenant_rows": 81,
   "tenant_rows_entered_or_checked_by_a_person": 23,
   "outcome_rows_checked_by_a_person": 0,
   "outcome_rows": 52,
@@ -840,42 +842,80 @@
   "customer_groups": 7,
   "cases_with_a_cafe": 20
  },
+ "before_the_study_area_grew": {
+  "on": "29 November 2026",
+  "commit": "900ca1c",
+  "parcels": 69,
+  "storefronts": 62,
+  "in_use": 38,
+  "evidence_rows": 3331,
+  "retest": {
+   "storefronts": 37,
+   "shown": {
+    "score": 20,
+    "nohist": 17,
+    "street": 27
+   },
+   "score_against_no_history": {
+    "difference": 0.0811,
+    "interval_95": [
+     -0.1613,
+     0.2444
+    ]
+   },
+   "score_against_common_on_the_street": {
+    "difference": -0.1892,
+    "interval_95": [
+     -0.3125,
+     -0.0789
+    ]
+   }
+  },
+  "backtest": {
+   "p_1960": 0.0546,
+   "held_out_gain_per_row": 0.002,
+   "held_out_gain_ci95": [
+    -0.0043,
+    0.0088
+   ]
+  }
+ },
  "other_documents": [
   {
    "document": "team/extractor/README.md",
    "what": "rows in evidence.csv",
    "says": "3,156",
-   "now": 3331
+   "now": 3403
   },
   {
    "document": "team/extractor/README.md",
    "what": "spans in timeline_table.csv",
    "says": "566",
-   "now": 619
+   "now": 629
   },
   {
    "document": "team/extractor/README.md",
    "what": "rows in proven_uses.csv",
    "says": "283",
-   "now": 303
+   "now": 310
   },
   {
    "document": "team/extractor/README.md",
    "what": "uses graded \"proven\"",
    "says": "186",
-   "now": 208
+   "now": 214
   },
   {
    "document": "team/extractor/README.md",
    "what": "sponsor records read",
    "says": "326",
-   "now": 501
+   "now": 509
   },
   {
    "document": "team/extractor/README.md",
    "what": "rows the inferred-address count is out of",
    "says": "3,156",
-   "now": 3331
+   "now": 3403
   },
   {
    "document": "team/extractor/README.md",

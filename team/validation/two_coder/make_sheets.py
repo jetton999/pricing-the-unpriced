@@ -9,8 +9,11 @@ This script writes, for each, one blank sheet per coder. Two team members fill t
 sheet, the AI-assisted codes or the explorer; score_agreement.py then reports how often they agree with each other
 and with the codes in the repo.
 
-The history sample is fixed by SEED and by the rule in draw_history(), so anyone can rerun it and get the same 200
-records. A sheet that already has a code typed into it is never overwritten.
+The history sample was drawn on 21 November 2026 with SEED and the rule in draw_history(), from the evidence table as
+it stood then (main up to commit 900ca1c gives the same 200 records). On 15 December 2026 two parcels joined the
+study area and the table grew, so a new draw would pick other records. The saved key and sheets are therefore the
+sample of record: once they exist this script no longer redraws. It only brings the row numbers in the key up to
+date with the table. A sheet that already has a code typed into it is never overwritten.
 Standard library only.
 """
 import collections
@@ -80,6 +83,35 @@ def draw_history():
     return picked, {k: len(v) for k, v in strata.items()}, len(coded)
 
 
+def rekey():
+    """Point each record of the saved sample at its row in the evidence table as it stands now. Nothing else in the key
+    changes: the extractor's code in the key is the code the sample was drawn with, which is what the coders are
+    compared against. Returns how many row numbers moved. Fails if a sampled record is no longer in the table."""
+    path = os.path.join(HERE, 'history_key.csv')
+    with open(path, encoding='utf-8', newline='') as fh:
+        rd = csv.DictReader(fh)
+        fields, key = rd.fieldnames, list(rd)
+    with open(os.path.join(HERE, 'history_coder_A.csv'), encoding='utf-8-sig', newline='') as fh:
+        text = {r['sample_id']: r['text'] for r in csv.DictReader(fh)}
+    where = collections.defaultdict(list)
+    for i, e in enumerate(rows('team', 'extractor', 'out', 'evidence.csv')):
+        where[(e['property_id'], e['year'], e['source'], e['source_ref'], e['text'], e['use_category'])].append(i + 2)
+    moved, used = 0, set()
+    for k in key:
+        found = [n for n in where[(k['property_id'], k['year'], k['source'], k['source_ref'], text[k['sample_id']],
+                                   k['extractor_use_category'])] if n not in used]
+        if not found:
+            raise SystemExit(f"{k['sample_id']}: this record is no longer in evidence.csv as it was drawn; the sample needs a look")
+        used.add(found[0])
+        moved += str(found[0]) != k['evidence_row']
+        k['evidence_row'] = found[0]
+    with open(path, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator='\n')
+        w.writeheader()
+        w.writerows(key)
+    return moved
+
+
 def write(path, fields, shown, data):
     """Write a blank sheet unless a person has started on it. Only the columns in `shown` are copied from the source."""
     if os.path.exists(path):
@@ -97,6 +129,9 @@ def write(path, fields, shown, data):
 
 
 def main():
+    if os.path.exists(os.path.join(HERE, 'history_key.csv')):       # the sample of record exists: never redraw it
+        print('kept the sample drawn on 21 November 2026;', rekey(), 'row numbers in the key brought up to date')
+        return
     oc = outcome_sheet()
     hist, pools, n_coded = draw_history()
     for coder in ('A', 'B'):

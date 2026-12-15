@@ -26,12 +26,17 @@ class TestSheets(unittest.TestCase):
         self.assertEqual(len({e['n'] for e in a}), 200, 'a record drawn twice')
         self.assertEqual(sum(pools.values()), n)
 
-    def test_the_saved_sheets_are_the_draw_and_carry_no_code(self):
-        drawn, _, _ = M.draw_history()
+    def test_the_saved_sheets_are_the_saved_sample_and_carry_no_code(self):
+        # The sample of record is the one drawn on 21 November 2026. The evidence table has grown since (two parcels
+        # joined the study area on 15 December), so the sheets are checked against the saved key, not against a new draw.
+        key = read('history_key.csv')
+        self.assertEqual(len(key), 200)
+        self.assertEqual(sum(1 for k in key if k['stratum'] == 'sponsor records'), 100)
+        first = read('history_coder_A.csv')
         for coder in 'AB':
             h = read(f'history_coder_{coder}.csv')
-            self.assertEqual([r['sample_id'] for r in h], [e['sample_id'] for e in drawn])
-            self.assertEqual([r['text'] for r in h], [e['text'] for e in drawn])
+            self.assertEqual(sorted(r['sample_id'] for r in h), sorted(k['sample_id'] for k in key))
+            self.assertEqual([(r['sample_id'], r['text']) for r in h], [(r['sample_id'], r['text']) for r in first])
             for hidden in ('extractor_use_category', 'use_subcategory', 'matched_keyword', 'basis', 'address_method', 'stratum', 'decade', 'kind', 'business'):
                 self.assertNotIn(hidden, h[0])
             if not any(r['coded_by'].strip() for r in h):      # a blank sheet shows no code at all, the extractor's included
@@ -48,10 +53,19 @@ class TestSheets(unittest.TestCase):
 
     def test_the_key_points_at_the_right_evidence_rows(self):
         ev = M.rows('team', 'extractor', 'out', 'evidence.csv')
+        text = {r['sample_id']: r['text'] for r in read('history_coder_A.csv')}
+        seen = set()
         for k in read('history_key.csv'):
             e = ev[int(k['evidence_row']) - 2]           # row 1 is the header
-            self.assertEqual((e['property_id'], e['year'], e['source'], e['use_category']),
-                             (k['property_id'], k['year'], k['source'], k['extractor_use_category']))
+            self.assertEqual((e['property_id'], e['year'], e['source'], e['use_category'], e['text']),
+                             (k['property_id'], k['year'], k['source'], k['extractor_use_category'], text[k['sample_id']]))
+            seen.add(k['evidence_row'])
+        self.assertEqual(len(seen), 200, 'two sample ids point at one evidence row')
+
+    def test_running_the_script_again_keeps_the_sample(self):
+        before = read('history_key.csv')
+        self.assertEqual(M.rekey(), 0, 'the row numbers in the key are out of date: run make_sheets.py')
+        self.assertEqual(read('history_key.csv'), before)
 
 
 class TestScoring(unittest.TestCase):

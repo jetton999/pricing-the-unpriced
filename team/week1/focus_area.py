@@ -81,7 +81,15 @@ def split_address(address):
     return (int(m.group(1)), m.group(2)) if m else (None, None)
 
 
+# Added at the sponsor's request on 7 December 2026: 3001 and 3005 Greenmount Ave. Both are on block
+# side 68 with 3009 to 3031 and in the Waverly Main Street Historic District, but they fall just
+# outside the hand-traced boundary above, which cuts the corner at E 30th St.
+ADDED = {"716": "sponsor request 2026-12-07", "717": "sponsor request 2026-12-07"}
+
+
 def in_focus(prop):
+    if prop["id"] in ADDED:
+        return True, ADDED[prop["id"]]
     if prop["latitude"]:
         return inside(float(prop["longitude"]), float(prop["latitude"])), "coordinates"
     return _by_address(*split_address(prop["address"])), "address"

@@ -106,8 +106,9 @@ class Pipeline(unittest.TestCase):
         cls.spans = X.spans(cls.E)
 
     def test_frontage_count(self):
-        # 79 frontage records in the export; 10 are merged into a neighbour, so 69 parcels today
-        self.assertEqual(len(self.props), 69)
+        # 79 frontage records in the first focus area; 10 are merged into a neighbour, so 69 parcels. 3001 and 3005
+        # joined the study area on 15 December 2026 at the sponsor's request, which makes 71.
+        self.assertEqual(len(self.props), 71)
         self.assertEqual(sum(len(p['merged_ids']) for p in self.props), 10)
 
     def test_merged_records_follow_their_parcel(self):

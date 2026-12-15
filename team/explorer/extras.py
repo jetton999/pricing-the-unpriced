@@ -228,10 +228,11 @@ def apply(repo, data, private=None):
     revivals(repo, props)
     data['retail'] = retail(repo, props, private.get('brands'))
     data['sizes'] = sizes(private.get('sizes'))
-    shops = [p for p in props if p['availability'] != 'house']
+    shops = [p for p in props if p['availability'] not in ('house', 'lot')]    # a house or a lot with no building is not a storefront
     as_of = max((t['accessed_on'] for t in _csv(os.path.join(repo, 'team', 'tenants', 'current_tenants_2026-10.csv')) if t['accessed_on']), default='')
     data['frontage_now'] = dict(vacant=sum(1 for p in shops if p['availability'] == 'available now'), storefronts=len(shops),
-                                houses=len(props) - len(shops), as_of=as_of)
+                                houses=sum(1 for p in props if p['availability'] == 'house'),
+                                lots=sum(1 for p in props if p['availability'] == 'lot'), as_of=as_of)
     data['nbhd'] = neighbourhoods(repo, {p['id'] for p in props}, data['sizes']['formats']['shop']['typical'], data['frontage_now'])
     photos(repo, props)
     data['legacy_stats'] = legacy(repo, props)

@@ -54,11 +54,16 @@ class TestWhichStorefrontsAreEmpty(unittest.TestCase):
         empty = sorted(p['address'] for p in self.P if p['availability'] == 'available now')
         self.assertEqual(empty, sorted(AUDIT_EMPTY))
 
-    def test_69_parcels_are_62_storefronts_and_7_houses(self):
+    def test_71_parcels_are_63_storefronts_7_houses_and_1_lot(self):
+        # 69, 62 and 7 until 15 December 2026, when 3001 (a parking lot) and 3005 (a laundromat) joined the study area
         c = collections.Counter(p['availability'] for p in self.P)
-        self.assertEqual(len(self.P), 69)
+        self.assertEqual(len(self.P), 71)
         self.assertEqual(c['house'], 7)
-        self.assertEqual(c['available now'] + c['occupied'], 62)
+        self.assertEqual(c['lot'], 1)
+        self.assertEqual(c['available now'] + c['occupied'], 63)
+        by = {p['address']: p for p in self.P}
+        self.assertEqual(by['3001']['availability'], 'lot', 'a lot with no building is not a storefront, empty or in use')
+        self.assertEqual((by['3005']['availability'], by['3005']['uses_now']), ('occupied', 'personal services'))
         self.assertEqual(c['possibly available'], 0, 'no storefront is left unsettled after the audit')
 
     def test_a_house_is_never_a_storefront(self):
@@ -159,8 +164,8 @@ class TestCounting(unittest.TestCase):
         self.assertIn('same store as 3127', by['3133']['tenant'])
         # today's mix is a share of the storefronts in use, each business once; a lived-in house is not in the base,
         # as a house was not in the base of the 1920-23 mix (buildings with a listed business)
-        base = sum(1 for p in self.P if p['occ'] and p['availability'] != 'house' and not p['same_as'])
-        self.assertEqual(base, 37)
+        base = sum(1 for p in self.P if p['occ'] and p['availability'] not in ('house', 'lot') and not p['same_as'])
+        self.assertEqual(base, 38)
         for m in self.D['mix']:
             self.assertEqual(m['now_base'], base)
         retail = sum(1 for p in self.P if p['occ'] and not p['same_as'] and 'retail goods' in p['now'])
@@ -211,7 +216,7 @@ class TestCounting(unittest.TestCase):
                 want = (want + size_at(p['gf_hi'], lo, hi, units)) / 2
             self.assertEqual(t['size'], int(math.floor(100 * want + 0.5)), p['address'])
             whole_differs += round(100 * size_at(p['sqft'], lo, hi, units)) != t['size']
-        self.assertEqual(len(tops), 62)
+        self.assertEqual(len(tops), 63)
         self.assertGreater(whole_differs, 5)       # the two readings are not the same thing
 
     def test_no_rent_figure_is_stored_for_any_building(self):

@@ -115,12 +115,13 @@ def build():
     co = jload('team', 'comps', 'comps_ranges.json')
     g = lambda key, cut=1960: next(a for a in bt[key] if a['cut'] == cut)
 
-    shops = [p for p in P if p['availability'] != 'house']
+    shops = [p for p in P if p['availability'] not in ('house', 'lot')]
     empty = sorted(p['address'] for p in shops if p['availability'] == 'available now')
     in_use = [p for p in shops if p['availability'] == 'occupied']
     assert len(shops) == pn['storefronts'] and empty == pn['empty_addresses'], 'page_numbers.json is from another build: rerun page_numbers.py'
     frontage = collections.OrderedDict(
-        parcels=len(P), storefronts=len(shops), houses=len(P) - len(shops), empty=len(empty), in_use=len(in_use), empty_addresses=empty,
+        parcels=len(P), storefronts=len(shops), houses=sum(1 for p in P if p['availability'] == 'house'),
+        lots=sum(1 for p in P if p['availability'] == 'lot'), empty=len(empty), in_use=len(in_use), empty_addresses=empty,
         empty_follows="the sponsor's storefront audit of November 2026 (24 storefronts as of 17 November)",
         in_use_by_basis=dict(collections.Counter(p['basis']['src'] or 'none' for p in in_use).most_common()),
         in_use_checked_by_a_person=sum(1 for p in in_use if p['basis']['person']),
@@ -187,9 +188,19 @@ def build():
                   'below': 'shows that history made the candidates worse'}[rt['verdict']],
         a_plain_guess_against_the_score=(lambda lo, hi: 'does better than' if hi < 0 else 'does worse than' if lo > 0 else 'is not clearly better or worse than')(
             *rt['score_against_common_on_the_street']['shown']['interval_95']),
-        run_on='29 November 2026',
+        run_on='29 November 2026; rerun on 15 December 2026 with 3001 and 3005 Greenmount in the study area',
         by_kind_of_use_today={x['kind']: dict(storefronts=x['n'], **x['shown']) for x in rt['by_kind_of_use_today']},
         draws=rt['draws'], seed=rt['seed'])
+
+    # The results of record on 29 November 2026 (main at commit 900ca1c: 69 parcels), kept beside the rerun. 3001 and 3005
+    # Greenmount joined the study area on 15 December 2026 at the sponsor's request of 7 December. Constants, copied from that tree.
+    before = collections.OrderedDict(
+        on='29 November 2026', commit='900ca1c', parcels=69, storefronts=62, in_use=38, evidence_rows=3331,
+        retest=collections.OrderedDict(
+            storefronts=37, shown=dict(score=20, nohist=17, street=27),
+            score_against_no_history=dict(difference=0.0811, interval_95=[-0.1613, 0.2444]),
+            score_against_common_on_the_street=dict(difference=-0.1892, interval_95=[-0.3125, -0.0789])),
+        backtest=collections.OrderedDict(p_1960=0.0546, held_out_gain_per_row=0.002, held_out_gain_ci95=[-0.0043, 0.0088]))
 
     m, bf, h = co['model'], co['built_from'], co['holdout']
     sizes = {x['id']: x for x in jload('team', 'explorer', 'typical_sqft.json')['formats']}      # the sourced usual size of each use
@@ -295,7 +306,8 @@ def build():
                                       neighbourhoods_rated_high=[r['name'].split(' (')[0].split(' / ')[0] for r in D['nbhd']['rows'] if r['displacement_rating'] == 'high'],
                                       customer_groups=len(lib['segments']), cases_with_a_cafe=sum(1 for b in lib['buildings'] if set(b.get('new_formats') or []) & {'cafe', 'foodhall'}))
     return collections.OrderedDict(about='Written by team/numbers_of_record.py. Do not edit by hand.', frontage=frontage, evidence=evidence, score=score, retest=retest, plan=plan,
-                                   comps=comps, backtest=backtest, human_checks=checks, library=library, other_documents=claims)
+                                   comps=comps, backtest=backtest, human_checks=checks, library=library,
+                                   before_the_study_area_grew=before, other_documents=claims)
 
 
 def usd(x):
@@ -344,7 +356,7 @@ def markdown(n):
          f"Default weights since {s['default_since']}: heritage {s['default_weights']['h']}, room on the block {s['default_weights']['s']}, size {s['default_weights']['f']}, "
          f"neighbours {s['default_weights']['a']}; community {s['default_weights']['c']} and precedents {s['default_weights']['k']}. "
          f"The six weights agreed with the sponsor on 9 November 2026 ({s['weights_agreed_9_nov_2026']['h']} / {s['weights_agreed_9_nov_2026']['s']} / {s['weights_agreed_9_nov_2026']['f']} / "
-         f"{s['weights_agreed_9_nov_2026']['c']} / {s['weights_agreed_9_nov_2026']['a']} / {s['weights_agreed_9_nov_2026']['k']}) are a preset on the page; the sponsor has still to confirm the new default. "
+         f"{s['weights_agreed_9_nov_2026']['c']} / {s['weights_agreed_9_nov_2026']['a']} / {s['weights_agreed_9_nov_2026']['k']}) are a preset on the page; the sponsor confirmed the new default on 7 December 2026. "
          "Read from the built page by `team/explorer/page_numbers.py`.", '',
          '| | Number |', '|---|---|',
          f"| A building with no record at all scores, for a cafe or restaurant | {s['a_building_with_no_record_scores']['cafe']} of 100, {s['cafe_head_start_over_a_shop_with_no_record']['default']} more than for a shop "

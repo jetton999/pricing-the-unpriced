@@ -67,7 +67,7 @@ class TestPage(unittest.TestCase):
 
     def test_2_no_dollar_figure_and_no_recommendation_on_a_building_in_use_or_a_house(self):
         others = [p for p in self.props if p['availability'] != 'available now']
-        self.assertEqual(len(others), 45)
+        self.assertEqual(len(others), 47)           # 39 in use, 7 houses and the lot at 3001
         for p in others:
             self.tab('b')
             self.pick(p['address'])
@@ -75,7 +75,7 @@ class TestPage(unittest.TestCase):
             self.assertIsNone(DOLLARS.search(panel), f"{p['address']}: {panel[:0]}a dollar figure in the panel")
             self.assertNotIn('Candidates for this empty storefront', panel, p['address'])
             self.assertNotRegex(panel, r'(?i)best fit|recommended use|if this space ever came free|rents from', p['address'])
-            if p['availability'] == 'house':
+            if p['availability'] in ('house', 'lot'):
                 self.assertIn('no use is suggested here', panel, p['address'])
             else:
                 self.assertIn('makes no recommendation for a building in use', panel, p['address'])
@@ -87,7 +87,7 @@ class TestPage(unittest.TestCase):
             compare = self.page.evaluate("() => { const d = document.getElementById('cmph').closest('details'); d.open = true; return d.innerText; }")
             self.assertIsNone(DOLLARS.search(compare), f"{p['address']}: a dollar figure under Compare uses")
             self.assertNotIn('Listed rent for this use', compare, p['address'])
-            if p['availability'] == 'house':
+            if p['availability'] in ('house', 'lot'):
                 self.assertIn('compares uses for storefronts only', compare, p['address'])
             else:
                 self.assertIn('Not a suggestion to replace the business here', compare, p['address'])
@@ -129,8 +129,15 @@ class TestPage(unittest.TestCase):
         self.assertEqual(sum(n['plan']['evidence'].values()), 24)
         self.assertLessEqual(n['plan']['space_rent_low'], n['plan']['space_rent_mid'])
         self.assertLessEqual(n['plan']['ground_floor_sq_ft'], n['plan']['whole_building_sq_ft'])
+        # the Block plan shows the low case only, with where it comes from (sponsor, 7 December 2026); the three cases are on the Money page
         tile = self.page.inner_text('#plantiles')
-        self.assertIn('in the low case', tile)
+        self.assertIn('in the low case, from asking rents (57 of 60)', tile)
+        self.assertNotRegex(tile, r'in the middle|\bhigh,')
+        self.assertIn('on the Money page', tile)
+        self.assertNotRegex(self.page.inner_text('#planS'), r'\$[\d,.]+[kM]?\s*(?:mid|high)\b', 'a middle or high dollar figure on the Block plan')
+        space = self.page.evaluate("document.getElementById('earnspace').textContent")
+        self.assertRegex(space, r'24 empty storefronts together.*low case; .* in the middle and .* high')
+        self.assertIn('From asking rents (57 of 60)', space)
         self.assertNotRegex(self.page.inner_text('#planS'), r'(?i)highest rent|could support|chance it can pay|chance a business')
 
     def test_5_the_map_colours_a_top_candidate_only_on_empty_storefronts(self):
@@ -146,7 +153,7 @@ class TestPage(unittest.TestCase):
             saved = json.load(fh)
         self.assertEqual(self.page.evaluate('window.__ptu()'), saved)
         self.assertTrue(saved['comps_probe']['within_half_a_percent_of_the_engine'])
-        self.assertEqual(saved['storefronts'], 62)
+        self.assertEqual(saved['storefronts'], 63)
         self.assertEqual(saved['empty'], 24)
 
     def test_7_marking_a_storefront_empty_plans_it_and_shows_its_rent(self):
@@ -163,7 +170,7 @@ class TestPage(unittest.TestCase):
 
     def test_8_no_broken_number_when_a_reader_marks_every_storefront_empty_or_in_use(self):
         """With no storefront left in use, today's share of every use is 0 of 0. The page once showed "NaN" there."""
-        shops = [p['id'] for p in self.props if p['availability'] != 'house']
+        shops = [p['id'] for p in self.props if p['availability'] not in ('house', 'lot')]
         for mark in ('empty', 'occupied'):
             page = self.browser.new_context(viewport={'width': 1440, 'height': 900}).new_page()
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
@@ -173,7 +180,7 @@ class TestPage(unittest.TestCase):
             page.goto('file://' + os.path.join(HERE, 'index.html'))
             page.wait_for_function('typeof window.__ptu === "function"')
             n = page.evaluate('window.__ptu()')
-            self.assertEqual((n['empty'], n['plan']['sheets']), (62, 62) if mark == 'empty' else (0, 0))
+            self.assertEqual((n['empty'], n['plan']['sheets']), (63, 63) if mark == 'empty' else (0, 0))
             for v in 'bpmwcer':
                 page.click(f'#tabs button[data-v="{v}"]')
                 page.evaluate('document.querySelectorAll("details").forEach(d => { d.open = true; })')
@@ -241,7 +248,9 @@ class TestPage(unittest.TestCase):
         self.assertNotIn('has not been tested as a whole', self.page.inner_text('#limits'))
         self.tab('r')
         self.assertNotIn('Test the recommendation itself', self.page.inner_text('body'))
-        self.assertIn('The test was run on 29 November', self.page.inner_text('#miles'))
+        miles = self.page.inner_text('#miles')
+        self.assertIn('tested on block sides held out', miles)
+        self.assertIn('3001 and 3005 Greenmount are in the study area', miles)
         self.tab('b')
 
     def test_92_the_test_of_the_candidates_does_not_move_with_what_a_reader_marks(self):
@@ -249,7 +258,7 @@ class TestPage(unittest.TestCase):
         it always starts from the tenant list and from the weights its plan fixed."""
         with open(os.path.join(HERE, 'out', 'page_numbers.json'), encoding='utf-8') as fh:
             saved = json.load(fh)['retest']
-        shops = [p['id'] for p in self.props if p['availability'] != 'house']
+        shops = [p['id'] for p in self.props if p['availability'] not in ('house', 'lot')]
         for mark in ('empty', 'occupied'):
             page = self.browser.new_context(viewport={'width': 1440, 'height': 900}).new_page()
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
@@ -257,7 +266,7 @@ class TestPage(unittest.TestCase):
             page.goto('file://' + os.path.join(HERE, 'index.html'))
             page.wait_for_function('typeof window.__ptu === "function"')
             n = page.evaluate('window.__ptu()')
-            self.assertEqual(n['empty'], 62 if mark == 'empty' else 0)          # the marks did take
+            self.assertEqual(n['empty'], 63 if mark == 'empty' else 0)          # the marks did take
             self.assertEqual(n['retest'], saved, mark)
             page.context.close()
 

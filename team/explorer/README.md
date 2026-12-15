@@ -1,6 +1,6 @@
 # Greenmount frontage explorer (working draft, 24 November 2026)
 
-For each of the <!--=frontage.parcels-->69<!--/--> frontage parcels on Greenmount Ave, E 29th to E 33rd St, one page shows:
+For each of the <!--=frontage.parcels-->71<!--/--> frontage parcels on Greenmount Ave, E 29th to E 33rd St, one page shows:
 
 - what the building has been used for, with the source of every record;
 - for each empty storefront, candidate uses and the evidence for each at that address;
@@ -18,8 +18,11 @@ and what was done about it.
 
 ## The frontage today
 
-<!--=frontage.parcels-->69<!--/--> parcels: <!--=frontage.storefronts-->62<!--/--> storefronts and <!--=frontage.houses-->7<!--/--> houses with no shop front.
-<!--=frontage.empty-->24<!--/--> storefronts are empty and <!--=frontage.in_use-->38<!--/--> are in use, on the tenant list
+<!--=frontage.parcels-->71<!--/--> parcels: <!--=frontage.storefronts-->63<!--/--> storefronts and <!--=frontage.houses-->7<!--/--> houses with no shop front,
+and <!--=frontage.lots-->1<!--/--> lot with no building. 3001 and 3005 Greenmount joined the study area on 15 December 2026, at the
+sponsor's request of 7 December: 3001 is a parking lot, so it is neither an empty storefront nor one in use, and
+3005 is a laundromat in use.
+<!--=frontage.empty-->24<!--/--> storefronts are empty and <!--=frontage.in_use-->39<!--/--> are in use, on the tenant list
 (`team/tenants/current_tenants_2026-10.csv`), which follows the sponsor's storefront audit of November 2026. A reader
 can switch any storefront between empty and in use; the page then says so on every sheet, in the print view and in
 the CSV.
@@ -48,20 +51,20 @@ storefront, and precedents come from a hand-picked library of reuse cases in whi
 <!--=score.inputs_by_use.showroom.precedents.1-->0<!--/--> for a showroom at every one.
 With the six weights of 9 November (<!--=score.weights_agreed_9_nov_2026.h-->35<!--/--> / <!--=score.weights_agreed_9_nov_2026.s-->20<!--/--> /
 <!--=score.weights_agreed_9_nov_2026.f-->15<!--/--> / <!--=score.weights_agreed_9_nov_2026.c-->10<!--/--> / <!--=score.weights_agreed_9_nov_2026.a-->10<!--/--> /
-<!--=score.weights_agreed_9_nov_2026.k-->10<!--/-->) a cafe is the top candidate on <!--=score.with_the_weights_agreed_9_nov.cafe_top-->42<!--/--> of the
-<!--=frontage.storefronts-->62<!--/--> storefronts; with the default it is on <!--=score.top_candidate_is_a_cafe.of_storefronts-->29<!--/-->
+<!--=score.weights_agreed_9_nov_2026.k-->10<!--/-->) a cafe is the top candidate on <!--=score.with_the_weights_agreed_9_nov.cafe_top-->44<!--/--> of the
+<!--=frontage.storefronts-->63<!--/--> storefronts; with the default it is on <!--=score.top_candidate_is_a_cafe.of_storefronts-->29<!--/-->
 (<!--=score.top_candidate_is_a_cafe.of_empty-->7<!--/--> of the <!--=frontage.empty-->24<!--/--> empty ones), and the top candidate differs on
-<!--=score.with_the_weights_agreed_9_nov.top_candidate_changes-->19<!--/--> (<!--=score.with_the_weights_agreed_9_nov.of_empty-->10<!--/--> empty).
+<!--=score.with_the_weights_agreed_9_nov.top_candidate_changes-->21<!--/--> (<!--=score.with_the_weights_agreed_9_nov.of_empty-->11<!--/--> empty).
 
 The set of 9 November stays on the page as the preset "Agreed on 9 November", and the Evidence tab shows the two
-rankings side by side. **The sponsor has still to confirm the new default.** A building with no record at all still
+rankings side by side. **The sponsor confirmed the new default on 7 December 2026.** A building with no record at all still
 scores <!--=score.a_building_with_no_record_scores.cafe-->54<!--/--> of 100 for a cafe or restaurant and
 <!--=score.a_building_with_no_record_scores.shop-->48<!--/--> for a shop, from the street's record and the room on the block, so the page
 shows every score next to its lift over such a building. `MODEL_CARD.md` has the table.
 
 Also since 24 November 2026, the size input reads the estimated ground floor, as the rent does, and no longer the
 floor area of the whole building: a storefront use takes the ground floor. With the whole building the top candidate
-differs on <!--=score.with_the_whole_building_as_the_size.top_candidate_changes-->7<!--/--> storefronts
+differs on <!--=score.with_the_whole_building_as_the_size.top_candidate_changes-->6<!--/--> storefronts
 (<!--=score.with_the_whole_building_as_the_size.of_empty-->4<!--/--> empty). The history input counts independent kinds of source, so a
 copy of a directory is not a second source.
 
@@ -123,20 +126,20 @@ python3 -m unittest team/validation/test_retest_candidates.py    # the test of t
 The page lists them under "Evidence and method", and `MODEL_CARD.md` explains them. The main ones:
 
 - **No human check yet.** A person has entered or checked <!--=human_checks.tenant_rows_entered_or_checked_by_a_person-->23<!--/-->
-  of the <!--=human_checks.tenant_rows-->79<!--/--> tenant rows, <!--=human_checks.outcome_rows_checked_by_a_person-->0<!--/--> of the
+  of the <!--=human_checks.tenant_rows-->81<!--/--> tenant rows, <!--=human_checks.outcome_rows_checked_by_a_person-->0<!--/--> of the
   <!--=human_checks.outcome_rows-->52<!--/--> "use today" rows on the other blocks and
   <!--=human_checks.comps_library_rows_checked_by_a_person-->0<!--/--> of the <!--=human_checks.comps_library_rows-->318<!--/--> rows of the comps
   library.
 - **The back-test does not pass the agreed rule** (p = <!--=backtest.p_1960|p-->0.055<!--/--> after a leak was fixed;
   <!--=backtest.p_1960_before_leak_fix|p-->0.023<!--/--> before). No dollar figure on the page rests on history.
-- **History records can sit on the wrong building.** <!--=evidence.placed_by_the_next_parcel-->691<!--/--> history rows
+- **History records can sit on the wrong building.** <!--=evidence.placed_by_the_next_parcel-->696<!--/--> history rows
   (<!--=evidence.share_placed_by_the_next_parcel|pct-->21%<!--/-->) were placed by the next street number, and the extractor has
   found <!--=evidence.extractor_against_hand_timelines.independent.recall-->28<!--/-->% of the reference uses from sources that
   were not used to build the references.
-- **The test of the candidates does not favour them.** On block sides held out (<!--=retest.run_on-->29 November 2026<!--/-->), the test
+- **The test of the candidates does not favour them.** On block sides held out (<!--=retest.run_on-->29 November 2026; rerun on 15 December 2026 with 3001 and 3005 Greenmount in the study area<!--/-->), the test
   <!--=retest.the_test-->does not show that history improves the candidates<!--/-->: the use today is among the three candidates at <!--=retest.shown.score-->20<!--/--> of
-  <!--=retest.storefronts-->37<!--/--> storefronts in use with history and at <!--=retest.shown.nohist-->17<!--/--> without, and a plain guess
-  hits at <!--=retest.shown.street-->27<!--/-->. See `team/validation/README.md`.
+  <!--=retest.storefronts-->38<!--/--> storefronts in use with history and at <!--=retest.shown.nohist-->20<!--/--> without, and a plain guess
+  hits at <!--=retest.shown.street-->23<!--/-->. See `team/validation/README.md`.
 - **Ground floors are estimates** from building outlines, because the export records whole buildings only. The size
   input and the rent both read them.
 - **The default weights have still to be confirmed by the sponsor.** Community and precedents are switched off, not

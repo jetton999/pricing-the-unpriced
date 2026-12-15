@@ -59,22 +59,22 @@ Multi-tenant centres (3 or more kinds of use today): 2801 Greenmount (4 kinds). 
 | Other blocks, multi-tenant centres left out | 1940 | 51 (30) | 0.051 | 0.715 to 0.735 | 0.108 |
 | Other blocks before the leak fix (as first reported; not valid) | 1960 | 52 (34) | 0.023 | 0.707 to 0.741 | 0.013 |
 | Other blocks before the leak fix (as first reported; not valid) | 1940 | 52 (33) | 0.007 | 0.707 to 0.743 | 0.003 |
-| This frontage, all sources (exploratory: the model was chosen here) | 1960 | 38 (37) | 0.013 | 0.847 to 0.870 | 0.005 |
-| This frontage, all sources (exploratory: the model was chosen here) | 1940 | 38 (37) | 0.028 | 0.847 to 0.861 | 0.011 |
-| This frontage, sponsor records only | 1960 | 38 (33) | 0.218 | 0.847 to 0.850 | 0.198 |
-| This frontage, sponsor records only | 1940 | 38 (33) | 0.146 | 0.847 to 0.850 | 0.133 |
+| This frontage, all sources (exploratory: the model was chosen here) | 1960 | 39 (38) | 0.016 | 0.844 to 0.871 | 0.006 |
+| This frontage, all sources (exploratory: the model was chosen here) | 1940 | 39 (38) | 0.035 | 0.844 to 0.857 | 0.012 |
+| This frontage, sponsor records only | 1960 | 39 (34) | 0.244 | 0.844 to 0.853 | 0.203 |
+| This frontage, sponsor records only | 1940 | 39 (34) | 0.171 | 0.844 to 0.854 | 0.141 |
 
 ## Held-out checks
 
 | Check | Cut-off | Forecast error (log loss), without and with history | Ranking (AUC), without and with history | Gain per row, with a 95% interval |
 |---|---|---|---|---|
-| Fitted on this frontage (sponsor records), applied to the other blocks: the rule's second condition | 1960 | 0.6070 to 0.6050 | 0.631 to 0.632 | +0.0020 (-0.0043 to +0.0088): not distinguishable from zero |
-| Fitted on this frontage (sponsor records), applied to the other blocks: the rule's second condition | 1940 | 0.6070 to 0.6035 | 0.631 to 0.636 | +0.0035 (-0.0048 to +0.0124): not distinguishable from zero |
-| Fitted on this frontage (all sources), applied to the other blocks | 1960 | 0.6070 to 0.6040 | 0.631 to 0.631 | +0.0030 (-0.0119 to +0.0181): not distinguishable from zero |
-| Fitted on this frontage (all sources), applied to the other blocks | 1940 | 0.6070 to 0.5993 | 0.631 to 0.649 | +0.0077 (-0.0048 to +0.0205): not distinguishable from zero |
-| This frontage, one block side left out at a time | 1960 | 0.3060 to 0.3037 | 0.780 to 0.826 | |
-| This frontage, one block side left out at a time | 1940 | 0.3060 to 0.3029 | 0.780 to 0.814 | |
+| Fitted on this frontage (sponsor records), applied to the other blocks: the rule's second condition | 1960 | 0.6076 to 0.6059 | 0.618 to 0.624 | +0.0016 (-0.0045 to +0.0082): not distinguishable from zero |
+| Fitted on this frontage (sponsor records), applied to the other blocks: the rule's second condition | 1940 | 0.6076 to 0.6045 | 0.618 to 0.632 | +0.0030 (-0.0049 to +0.0116): not distinguishable from zero |
+| Fitted on this frontage (all sources), applied to the other blocks | 1960 | 0.6076 to 0.6048 | 0.618 to 0.600 | +0.0028 (-0.0115 to +0.0174): not distinguishable from zero |
+| Fitted on this frontage (all sources), applied to the other blocks | 1940 | 0.6076 to 0.6004 | 0.618 to 0.638 | +0.0072 (-0.0048 to +0.0195): not distinguishable from zero |
+| This frontage, one block side left out at a time | 1960 | 0.3077 to 0.3048 | 0.785 to 0.819 | |
+| This frontage, one block side left out at a time | 1940 | 0.3077 to 0.3045 | 0.785 to 0.805 | |
 
 ## Who the test covers
 
-The test can only use storefronts with a business today. On this frontage that is 38 storefronts; the plan is for the 24 empty ones. Before 1960 the empty storefronts have 6.75 use-decades on record on average and the ones in use 6.79 (two-sided shuffle p = 0.986); the mix of uses on record differs by 0.44 on a scale from 0 (the same) to 2 (p = 0.177). The test says nothing direct about the empty storefronts.
+The test can only use storefronts with a business today. On this frontage that is 39 storefronts; the plan is for the 24 empty ones. Before 1960 the empty storefronts have 6.75 use-decades on record on average and the ones in use 6.69 (two-sided shuffle p = 0.986); the mix of uses on record differs by 0.42 on a scale from 0 (the same) to 2 (p = 0.214). The test says nothing direct about the empty storefronts.

@@ -18,6 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 SEED = 'blind reference timelines, 2026-11-10'
 ALREADY_REFERENCE = {'742', '752', '768'}        # the week-1 reference timelines on the frontage
+# 3001 and 3005 Greenmount joined the study area on 15 December 2026, after this draw was made and its packets were
+# written. The draw stays the draw of 10 November: it is made over the frontage as it stood then.
+ADDED_AFTER_THE_DRAW = {'716', '717'}
 HOUSE = {'residential'}                           # sponsor's storefront assessment: a house, no shop front
 FIELDS = ['property_id', 'address', 'start_year', 'end_year', 'use', 'use_category', 'occupant',
           'stated_or_inferred', 'source', 'source_ref', 'note', 'built_by', 'built_on', 'saw_extractor_output']
@@ -40,7 +43,7 @@ def number(address):
 
 def draw():
     """One parcel from each hundred block, among frontage parcels that are neither a house nor already a reference."""
-    parcels = rows('team', 'extractor', 'out', 'silence_map.csv')
+    parcels = [p for p in rows('team', 'extractor', 'out', 'silence_map.csv') if p['property_id'] not in ADDED_AFTER_THE_DRAW]
     status = {r['property_id']: r['status'] for r in rows('storefront_assessments.csv')}
     eligible = [p for p in parcels if p['property_id'] not in ALREADY_REFERENCE and status.get(p['property_id']) not in HOUSE]
     blocks = collections.defaultdict(list)
